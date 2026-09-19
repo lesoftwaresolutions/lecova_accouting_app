@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: accounting
+    description: Accounting workspace operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,115 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /dashboard:
+    get:
+      operationId: getDashboard
+      tags: [accounting]
+      summary: Get dashboard overview
+      responses:
+        "200":
+          description: Dashboard overview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dashboard"
+  /transactions:
+    get:
+      operationId: listTransactions
+      tags: [accounting]
+      summary: List income and expense transactions
+      parameters:
+        - in: query
+          name: taxYear
+          schema:
+            type: string
+            default: "2025-26"
+        - in: query
+          name: kind
+          schema:
+            type: string
+            enum: [income, expense]
+      responses:
+        "200":
+          description: Transaction list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Transaction"
+    post:
+      operationId: createTransaction
+      tags: [accounting]
+      summary: Create an income or expense transaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransactionInput"
+      responses:
+        "201":
+          description: Created transaction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transaction"
+  /mileage:
+    get:
+      operationId: listMileage
+      tags: [accounting]
+      summary: List mileage claims
+      parameters:
+        - in: query
+          name: taxYear
+          schema:
+            type: string
+            default: "2025-26"
+      responses:
+        "200":
+          description: Mileage claim list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Mileage"
+    post:
+      operationId: createMileage
+      tags: [accounting]
+      summary: Log a mileage claim
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MileageInput"
+      responses:
+        "201":
+          description: Created mileage claim
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mileage"
+  /self-assessment/{taxYear}:
+    get:
+      operationId: getSelfAssessment
+      tags: [accounting]
+      summary: Get the HMRC-mapped self assessment statement
+      parameters:
+        - in: path
+          name: taxYear
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Self assessment summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SelfAssessment"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +144,112 @@ components:
           type: string
       required:
         - status
+    Dashboard:
+      type: object
+      required: [taxYear, turnover, expenses, profit, deadlineDays, mileageMiles, mileageClaim, recentActivity]
+      properties:
+        taxYear: { type: string }
+        turnover: { type: number }
+        expenses: { type: number }
+        profit: { type: number }
+        deadlineDays: { type: integer }
+        mileageMiles: { type: number }
+        mileageClaim: { type: number }
+        vatProgress: { type: number }
+        recentActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/Activity"
+    Activity:
+      type: object
+      required: [id, label, detail, date, amount, kind]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        detail: { type: string }
+        date: { type: string }
+        amount: { type: number }
+        kind:
+          type: string
+          enum: [income, expense, mileage, invoice]
+    Transaction:
+      type: object
+      required: [id, kind, date, description, category, amount, taxYear]
+      properties:
+        id: { type: string }
+        kind:
+          type: string
+          enum: [income, expense]
+        date: { type: string }
+        description: { type: string }
+        category: { type: string }
+        amount: { type: number }
+        taxYear: { type: string }
+        allowable: { type: boolean }
+        source: { type: ["string", "null"] }
+    TransactionInput:
+      type: object
+      required: [kind, date, description, category, amount, taxYear]
+      properties:
+        kind:
+          type: string
+          enum: [income, expense]
+        date: { type: string }
+        description: { type: string, minLength: 1 }
+        category: { type: string, minLength: 1 }
+        amount: { type: number, minimum: 0 }
+        taxYear: { type: string }
+        allowable: { type: boolean, default: true }
+        source: { type: string }
+    Mileage:
+      type: object
+      required: [id, date, purpose, miles, rate, amount, taxYear]
+      properties:
+        id: { type: string }
+        date: { type: string }
+        purpose: { type: string }
+        miles: { type: number }
+        rate: { type: number }
+        amount: { type: number }
+        taxYear: { type: string }
+    MileageInput:
+      type: object
+      required: [date, purpose, miles, taxYear]
+      properties:
+        date: { type: string }
+        purpose: { type: string, minLength: 1 }
+        miles: { type: number, minimum: 0 }
+        taxYear: { type: string }
+    SelfAssessment:
+      type: object
+      required: [taxYear, periodStart, periodEnd, turnover, totalExpenses, profit, expenseBreakdown, boxMappings, disclaimer]
+      properties:
+        taxYear: { type: string }
+        periodStart: { type: string }
+        periodEnd: { type: string }
+        turnover: { type: number }
+        totalExpenses: { type: number }
+        profit: { type: number }
+        expenseBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/ExpenseBreakdown"
+        boxMappings:
+          type: array
+          items:
+            $ref: "#/components/schemas/BoxMapping"
+        disclaimer: { type: string }
+    ExpenseBreakdown:
+      type: object
+      required: [category, amount]
+      properties:
+        category: { type: string }
+        amount: { type: number }
+    BoxMapping:
+      type: object
+      required: [box, label, amount]
+      properties:
+        box: { type: string }
+        label: { type: string }
+        amount: { type: number }
 

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "UK SME Accounting"
+description = "A UK-focused accounting workspace for small businesses and self-employed workers, with tax-year tracking, invoices, expenses, VAT, mileage, and a guided Self Assessment statement."
+version = "1.0.0"
+id = "artifacts/uk-sme-accounting"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19913
+
+[services.development]
+run = "pnpm --filter @workspace/uk-sme-accounting run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/uk-sme-accounting", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/uk-sme-accounting/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19913"
+BASE_PATH = "/"

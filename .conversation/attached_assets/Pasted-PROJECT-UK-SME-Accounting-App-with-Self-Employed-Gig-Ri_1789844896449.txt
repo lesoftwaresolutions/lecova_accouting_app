@@ -1,0 +1,160 @@
+PROJECT: UK SME Accounting App (with Self-Employed / Gig-Rider Tax Return module)
+
+## 1. Overview
+Build a full-stack web accounting application for UK-based small and medium
+enterprises (sole traders, partnerships, and small limited companies). The
+app must let a user record income and expenses, issue invoices, track VAT,
+run basic payroll, and — critically — produce a clean "Income & Expenditure
+Statement" per UK tax year (6 April–5 April) that maps directly onto the
+boxes of an HMRC Self Assessment return, so the user can copy the figures
+straight into the HMRC online form (this app does NOT file with HMRC
+directly — it is a preparation/calculation tool, not MTD-ITSA-registered
+software; state this clearly in the UI footer and in an onboarding notice).
+
+## 2. Tech stack (free-tier friendly)
+- Frontend: Next.js (React, App Router) + TypeScript + Tailwind CSS
+- Backend/DB/Auth: Supabase (Postgres, Row Level Security, Supabase Auth
+  with email/password + Google OAuth)
+- Hosting: Vercel (connect the GitHub repo for auto-deploy on push)
+- Source control: GitHub (public or private repo, clean commit history)
+- Domain: build with env-based config so a custom domain (bought later on
+  GoDaddy, DNS pointed at Vercel) can be attached with zero code changes
+- No paid APIs required for MVP; anything paid (OCR, bank feeds) must have
+  a free/manual fallback (e.g. manual receipt upload if no OCR key is set)
+
+## 3. User personas
+1. "SME Owner" — runs a small business (e.g. a shop, consultancy, or small
+   trading limited company), needs invoicing, expense tracking, VAT.
+2. "Self-Employed Rider" (worked example persona) — a sole trader doing
+   gig-economy delivery work (e.g. for a food-delivery or courier platform),
+   paid via weekly platform statements, claims mileage and vehicle costs,
+   and needs to complete the Self Assessment "Self-employment" pages
+   (SA103S short or SA103F full) at year-end.
+
+## 4. Data model (Supabase / Postgres — enable RLS on every table, scoped
+   to auth.uid())
+- profiles (id, full_name, business_type [sole_trader|partnership|ltd],
+  utr_number, accounting_basis [cash|traditional], tax_year_start)
+- businesses (id, owner_id, name, type, vat_registered boolean,
+  vat_number)
+- clients (id, business_id, name, email, address)
+- invoices (id, business_id, client_id, invoice_number, issue_date,
+  due_date, line_items jsonb, subtotal, vat_amount, total, status
+  [draft|sent|paid|overdue])
+- income_transactions (id, business_id, date, source, description,
+  amount, category, tax_year)
+- expense_transactions (id, business_id, date, payee, description,
+  amount, category, is_allowable boolean, tax_year, receipt_url)
+- mileage_logs (id, business_id, date, purpose, miles, rate_used,
+  amount_claimed) — HMRC simplified mileage rates: 45p/mile first
+  10,000 business miles, 25p/mile thereafter (car/van); 24p (motorcycle);
+  20p (bicycle) — store rates as a config table so they can be updated
+  each tax year
+- vat_returns (id, business_id, period_start, period_end, output_vat,
+  input_vat, net_vat_due, submitted boolean)
+- payroll_employees, payroll_runs, payslips (basic: gross pay, tax,
+  NI, net pay — no live HMRC RTI submission, just calculation + payslip
+  PDF)
+- self_assessment_summaries (id, profile_id, tax_year, total_turnover,
+  total_allowable_expenses, net_profit, expense_breakdown jsonb,
+  generated_at)
+- categories (seed with HMRC-aligned expense categories: cost of goods,
+  car/van/travel, wages, rent/rates/utilities, insurance, repairs,
+  phone/office costs, advertising, interest on loans, other allowable
+  business expenses, plus a "disallowable" flag for anything not
+  deductible)
+
+## 5. Core features (full build)
+- Auth & onboarding: sign up, choose business type, set accounting basis
+  (cash basis is default/simplest for sole traders under the VAT
+  threshold), set tax year.
+- Dashboard: current tax-year income vs expenses, profit trend chart,
+  upcoming invoice due dates, VAT due date countdown, "days until
+  31 January Self Assessment deadline" banner.
+- Income & expense tracking: manual entry + CSV import (bank
+  statement / platform payout statement), auto-categorisation with
+  manual override, receipt photo upload (store in Supabase Storage),
+  optional OCR hook (stubbed, pluggable later).
+- Invoicing: create/send invoices, line items, VAT calculation, PDF
+  export, mark paid/overdue, basic client management.
+- VAT module: track output/input VAT, flag if turnover is approaching
+  the VAT registration threshold, generate a VAT return summary (manual
+  submission via HMRC's own portal — this app is not MTD-VAT-API
+  connected in MVP; note this as a documented stretch goal).
+- Mileage tracker: log trips with purpose/miles, auto-apply HMRC
+  simplified mileage rates, running total against the 10,000-mile
+  threshold, shows as an allowable expense automatically.
+- Payroll (basic): employee records, simple PAYE/NI estimate calculator,
+  payslip PDF generation (clearly labelled as an estimate, not RTI
+  filing).
+- Multi-business / multi-user: a profile can own multiple businesses;
+  support an "accountant" role that can be invited to view/edit a
+  specific business (RLS-enforced).
+- Reports: Profit & Loss, simplified Balance Sheet, and the key
+  deliverable below.
+
+## 6. KEY FEATURE — Self Assessment "Income & Expenditure Statement"
+   (the rider worked example)
+Build a dedicated "Close my tax year" flow:
+1. User selects a completed UK tax year (6 Apr–5 Apr) and their business.
+2. App pulls every income_transaction and expense_transaction (and
+   mileage-derived expenses) tagged to that tax year.
+3. App produces a single-page statement with:
+   - Total turnover / gross income for the year
+   - Total allowable expenses, broken down by HMRC-style category
+     (car/travel inc. mileage claim, phone, protective clothing/PPE,
+     insurance, equipment, other allowable costs), with a running
+     "total expenses" line
+   - Net profit (turnover minus allowable expenses)
+   - A side-by-side mapping table showing exactly which HMRC Self
+     Assessment box each figure goes into, e.g.:
+       Box 15 (Turnover) = total turnover
+       Box 20 (Total allowable expenses, if using simplified/cash
+         basis and turnover is below the VAT threshold) = total expenses
+       Box 31 (Net profit) = turnover − expenses
+     (If using the full SA103F breakdown instead of the simplified
+     SA103S, map to the itemised boxes 17–31 by category instead.)
+   - A clear disclaimer: "These figures are calculated from the records
+     you entered. Review them and enter them yourself into HMRC's Self
+     Assessment online service or give them to your accountant. This is
+     not tax advice and this app does not submit anything to HMRC."
+4. Worked example to seed as demo/sample data for the "Rider" persona:
+   a courier who earned £18,400 from platform payouts across the year,
+   drove 6,200 business miles (mileage claim auto-calculated at 45p =
+   £2,790), spent £340 on phone/data, £180 on PPE/insurance extras, and
+   £220 on other allowable costs. The statement should show turnover
+   £18,400, total allowable expenses £3,530, net profit £14,870, and
+   display the SA103S box mapping for those three figures.
+5. Export the statement as PDF and CSV so the user can keep it as a
+   record and use it while filling in the HMRC form.
+
+## 7. Non-functional requirements
+- UK date format (DD/MM/YYYY) and GBP (£) throughout.
+- Tax year logic must use 6 April–5 April, not the calendar year.
+- Mobile-responsive (riders will often use this on a phone).
+- Supabase Row Level Security on every table — a user must only ever
+  see their own (or explicitly shared) business data.
+- Environment variables for Supabase URL/anon key and any optional API
+  keys, documented in a .env.example file.
+- Include a README with setup steps: clone from GitHub, create a free
+  Supabase project, run the provided SQL migration to create the schema,
+  set env vars, deploy to Vercel by importing the GitHub repo, and (later)
+  add a GoDaddy-purchased domain by pointing its DNS at Vercel's
+  nameservers/records and adding the domain in Vercel's project settings.
+
+## 8. Build order for the Agent
+1. Scaffold Next.js + Tailwind + Supabase client, auth pages.
+2. Supabase schema + RLS migrations (from section 4).
+3. Dashboard shell + navigation.
+4. Income/expense CRUD + categories.
+5. Invoicing module.
+6. Mileage tracker.
+7. VAT module.
+8. Basic payroll.
+9. Self Assessment "Close my tax year" statement generator + PDF/CSV
+   export + the seeded rider demo data.
+10. Polish, responsive check, README, and GitHub push instructions.
+
+Start by scaffolding the project and the Supabase schema, then build
+feature by feature in the order above, confirming each step works before
+moving to the next.

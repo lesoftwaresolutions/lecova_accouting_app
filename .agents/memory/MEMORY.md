@@ -1,0 +1,1 @@
+- [Accounting data platform](accounting-data-platform.md) — first-party records use the built-in PostgreSQL and Drizzle layer for the initial product.
