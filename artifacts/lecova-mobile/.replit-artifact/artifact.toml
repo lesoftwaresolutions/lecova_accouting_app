@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/mobile/"
+title = "LECOVA Mobile"
+description = "A native Expo companion for invited LECOVA beta testers. It will support Firebase Authentication and private Firestore accounting records for new user accounts, while leaving the existing PostgreSQL demo account untouched."
+version = "1.0.0"
+id = "artifacts/lecova-mobile"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/mobile/" ]
+localPort = 22898
+
+[services.development]
+run = "pnpm --filter @workspace/lecova-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lecova-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/lecova-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "22898"
+BASE_PATH = "/mobile/"
