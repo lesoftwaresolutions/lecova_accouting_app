@@ -1,6 +1,6 @@
-# [Project name]
+# LECOVA
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+LECOVA is a UK accounting product in development, with a public marketing website and an existing accounting web app for sole traders, freelancers and small businesses.
 
 ## Run & Operate
 
@@ -22,23 +22,36 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/lecova-website` — public LECOVA marketing website and its product, pricing, download, contact and legal pages
+- `artifacts/uk-sme-accounting` — accounting web app, dashboard, transactions, mileage and Self Assessment views
+- `artifacts/api-server` — shared Express API
+- `lib/db` — PostgreSQL/Drizzle schema and database access
+- `lib/api-spec` and generated API client — API contract and frontend hooks
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Keep the marketing website and accounting app as separate artifacts in this same Replit project; do not create another project for LECOVA.
+- The existing accounting records remain in the built-in PostgreSQL database and are not changed by website or brand work.
+- Existing seeded account values are illustrative demo data, not real customer financial records; keep that clear in the UI.
+- Firebase has not been configured or connected. Do not replace or migrate the existing database without an explicit, reviewed plan.
+- Do not publish the product, activate paid services, or expose private beta links without the user's approval.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+The marketing site describes currently available manual records, mileage tracking and year-end Self Assessment preparation separately from planned invoicing, receipt OCR, bank feeds and mobile releases. The accounting app currently includes dashboard, transaction, mileage, Self Assessment, settings and workspace-shell pages.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Product name: LECOVA. Tagline: “Clear accounts. Confident business.”
+- Supporting line: “Smart accounting for the businesses that keep Britain moving.”
+- Use deep emerald, navy, white/soft grey and muted green.
+- Do not claim HMRC approval or MTD compliance, or imply that OCR, email delivery, public mobile downloads or contact-form submission are available when they are not.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- This workspace contains more than one web artifact and one shared API; use each artifact's own preview route.
+- The LECOVA beta is invite-only. Do not present the public site as an open signup or payment flow.
+- The saved pre-brand source archive is `.backups/lecova-prebrand-2026-11-06.tar.gz`; it does not contain a database dump.
 
 ## Pointers
 

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/website/"
+title = "LECOVA"
+description = "The public product website for LECOVA, a UK accounting platform developed by LE Software Solutions. It explains the beta product, distinguishes available from planned features, and lists platform availability without implying store downloads or email delivery are live."
+version = "1.0.0"
+id = "artifacts/lecova-website"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/website/" ]
+localPort = 19728
+
+[services.development]
+run = "pnpm --filter @workspace/lecova-website run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lecova-website", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/lecova-website/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19728"
+BASE_PATH = "/website/"

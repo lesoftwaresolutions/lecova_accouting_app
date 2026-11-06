@@ -8,8 +8,8 @@ const dateLabel = (value: string) => new Intl.DateTimeFormat('en-GB', { day: 'nu
 
 export default function Dashboard() {
   const query = useGetDashboard();
-  if (query.isLoading) return <section className="content"><PageHeading eyebrow="2025 / 26 tax year" title="Good morning, Jamie." description="Your books at a glance, with the next useful thing kept close." /><div className="loading-grid"><div className="skeleton wide" /><div className="skeleton tall" /><div className="skeleton" /><div className="skeleton" /><div className="skeleton" /><div className="skeleton" /></div></section>;
-  if (query.isError || !query.data) return <section className="content"><PageHeading eyebrow="2025 / 26 tax year" title="Good morning, Jamie." description="Your books at a glance, with the next useful thing kept close." /><ErrorState onRetry={() => query.refetch()} /></section>;
+  if (query.isLoading) return <section className="content"><PageHeading eyebrow="2025 / 26 tax year · sample data" title="Your books, clearly." description="Illustrative rider account. These figures are examples, not live financial records." /><div className="loading-grid"><div className="skeleton wide" /><div className="skeleton tall" /><div className="skeleton" /><div className="skeleton" /><div className="skeleton" /><div className="skeleton" /></div></section>;
+  if (query.isError || !query.data) return <section className="content"><PageHeading eyebrow="2025 / 26 tax year · sample data" title="Your books, clearly." description="Illustrative rider account. These figures are examples, not live financial records." /><ErrorState onRetry={() => query.refetch()} /></section>;
   const data = query.data;
   const activity = data.recentActivity ?? [];
   const turnover = data.turnover ?? 0;
@@ -18,7 +18,7 @@ export default function Dashboard() {
   const vatProgress = data.vatProgress ?? 0;
   const chart = [0.3, 0.46, 0.38, 0.68, 0.52, 0.75, 0.63, 0.91];
   return <section className="content">
-    <PageHeading eyebrow={`${data.taxYear} tax year`} title="Good morning, Jamie." description="Your books at a glance, with the next useful thing kept close." action={<Link href="/transactions" className="button button-primary" data-testid="button-add-first-transaction"><ReceiptText /> Add a transaction</Link>} />
+    <PageHeading eyebrow={`${data.taxYear} tax year · sample data`} title="Your books, clearly." description="Illustrative rider account. These figures are examples, not live financial records." action={<Link href="/transactions" className="button button-primary" data-testid="button-add-first-transaction"><ReceiptText /> Add a transaction</Link>} />
     <div className="dashboard-grid">
       <div className="card hero-card">
         <p className="eyebrow">Your tax year, in plain English</p>

@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { BarChart3, Bike, BriefcaseBusiness, Calculator, FileText, Gauge, Menu, ReceiptText, Settings, WalletCards } from 'lucide-react';
+import { LecovaMark } from '@/components/lecova-mark';
 
 const navItems = [
   { href: '/', label: 'Overview', icon: Gauge },
@@ -24,8 +25,8 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="app-shell">
       <aside className="sidebar" data-testid="sidebar-navigation">
         <Link href="/" className="brand" data-testid="link-brand">
-          <span className="brand-mark">L</span>
-          <span className="brand-name">ledgerly</span>
+          <LecovaMark />
+          <span className="brand-name">LECOVA</span>
         </Link>
         <p className="nav-label">Your books</p>
         <nav className="nav-stack" aria-label="Primary navigation">
@@ -50,19 +51,19 @@ export function AppShell({ children }: { children: ReactNode }) {
             <strong>2025 / 26</strong>
           </div>
           <Link href="/settings" className="user-row" data-testid="link-settings-profile">
-            <span className="avatar">JR</span>
-            <span><strong style={{ fontSize: 12 }}>Jamie Reed</strong><small>Courier &amp; contractor</small></span>
+            <span className="avatar">RE</span>
+            <span><strong style={{ fontSize: 12 }}>Rider example</strong><small>Illustrative account</small></span>
             <Settings style={{ marginLeft: 'auto', width: 15, opacity: .55 }} />
           </Link>
         </div>
       </aside>
       <main className="workspace">
         <header className="topbar">
-          <div className="crumb"><span>Ledgerly</span><span style={{ margin: '0 7px', opacity: .5 }}>/</span><strong>{current?.label ?? 'Workspace'}</strong></div>
+          <div className="crumb"><span>LECOVA</span><span style={{ margin: '0 7px', opacity: .5 }}>/</span><strong>{current?.label ?? 'Workspace'}</strong></div>
           <div className="top-actions">
             <button className="icon-button" type="button" aria-label="Open menu" data-testid="button-open-menu"><Menu /></button>
             <Link href="/settings" className="icon-button" aria-label="Open settings" data-testid="link-settings"><Settings /></Link>
-            <span className="avatar">JR</span>
+            <span className="avatar">RE</span>
           </div>
         </header>
         {children}
