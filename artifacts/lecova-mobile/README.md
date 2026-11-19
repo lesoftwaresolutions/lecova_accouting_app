@@ -1,8 +1,12 @@
 # LECOVA Mobile
 
-Native Expo app foundation for invited LECOVA beta testers. It uses the Firebase
-JavaScript SDK for email/password authentication and Firestore records. The
-existing PostgreSQL Rider example remains separate and is not imported.
+Native Expo app for invited LECOVA beta testers. It uses the Firebase JavaScript
+SDK for email/password authentication and Firestore records. The mobile and web
+accounting stores are separate today; they do not synchronize. The product
+roadmap targets a shared backend and database. See
+`../../docs/LECOVA_PRODUCT_SCOPE_AND_ROADMAP.md` for the target architecture and
+staged plan. The existing PostgreSQL Rider example remains separate and is not
+imported.
 
 ## Firebase setup
 

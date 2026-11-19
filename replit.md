@@ -33,12 +33,16 @@ LECOVA is a UK accounting product in development, with a public marketing websit
 - Keep the marketing website and accounting app as separate artifacts in this same Replit project; do not create another project for LECOVA.
 - The existing accounting records remain in the built-in PostgreSQL database and are not changed by website or brand work.
 - Existing seeded account values are illustrative demo data, not real customer financial records; keep that clear in the UI.
-- Firebase has not been configured or connected. Do not replace or migrate the existing database without an explicit, reviewed plan.
+- The web accounting app currently uses PostgreSQL/Drizzle; the mobile app currently uses Firebase Auth and Firestore. They do not synchronize.
+- The product target is one shared backend and database with web/mobile parity. Treat consolidation and synchronization as roadmap work; preserve existing data and do not claim this target is implemented until it is shipped and tested.
+- Do not migrate records or change database storage without an audited, non-destructive implementation plan.
 - Do not publish the product, activate paid services, or expose private beta links without the user's approval.
 
 ## Product
 
-The marketing site describes currently available manual records, mileage tracking and year-end Self Assessment preparation separately from planned invoicing, receipt OCR, bank feeds and mobile releases. The accounting app currently includes dashboard, transaction, mileage, Self Assessment, settings and workspace-shell pages.
+The target product scope and staged roadmap are documented in `docs/LECOVA_PRODUCT_SCOPE_AND_ROADMAP.md`. It covers sole traders, delivery workers, small businesses and limited companies in one platform. Keep current capabilities distinct from planned work in all product copy.
+
+The current web accounting app includes dashboard, transaction, mileage, Self Assessment, settings and workspace-shell pages. The mobile app is a separate Firebase-backed implementation today; automatic web/mobile synchronization is a future roadmap goal, not a current capability.
 
 ## User preferences
 
@@ -56,3 +60,4 @@ The marketing site describes currently available manual records, mileage trackin
 ## Pointers
 
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- See `docs/LECOVA_PRODUCT_SCOPE_AND_ROADMAP.md` for target capabilities, current architecture gaps, implementation order and acceptance criteria
