@@ -22,11 +22,11 @@ function NativeTabLayout() {
         <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="transactions">
-        <NativeTabs.Trigger.Icon sf="list.bullet.rectangle" md="receipt-long" />
+        <NativeTabs.Trigger.Icon sf="list.bullet.rectangle" md="receipt_long" />
         <NativeTabs.Trigger.Label>Records</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="mileage">
-        <NativeTabs.Trigger.Icon sf="car" md="directions-car" />
+        <NativeTabs.Trigger.Icon sf="car" md="directions_car" />
         <NativeTabs.Trigger.Label>Mileage</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="statement">
@@ -101,7 +101,7 @@ function ClassicTabLayout() {
             <Feather
               name="file-text"
               size={21}
-              color={focused ? colors.primary : color}
+              color={focused ? colors.primary : colors.mutedForeground}
             />
           ),
         }}
@@ -114,7 +114,7 @@ function ClassicTabLayout() {
             <Feather
               name="navigation"
               size={21}
-              color={focused ? colors.primary : color}
+              color={focused ? colors.primary : colors.mutedForeground}
             />
           ),
         }}
@@ -127,7 +127,7 @@ function ClassicTabLayout() {
             <Feather
               name="clipboard"
               size={21}
-              color={focused ? colors.primary : color}
+              color={focused ? colors.primary : colors.mutedForeground}
             />
           ),
         }}

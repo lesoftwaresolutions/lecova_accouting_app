@@ -1,10 +1,10 @@
 ---
 name: Accounting data platform
-description: The accounting app uses the project's built-in PostgreSQL and Drizzle layer for its first-party records.
+description: The web accounting app uses PostgreSQL; LECOVA mobile uses Firebase Auth and Firestore separately.
 ---
 
-The first-party accounting records are stored through the monorepo's built-in PostgreSQL and Drizzle layer rather than an external Supabase connection.
+The web accounting artifact continues to store its first-party records through the monorepo's built-in PostgreSQL and Drizzle layer. The LECOVA mobile app uses Firebase Auth and Firestore as a separate data source; the two are not synchronized or migrated.
 
-**Why:** The Replit project already provides a managed PostgreSQL database and shared DB package, which avoids adding an external credential dependency for the initial product build.
+**Why:** The user chose Firebase Auth and Firestore for the mobile app while preserving the existing web app's PostgreSQL data.
 
-**How to apply:** Keep future accounting entities in `lib/db/src/schema`, expose them through the shared API server, and preserve environment-based configuration if an external provider is added later.
+**How to apply:** Keep web accounting entities in the shared PostgreSQL/API layer and mobile records in the mobile Firebase project. Do not add cross-platform synchronization or migrate records unless requested.

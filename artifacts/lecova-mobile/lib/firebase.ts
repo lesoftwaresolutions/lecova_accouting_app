@@ -2,12 +2,19 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getApp, getApps, initializeApp, type FirebaseOptions } from 'firebase/app';
 import {
   getAuth,
-  getReactNativePersistence,
   initializeAuth,
   type Auth,
 } from 'firebase/auth';
+import * as FirebaseAuth from 'firebase/auth';
 import { getFirestore, type Firestore } from 'firebase/firestore';
 import { Platform } from 'react-native';
+
+type AuthDependencies = NonNullable<Parameters<typeof initializeAuth>[1]>;
+type NativeAuthModule = typeof FirebaseAuth & {
+  getReactNativePersistence?: (
+    storage: typeof AsyncStorage,
+  ) => NonNullable<AuthDependencies['persistence']>;
+};
 
 const rawConfig = {
   apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
@@ -51,9 +58,15 @@ function createAuth(app: NonNullable<typeof firebaseApp>): Auth {
     return getAuth(app);
   }
 
+  const getNativePersistence = (FirebaseAuth as NativeAuthModule)
+    .getReactNativePersistence;
+  if (typeof getNativePersistence !== 'function') {
+    throw new Error('Firebase React Native persistence is unavailable in this build.');
+  }
+
   try {
     return initializeAuth(app, {
-      persistence: getReactNativePersistence(AsyncStorage),
+      persistence: getNativePersistence(AsyncStorage),
     });
   } catch (error) {
     if (
