@@ -39,6 +39,12 @@ Business profiles share the same accounting engine and, at the target state, the
 - Financial reporting and tax preparation
 - An AI accounting assistant when implemented and clearly described
 
+### Core record requirements
+
+Income records should support customer details, payment date, category, payment method and supporting documents. Expense records should support categories, supplier details, VAT, payment method, receipts, business-use percentage and duplicate warnings.
+
+Invoice management should support creating and editing invoices, customer details, line items, VAT, discounts, due dates, payment tracking, paid/unpaid/overdue statuses, PDF generation, and email or sharing when those delivery features are implemented. Copying an invoice must create a new draft with its own unique invoice number and record; it must never modify the original.
+
 ### Current architecture and gap
 
 - The web accounting app stores records through the shared API and PostgreSQL/Drizzle layer.
@@ -69,6 +75,18 @@ Users must be able to enter journeys manually, including date, start, destinatio
 
 Use configurable HMRC rules for the relevant business type, vehicle and tax year. Do not automatically apply employee bicycle mileage allowances as sole-trader deductions or apply a mileage method where the user or vehicle is not eligible.
 
+## Documents and statement imports
+
+Plan mobile camera capture, website webcam capture where available, image/PDF upload, multi-page documents, receipt and invoice scanning, OCR and assisted field identification. Extract supplier, invoice number, dates, descriptions, net, VAT and gross amounts. Let users review and correct extracted values before saving, and securely retain the original document with its accounting record. Do not automatically post uncertain extractions.
+
+Bank-statement conversion should support PDF and supported transaction files, extracting transaction date, description, money in, money out and balance. Include duplicate detection, category suggestions, transaction review, opening/closing balance checks and balance verification. Users must classify transactions; do not assume every incoming transaction is business income or every outgoing transaction is an allowable expense.
+
+Google Sheets export requires secure Google authentication and appropriate user permissions. Do not expose Google credentials in frontend code.
+
+## AI assistant safeguards
+
+When implemented, the assistant may answer questions using the authenticated user's actual accounting data, such as monthly income, expenses, overdue invoices, estimated profit, mileage or financial-year summaries. Enforce the user's data permissions, avoid inventing figures and do not modify accounting records without explicit confirmation.
+
 ## Dashboards and tax preparation
 
 Provide tailored views without creating separate financial systems:
@@ -82,7 +100,7 @@ The financial overview should distinguish total business income, platform and ot
 
 Tax preparation should use the UK tax year (6 April to 5 April) and organize income, expenses, mileage, platform statements, receipts and profit-and-loss summaries. Plan downloadable Excel and PDF reports. Tax calculations must be configurable by tax year, explain their assumptions and be clearly marked as estimates—not professional tax advice or an actual tax liability.
 
-Making Tax Digital compatibility and future HMRC integrations are roadmap items. Do not claim HMRC approval, MTD compliance or a live HMRC connection unless verified and shipped.
+Use GBP and UK date formatting. Making Tax Digital compatibility and future HMRC integrations are roadmap items. Research current HMRC rules before implementing calculations. Do not claim HMRC approval, MTD compatibility, tax filing functionality or a live HMRC connection unless verified and shipped.
 
 ## Beginner experience and platform parity
 
@@ -114,4 +132,7 @@ Complete and test one stage at a time. Do not start all modules simultaneously.
 - Keep integrations and AI capabilities truthful and accurately labeled.
 - Make calculations accurate, auditable, validated and tax-year specific where applicable.
 - Enforce secure account-level access and verify web/mobile parity for supported features.
+- Keep invoice duplication non-destructive; require user review of OCR and imported transactions; keep AI assistance read-only unless the user explicitly confirms a change.
 - Test the stage's behavior and document the result, limitations and outstanding work before moving to the next stage.
+
+Development and data-protection procedures for this roadmap are in `docs/LECOVA_SAFE_DEVELOPMENT_GUIDELINES.md`.

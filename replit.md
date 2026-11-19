@@ -36,6 +36,7 @@ LECOVA is a UK accounting product in development, with a public marketing websit
 - The web accounting app currently uses PostgreSQL/Drizzle; the mobile app currently uses Firebase Auth and Firestore. They do not synchronize.
 - The product target is one shared backend and database with web/mobile parity. Treat consolidation and synchronization as roadmap work; preserve existing data and do not claim this target is implemented until it is shipped and tested.
 - Do not migrate records or change database storage without an audited, non-destructive implementation plan.
+- Before significant code or data changes, follow `docs/LECOVA_SAFE_DEVELOPMENT_GUIDELINES.md` for baseline audits, checkpoints, backups and rollback planning.
 - Do not publish the product, activate paid services, or expose private beta links without the user's approval.
 
 ## Product
@@ -61,3 +62,4 @@ The current web accounting app includes dashboard, transaction, mileage, Self As
 
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
 - See `docs/LECOVA_PRODUCT_SCOPE_AND_ROADMAP.md` for target capabilities, current architecture gaps, implementation order and acceptance criteria
+- See `docs/LECOVA_SAFE_DEVELOPMENT_GUIDELINES.md` before feature work or changes to authentication, storage, APIs or existing data
