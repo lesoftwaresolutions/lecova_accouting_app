@@ -135,7 +135,7 @@ export function BrandHeader({
               fontSize: 10,
             }}
           >
-            Clear accounts. Confident business.
+            by LE Software Solutions
           </Text>
         </View>
         {right}
