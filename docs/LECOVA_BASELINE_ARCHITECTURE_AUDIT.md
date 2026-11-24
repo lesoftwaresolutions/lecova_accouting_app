@@ -41,11 +41,19 @@ The development PostgreSQL database currently contains:
 
 Only aggregate row counts were queried; no record contents were read. Project documentation identifies the existing web values as illustrative demo data. This inventory is for the development database only and says nothing about production or Firestore. Firestore account and record counts, record contents, and deployed security rules were not accessible through this audit.
 
+## Firebase inventory status
+
+The user-approved target is PostgreSQL for shared accounting records, with Firebase Authentication retained for sign-in. The user also chose to migrate existing Firebase records after the inventory and migration plan are reviewed.
+
+The supplied service-account credential is valid and can obtain a Google access token for the `lecova-107a2` project. Count-only Firestore requests and the read-only Firebase Rules release lookup were rejected with HTTP 403. No Firestore document values were returned, and no writes or deletes were attempted. The deployed rules therefore could not be compared with the repository's `firestore.rules`.
+
+The service account needs read-only project access for Firestore data (`Cloud Datastore Viewer`, `roles/datastore.viewer`) and deployed security rules (`Firebase Rules Viewer`, `roles/firebaserules.viewer`). See Google's [Firestore IAM roles](https://docs.cloud.google.com/iam/docs/roles-permissions/firestore) and [Firebase Rules IAM roles](https://docs.cloud.google.com/iam/docs/roles-permissions/firebaserules). After those permissions are granted, repeat the aggregate-only inventory before drafting the migration mapping. Do not begin importing records until the target environment, reconciliation checks and rollback plan are agreed.
+
 ## Verification results
 
 - TypeScript checks passed for the mobile app, accounting web app, public website and shared libraries.
 - The API typecheck and bundle build failed because `drizzle-orm` and `drizzle-zod` could not be resolved from the current installed workspace dependencies. This is an environment/dependency blocker that must be repaired before relying on the API or testing a conversion.
-- No migration, production database query, Firebase data read, or destructive operation was performed.
+- No migration, Firebase document read, or destructive operation was performed. The earlier production database query found that this project has no production database.
 
 ## Conversion blockers and risks
 
@@ -60,9 +68,9 @@ Only aggregate row counts were queried; no record contents were read. Project do
 
 1. Repair and verify the API build and runtime without changing stored records.
 2. Decide the identity and access model for both web and mobile, then implement and test server-side business ownership checks before connecting mobile to the API.
-3. Inventory Firestore data and confirm the deployed rules using an authorized Firebase-side inspection. Keep Firebase as the current source until that inventory and a migration plan are reviewed.
-4. Use PostgreSQL as the likely shared accounting store because the web app already uses it; Firebase Authentication could remain as the identity provider only if the API securely verifies its tokens. This is a recommendation, not an implemented or approved migration decision.
+3. Complete the aggregate-only Firestore inventory and confirm the deployed rules using an authorized Firebase-side inspection. The current service-account credential needs the read-only roles listed above. Keep Firebase as the current source until that inventory and a migration plan are reviewed.
+4. Use PostgreSQL as the shared accounting store and retain Firebase Authentication as the identity provider, as selected by the user. The API must securely verify Firebase ID tokens.
 5. Define shared schemas and an idempotent, non-destructive migration with record counts, field-level validation, duplicate handling, checkpoint/backup coverage and a tested rollback before moving any records.
 6. Switch one narrow workflow at a time, test web/mobile reads and writes under separate accounts, and keep the old source intact until reconciliation succeeds.
 
-**Status:** Baseline audit complete. No conversion has started. Firebase inventory and the final shared-backend decision remain prerequisites to moving data.
+**Status:** Baseline audit complete and target architecture selected. No conversion has started. Firebase inventory is blocked on service-account IAM permissions; migration planning and implementation remain pending.
