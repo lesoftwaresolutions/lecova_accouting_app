@@ -13,7 +13,7 @@ export const badRequest = (message: string) => new HttpError(400, "bad_request",
  * for local development. Set ALLOWED_ORIGINS (comma separated) on the hosted
  * project to limit which websites may call the functions.
  */
-function corsHeaders(req: Request): Record<string, string> {
+export function corsHeaders(req: Request): Record<string, string> {
   const allowed = (optionalEnv("ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   const origin = req.headers.get("origin") ?? "";
   const allowOrigin = allowed.length === 0 ? "*" : allowed.includes(origin) ? origin : allowed[0];
@@ -22,6 +22,8 @@ function corsHeaders(req: Request): Record<string, string> {
     "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-business-id",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Max-Age": "600",
+    // Lets the web app read the download's file name.
+    "Access-Control-Expose-Headers": "Content-Disposition",
     Vary: "Origin",
   };
 }

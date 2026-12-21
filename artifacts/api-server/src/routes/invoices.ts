@@ -9,6 +9,7 @@ import { penceToDb, toPence } from "../lib/money";
 import { addDays, daysBetween, taxYearForDate, todayISO } from "../lib/periods";
 import { ctxOf, requireBusiness } from "../middlewares/auth";
 import { allocateInvoiceNumber, calculateInvoice, invoicePdf } from "../services/invoices";
+import { invoicePdfFilename } from "../services/invoice-pdf";
 
 const router: IRouter = Router();
 
@@ -245,7 +246,7 @@ router.get("/invoices/:id/pdf", requireBusiness("read"), async (req, res) => {
   const inv = await loadInvoice(business.id, paramId(req));
   const pdf = await invoicePdf(business, inv);
   res.setHeader("Content-Type", "application/pdf");
-  res.setHeader("Content-Disposition", `attachment; filename="${inv.invoiceNumber.replace(/[^A-Za-z0-9-]/g, "")}.pdf"`);
+  res.setHeader("Content-Disposition", `attachment; filename="${invoicePdfFilename(inv)}"`);
   res.setHeader("Cache-Control", "private, no-store");
   res.send(pdf);
 });

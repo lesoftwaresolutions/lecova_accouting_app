@@ -12,7 +12,10 @@
     "@supabase/supabase-js": "^2.100.0",
     "@workspace/api-zod": "workspace:*",
     "@workspace/contracts": "workspace:*",
-    "@workspace/doc-parsing": "workspace:*"
+    "@workspace/doc-parsing": "workspace:*",
+    "@workspace/supabase-api": "workspace:*",
+    "exceljs": "^4.4.0",
+    "pdfkit": "^0.21.0"
   },
   "devDependencies": {
     "@workspace/db": "workspace:*",

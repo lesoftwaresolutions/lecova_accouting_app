@@ -484,7 +484,9 @@
     // compares in code; the platform check is off because that key is not a user token.
     "cleanup-uploads": { "enabled": true, "verify_jwt": false, "entrypoint": "./functions/cleanup-uploads/index.ts" },
     // Checks each uploaded file's content before it becomes a document (signed-in users only).
-    "documents-intake": { "enabled": true, "verify_jwt": true, "entrypoint": "./functions/documents-intake/index.ts" }
+    "documents-intake": { "enabled": true, "verify_jwt": true, "entrypoint": "./functions/documents-intake/index.ts" },
+    // CSV and Excel exports and invoice PDFs, read as the signed-in user.
+    "exports": { "enabled": true, "verify_jwt": true, "entrypoint": "./functions/exports/index.ts" }
   },
 
   "analytics": {

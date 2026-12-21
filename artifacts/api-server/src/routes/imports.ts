@@ -11,7 +11,8 @@ import { importBatchDto } from "../lib/dto";
 import { HttpError, badRequest, notFound, paramId, parse, queryString } from "../lib/http";
 import { penceToDb, toPence } from "../lib/money";
 import { addDays } from "../lib/periods";
-import { toCsv, toXlsx, type Sheet } from "../lib/tabular";
+import { toCsv, toXlsx } from "../lib/tabular";
+import { statementSheet } from "../services/export-sheets";
 import { singleUpload, validateUpload } from "../lib/uploads";
 import { ctxOf, requireBusiness } from "../middlewares/auth";
 import { storeDocument } from "../services/documents";
@@ -251,19 +252,7 @@ router.get("/imports/:id/export", requireBusiness("read"), async (req, res) => {
   const { business } = ctxOf(req);
   const batch = await loadBatch(business.id, paramId(req));
   const rows = await db.select().from(importRowsTable).where(eq(importRowsTable.batchId, batch.id)).orderBy(asc(importRowsTable.rowIndex));
-  const sheet: Sheet = {
-    name: "Statement",
-    columns: [
-      { header: "Date", key: "date", width: 12 },
-      { header: "Description", key: "description", width: 44 },
-      { header: "Money in (£)", key: "moneyIn", money: true },
-      { header: "Money out (£)", key: "moneyOut", money: true },
-      { header: "Balance (£)", key: "balance", money: true },
-      { header: "Confidence", key: "confidence", width: 11 },
-      { header: "Issues", key: "issues", width: 40 },
-    ],
-    rows: importBatchDto(batch, rows).rows!.map((r) => ({ ...r, issues: r.issues.join("; ") })),
-  };
+  const sheet = statementSheet(batch, rows);
   const format = queryString(req, "format") === "xlsx" ? "xlsx" : "csv";
   res.setHeader("Cache-Control", "private, no-store");
   await audit(req, "export.download", "import_batch", batch.id, { format });

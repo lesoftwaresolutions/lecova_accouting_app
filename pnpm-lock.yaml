@@ -241,6 +241,9 @@ importers:
         specifier: 'catalog:'
         version: 3.25.76
     devDependencies:
+      '@supabase/supabase-js':
+        specifier: ^2.100.0
+        version: 2.120.1(@opentelemetry/api@1.10.0)
       '@types/cookie-parser':
         specifier: ^1.4.10
         version: 1.4.10(@types/express@5.0.6)
@@ -268,6 +271,9 @@ importers:
       '@types/supertest':
         specifier: ^7.2.1
         version: 7.2.1
+      '@workspace/supabase-api':
+        specifier: workspace:*
+        version: link:../../lib/supabase-api
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -923,6 +929,9 @@ importers:
       '@replit/vite-plugin-runtime-error-modal':
         specifier: 'catalog:'
         version: 0.0.6
+      '@supabase/supabase-js':
+        specifier: ^2.100.0
+        version: 2.120.1(@opentelemetry/api@1.10.0)
       '@tailwindcss/typography':
         specifier: ^0.5.15
         version: 0.5.20(tailwindcss@4.3.3)
@@ -953,6 +962,9 @@ importers:
       '@workspace/ocr-engine':
         specifier: workspace:*
         version: link:../../lib/ocr-engine
+      '@workspace/supabase-api':
+        specifier: workspace:*
+        version: link:../../lib/supabase-api
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1
@@ -1098,6 +1110,15 @@ importers:
       '@workspace/doc-parsing':
         specifier: workspace:*
         version: link:../doc-parsing
+      '@workspace/supabase-api':
+        specifier: workspace:*
+        version: link:../supabase-api
+      exceljs:
+        specifier: ^4.4.0
+        version: 4.4.0
+      pdfkit:
+        specifier: ^0.21.0
+        version: 0.21.0
     devDependencies:
       '@workspace/db':
         specifier: workspace:*
@@ -1139,6 +1160,31 @@ importers:
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
+      typescript:
+        specifier: ~5.9.3
+        version: 5.9.3
+
+  lib/supabase-api:
+    dependencies:
+      '@supabase/supabase-js':
+        specifier: ^2.100.0
+        version: 2.120.1(@opentelemetry/api@1.10.0)
+      '@workspace/api-zod':
+        specifier: workspace:*
+        version: link:../api-zod
+      '@workspace/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@workspace/doc-parsing':
+        specifier: workspace:*
+        version: link:../doc-parsing
+      zod:
+        specifier: 'catalog:'
+        version: 3.25.76
+    devDependencies:
+      '@workspace/db':
+        specifier: workspace:*
+        version: link:../db
       typescript:
         specifier: ~5.9.3
         version: 5.9.3

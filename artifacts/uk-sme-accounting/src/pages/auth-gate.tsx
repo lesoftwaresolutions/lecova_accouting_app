@@ -1,11 +1,11 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword } from 'firebase/auth';
 import { ACTIVITIES, BUSINESS_TYPES, type BusinessInput } from '@workspace/contracts';
 import { LecovaMark } from '@/components/lecova-mark';
 import { Field, Notice } from '@/components/kit';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
-import { devBypassAvailable, firebaseAuth } from '@/lib/firebase';
+import { authBackend } from '@/lib/auth-backends';
+import { devBypassAvailable } from '@/lib/firebase';
 
 function Screen({ children }: { children: ReactNode }) {
   return (
@@ -18,18 +18,8 @@ function Screen({ children }: { children: ReactNode }) {
   );
 }
 
-const firebaseMessage = (e: unknown) => {
-  const code = (e as { code?: string })?.code ?? '';
-  if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) return 'That email and password do not match an account.';
-  if (code.includes('email-already-in-use')) return 'There is already an account for this email. Sign in instead.';
-  if (code.includes('weak-password')) return 'Choose a password of at least 8 characters.';
-  if (code.includes('too-many-requests')) return 'Too many attempts. Please wait a few minutes and try again.';
-  if (code.includes('network')) return 'You appear to be offline. Check your connection.';
-  return e instanceof Error ? e.message : 'Something went wrong.';
-};
-
 export function SignIn() {
-  const auth = firebaseAuth();
+  const auth = authBackend.configured ? authBackend : null;
   const { signInDev } = useAuth();
   const [mode, setMode] = useState<'signin' | 'create' | 'reset'>('signin');
   const [email, setEmail] = useState('');
@@ -37,6 +27,18 @@ export function SignIn() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
+  const [unconfirmed, setUnconfirmed] = useState<string | null>(null);
+
+  const resend = async () => {
+    if (!auth || !unconfirmed) return;
+    try {
+      await auth.resendVerification(unconfirmed);
+      setError(null);
+      setInfo('Another link is on its way.');
+    } catch (err) {
+      setError(auth.message(err));
+    }
+  };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -48,18 +50,22 @@ export function SignIn() {
     }
     setBusy(true);
     try {
-      if (mode === 'signin') await signInWithEmailAndPassword(auth, email.trim(), password);
+      if (mode === 'signin') await auth.signIn(email.trim(), password);
       else if (mode === 'create') {
-        if (password.length < 8) throw Object.assign(new Error(), { code: 'weak-password' });
-        const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
-        await sendEmailVerification(cred.user);
+        if (password.length < 8) throw Object.assign(new Error(), { code: auth.kind === 'firebase' ? 'weak-password' : 'weak_password' });
+        const result = await auth.signUp(email.trim(), password);
+        if (result === 'check_email') {
+          setInfo(`We sent a link to ${email.trim()}. Open it to confirm your email, then sign in here.`);
+          setMode('signin');
+        }
       } else {
-        await sendPasswordResetEmail(auth, email.trim());
+        await auth.sendPasswordReset(email.trim());
         setInfo('If an account exists for that email, a reset link is on its way.');
         setMode('signin');
       }
     } catch (err) {
-      setError(firebaseMessage(err));
+      setError(auth.message(err));
+      if ((err as { code?: string })?.code === 'email_not_confirmed') setUnconfirmed(email.trim());
     } finally {
       setBusy(false);
     }
@@ -78,6 +84,7 @@ export function SignIn() {
           <Field label="Password"><input className="input" type="password" autoComplete={mode === 'create' ? 'new-password' : 'current-password'} required minLength={mode === 'create' ? 8 : undefined} value={password} onChange={(e) => setPassword(e.target.value)} data-testid="input-password" /></Field>
         )}
         {error && <Notice tone="error">{error}</Notice>}
+        {error && unconfirmed && <button type="button" className="chip" onClick={() => void resend()}>Resend confirmation link</button>}
         {info && <Notice>{info}</Notice>}
         <button className="button button-primary" disabled={busy} data-testid="button-submit-auth">{mode === 'create' ? 'Create login' : mode === 'reset' ? 'Send reset link' : 'Sign in'}</button>
       </form>
@@ -114,10 +121,49 @@ export function VerifyEmail() {
       <p className="subhead" style={{ marginBottom: 16 }}>We sent a link to {user?.email}. Open it, then come back and press “I've verified”.</p>
       {msg && <Notice>{msg}</Notice>}
       <div className="inline">
-        <button className="button button-primary" onClick={async () => { await user?.reload(); await user?.getIdToken(true); await refresh(); }} data-testid="button-verified">I've verified</button>
-        <button className="button button-ghost" onClick={async () => { if (user) { await sendEmailVerification(user); setMsg('Another link is on its way.'); } }}>Resend link</button>
+        <button className="button button-primary" onClick={async () => { await authBackend.reload(); await refresh(); }} data-testid="button-verified">I've verified</button>
+        <button className="button button-ghost" onClick={async () => { if (user) { await authBackend.resendVerification(user.email); setMsg('Another link is on its way.'); } }}>Resend link</button>
         <button className="button button-ghost" onClick={() => void signOut()}>Sign out</button>
       </div>
+    </Screen>
+  );
+}
+
+/** After following a password reset link (Supabase): choose the new password here. */
+export function SetNewPassword() {
+  const { finishRecovery, signOut } = useAuth();
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    if (password.length < 8) return setError('Choose a password of at least 8 characters.');
+    if (password !== confirm) return setError('The two passwords do not match.');
+    setBusy(true);
+    try {
+      await authBackend.setNewPassword(password);
+      finishRecovery();
+    } catch (err) {
+      setError(authBackend.message(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Screen>
+      <h1>Choose a new password</h1>
+      <p className="subhead" style={{ marginBottom: 18 }}>Use at least 8 characters. You will stay signed in on this device.</p>
+      <form className="stack" onSubmit={submit}>
+        <Field label="New password"><input className="input" type="password" autoComplete="new-password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} data-testid="input-new-password" /></Field>
+        <Field label="Type it again"><input className="input" type="password" autoComplete="new-password" required minLength={8} value={confirm} onChange={(e) => setConfirm(e.target.value)} data-testid="input-confirm-password" /></Field>
+        {error && <Notice tone="error">{error}</Notice>}
+        <div className="inline">
+          <button className="button button-primary" disabled={busy} data-testid="button-save-password">Save password</button>
+          <button type="button" className="button button-ghost" onClick={() => void signOut()}>Cancel</button>
+        </div>
+      </form>
     </Screen>
   );
 }
@@ -199,7 +245,9 @@ export function Unconfigured() {
   return (
     <Screen>
       <h1>Sign-in is not configured</h1>
-      <p className="subhead">This build has no Firebase web configuration. Set the EXPO_PUBLIC_FIREBASE_* (or VITE_FIREBASE_*) variables, including the API key, and rebuild.</p>
+      <p className="subhead">{authBackend.kind === 'supabase'
+        ? 'This build has no Supabase configuration. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (the public anon key, never the service-role key) and rebuild.'
+        : 'This build has no Firebase web configuration. Set the EXPO_PUBLIC_FIREBASE_* (or VITE_FIREBASE_*) variables, including the API key, and rebuild.'}</p>
     </Screen>
   );
 }

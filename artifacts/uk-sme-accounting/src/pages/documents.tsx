@@ -176,7 +176,7 @@ export default function Documents() {
   const waiting = (query.data ?? []).filter((d) => d.status === 'needs_review' || d.status === 'failed').length;
 
   return <section className="content">
-    <PageHeading eyebrow="Capture" title="Receipts & documents" description="Upload or photograph receipts, invoices and platform statements. LECOVA reads them on its own server (no paid AI service) and waits for you to check before saving." />
+    <PageHeading eyebrow="Capture" title="Receipts & documents" description="Upload or photograph receipts, invoices and platform statements. LECOVA reads them itself (no paid AI service) and waits for you to check before saving." />
     {writable && (
       <div className={`drop-zone ${dragging ? 'dragging' : ''}`} onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={onDrop} style={{ marginBottom: 18 }}>
         <div className="inline" style={{ justifyContent: 'center', marginBottom: 12 }}>

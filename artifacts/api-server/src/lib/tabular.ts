@@ -28,7 +28,13 @@ export function toCsv(sheet: Sheet): string {
 }
 
 export async function toXlsx(sheets: Sheet[]): Promise<Buffer> {
-  const wb = new ExcelJS.Workbook();
+  return Buffer.from(await xlsxBytes(ExcelJS, sheets));
+}
+
+/** The workbook as bytes. ExcelJS is passed in so the Edge Function can use its browser build. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function xlsxBytes(Excel: any, sheets: Sheet[]): Promise<Uint8Array> {
+  const wb = new Excel.Workbook();
   wb.creator = "LECOVA";
   wb.created = new Date();
   for (const sheet of sheets) {
@@ -45,5 +51,5 @@ export async function toXlsx(sheets: Sheet[]): Promise<Buffer> {
       if (c.money) ws.getColumn(i + 1).numFmt = '"£"#,##0.00;[Red]-"£"#,##0.00';
     });
   }
-  return Buffer.from(await wb.xlsx.writeBuffer());
+  return new Uint8Array(await wb.xlsx.writeBuffer());
 }

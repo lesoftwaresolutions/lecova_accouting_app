@@ -21,7 +21,7 @@ import Platforms from '@/pages/platforms';
 import Reports from '@/pages/reports';
 import Assistant from '@/pages/assistant';
 import NotFound from '@/pages/not-found';
-import { NotInvited, Onboarding, SignIn, StatusScreen, Unconfigured, VerifyEmail } from '@/pages/auth-gate';
+import { NotInvited, Onboarding, SetNewPassword, SignIn, StatusScreen, Unconfigured, VerifyEmail } from '@/pages/auth-gate';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -66,6 +66,7 @@ function Gate() {
     case 'signed_out': return <SignIn />;
     case 'not_invited': return <NotInvited />;
     case 'unverified': return <VerifyEmail />;
+    case 'recovery': return <SetNewPassword />;
     case 'needs_business': return <Onboarding />;
     case 'error': return <StatusScreen title="LECOVA could not connect" message={error ?? 'Please try again.'} action={<div className="inline"><button className="button button-primary" onClick={() => void refresh()}>Try again</button><button className="button button-ghost" onClick={() => void signOut()}>Sign out</button></div>} />;
     case 'ready': return <Router />;

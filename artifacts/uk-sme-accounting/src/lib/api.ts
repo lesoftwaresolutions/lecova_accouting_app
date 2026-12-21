@@ -1,4 +1,7 @@
 import { setAuthTokenGetter } from '@workspace/api-client-react';
+import { createSupabaseApi, SupabaseApiError } from '@workspace/supabase-api';
+import { readReceipt, readStatement } from './document-reader';
+import { supabase, supabaseAnonKey, supabaseUrl } from './supabase';
 
 export class ApiError extends Error {
   constructor(
@@ -55,7 +58,40 @@ async function toError(res: Response): Promise<ApiError> {
   return new ApiError(res.status, body.error ?? 'error', body.message ?? fallback, body.details);
 }
 
+/**
+ * With VITE_DATA_BACKEND=supabase, the same paths are answered from Supabase
+ * (lib/supabase-api) instead of the API server, with the same responses.
+ */
+const supabaseApi = supabase
+  ? createSupabaseApi({
+      supabase,
+      url: supabaseUrl,
+      anonKey: supabaseAnonKey,
+      businessId: () => businessId,
+      reader: {
+        readReceipt: (file, filename, kind) => readReceipt(new File([file], filename), kind),
+        readStatement: (file, filename) => readStatement(new File([file], filename)),
+      },
+    })
+  : null;
+
+export function resetApiCache() {
+  supabaseApi?.reset();
+}
+
+function toApiError(e: unknown): unknown {
+  if (e instanceof SupabaseApiError) return new ApiError(e.status, e.code, e.message, e.details);
+  return e;
+}
+
 export async function api<T>(path: string, init: { method?: string; body?: unknown; form?: FormData } = {}): Promise<T> {
+  if (supabaseApi) {
+    try {
+      return await supabaseApi.request<T>(path, init);
+    } catch (e) {
+      throw toApiError(e);
+    }
+  }
   const h = await headers();
   let body: BodyInit | undefined;
   if (init.form) body = init.form;
@@ -71,6 +107,13 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
 
 /** Fetches an authenticated file (PDF, CSV, receipt image) as a Blob. */
 export async function apiBlob(path: string): Promise<Blob> {
+  if (supabaseApi) {
+    try {
+      return (await supabaseApi.file(path)).blob;
+    } catch (e) {
+      throw toApiError(e);
+    }
+  }
   const res = await fetch(`${apiBase}${path}`, { headers: await headers() });
   if (!res.ok) throw await toError(res);
   return res.blob();

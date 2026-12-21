@@ -1,0 +1,25 @@
+{
+  "name": "@workspace/supabase-api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Runs the LECOVA API (the same paths and response shapes as the API server) on Supabase: Auth, PostgreSQL with Row Level Security, Storage and Edge Functions. Used by the web app now and the mobile app in stage 8.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./rows": "./src/rows.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.100.0",
+    "@workspace/api-zod": "workspace:*",
+    "@workspace/contracts": "workspace:*",
+    "@workspace/doc-parsing": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@workspace/db": "workspace:*",
+    "typescript": "~5.9.3"
+  }
+}

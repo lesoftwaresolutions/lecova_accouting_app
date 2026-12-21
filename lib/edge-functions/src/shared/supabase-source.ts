@@ -8,32 +8,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Business, Invoice, Transaction } from "@workspace/db";
 import type { Ledger, LedgerSource } from "../../../../artifacts/api-server/src/services/ledger-core";
 import { HttpError } from "./http";
+import { toRow } from "@workspace/supabase-api/rows";
 
-const NUMERIC_SCALE: Record<string, Record<string, number>> = {
-  accounting_transactions: { amount: 2, net_amount: 2, vat_amount: 2, vat_rate: 2 },
-  invoices: { subtotal: 2, discount: 2, vat_amount: 2, total: 2, amount_paid: 2 },
-  mileage_logs: { miles: 2, rate_used: 2, amount_claimed: 2, odometer_start: 1, odometer_end: 1 },
-  platform_earnings: { gross_earnings: 2, tips: 2, bonuses: 2, fees: 2, adjustments: 2, refunds_deductions: 2, payout: 2 },
-  businesses: {},
-  vehicles: {},
-};
-const TIMESTAMPS = new Set(["created_at", "updated_at", "deleted_at", "imported_at", "accepted_at", "last_seen_at", "generated_at"]);
-
-const camel = (key: string) => key.replace(/_([a-z0-9])/g, (_, c: string) => c.toUpperCase());
-
-export function toRow<T>(table: string, row: Record<string, unknown>): T {
-  const scales = NUMERIC_SCALE[table] ?? {};
-  const out: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(row)) {
-    let v = value;
-    if (v !== null && v !== undefined) {
-      if (key in scales) v = typeof v === "number" ? v.toFixed(scales[key]) : String(v);
-      else if (TIMESTAMPS.has(key)) v = new Date(String(v));
-    }
-    out[camel(key)] = v;
-  }
-  return out as T;
-}
+export { toRow };
 
 const PAGE = 1000; // PostgREST's max_rows
 
@@ -43,7 +20,7 @@ function fail(error: { message: string; code?: string } | null): never {
 }
 
 /** Builds a fresh query for each page; ordering must be stable so pages do not overlap. */
-async function all<T>(table: string, build: () => any): Promise<T[]> {
+export async function all<T>(table: string, build: () => any): Promise<T[]> {
   const rows: T[] = [];
   for (let start = 0; ; start += PAGE) {
     const { data, error } = await build().range(start, start + PAGE - 1);
