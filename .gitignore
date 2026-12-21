@@ -50,3 +50,6 @@ Thumbs.db
 
 # LECOVA local data (uploaded documents, OCR cache)
 .data/
+
+# Generated Edge Function bundles (lib/edge-functions/build.mjs)
+supabase/functions/*/bundle.js

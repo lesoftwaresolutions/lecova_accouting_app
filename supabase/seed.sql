@@ -6,6 +6,10 @@
 -- test values and are not used anywhere else. The empty token columns must be
 -- '' rather than NULL, or Supabase Auth cannot read the account.
 
+-- Invites first, so the sign-up rules see them and mark them accepted.
+insert into public.beta_invites (email, note) values
+  ('alice.rider@lecova.test', 'dummy'), ('bob.trader@lecova.test', 'dummy');
+
 insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
   confirmation_token, recovery_token, email_change_token_new, email_change, email_change_token_current, reauthentication_token)
 values
@@ -41,5 +45,3 @@ insert into public.accounting_transactions (business_id, kind, date, description
 insert into public.mileage_logs (business_id, date, purpose, miles, amount_claimed, tax_year, vehicle_id) values
   ('bbbbbbbb-0000-4000-8000-000000000002', '2025-08-02', 'Dummy site visit', 100, 45.00, '2025-26', 'bbbbbbbb-0000-4000-8000-0000000000a1');
 
-insert into public.beta_invites (email, note) values
-  ('alice.rider@lecova.test', 'dummy'), ('bob.trader@lecova.test', 'dummy');

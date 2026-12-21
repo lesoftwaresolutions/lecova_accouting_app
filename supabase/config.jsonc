@@ -348,6 +348,14 @@
     //     "uri": "pg-functions://<database>/<schema>/<hook_name>"
     //   }
     // },
+    // LECOVA: invite-only beta. Sign-ups are refused unless the email has an
+    // active beta invite (see migration 20261221160000_invite_only_access.sql).
+    "hook": {
+      "before_user_created": {
+        "enabled": true,
+        "uri": "pg-functions://postgres/public/hook_before_user_created"
+      }
+    },
 
     // Multi-factor-authentication is available to Supabase Pro plan.
     "mfa": {
@@ -464,6 +472,17 @@
     // "secrets": {
     //   "secret_key": "env(SECRET_VALUE)"
     // },
+  },
+
+  // LECOVA Edge Functions. Build the bundles first:
+  //   pnpm --filter @workspace/edge-functions run build
+  "functions": {
+    // Signed-in users only: the platform checks the token, and the function
+    // checks it again and reads data as that user (RLS applies).
+    "reports": { "enabled": true, "verify_jwt": true, "entrypoint": "./functions/reports/index.ts" },
+    // Called by a scheduled job with the service-role key, which the function
+    // compares in code; the platform check is off because that key is not a user token.
+    "cleanup-uploads": { "enabled": true, "verify_jwt": false, "entrypoint": "./functions/cleanup-uploads/index.ts" }
   },
 
   "analytics": {

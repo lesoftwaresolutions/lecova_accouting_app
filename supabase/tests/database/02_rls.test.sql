@@ -8,10 +8,13 @@ create extension if not exists pgtap with schema extensions;
 select plan(50);
 
 -- ------------------------------------------------------------ set-up (as the database owner)
-insert into auth.users (instance_id, id, aud, role, email, raw_user_meta_data, created_at, updated_at) values
-  ('00000000-0000-0000-0000-000000000000', '44444444-4444-4444-8444-444444444444', 'authenticated', 'authenticated', 'carol.viewer@lecova.test', '{}', now(), now()),
-  ('00000000-0000-0000-0000-000000000000', '55555555-5555-4555-8555-555555555555', 'authenticated', 'authenticated', 'dave.editor@lecova.test', '{}', now(), now()),
-  ('00000000-0000-0000-0000-000000000000', '66666666-6666-4666-8666-666666666666', 'authenticated', 'authenticated', 'eve.nobody@lecova.test', '{}', now(), now());
+insert into public.beta_invites (email, note) values
+  ('carol.viewer@lecova.test', 'dummy'), ('dave.editor@lecova.test', 'dummy'), ('eve.nobody@lecova.test', 'dummy')
+  on conflict do nothing;
+insert into auth.users (instance_id, id, aud, role, email, raw_user_meta_data, created_at, updated_at, email_confirmed_at) values
+  ('00000000-0000-0000-0000-000000000000', '44444444-4444-4444-8444-444444444444', 'authenticated', 'authenticated', 'carol.viewer@lecova.test', '{}', now(), now(), now()),
+  ('00000000-0000-0000-0000-000000000000', '55555555-5555-4555-8555-555555555555', 'authenticated', 'authenticated', 'dave.editor@lecova.test', '{}', now(), now(), now()),
+  ('00000000-0000-0000-0000-000000000000', '66666666-6666-4666-8666-666666666666', 'authenticated', 'authenticated', 'eve.nobody@lecova.test', '{}', now(), now(), now());
 insert into public.business_members (business_id, profile_id, role) values
   ('aaaaaaaa-0000-4000-8000-000000000001', '44444444-4444-4444-8444-444444444444', 'viewer'),
   ('aaaaaaaa-0000-4000-8000-000000000001', '55555555-5555-4555-8555-555555555555', 'editor');

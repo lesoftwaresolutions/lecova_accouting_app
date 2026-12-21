@@ -9,44 +9,22 @@ import { Router, type IRouter } from "express";
 import { and, desc, eq, gte, isNull, lte } from "drizzle-orm";
 import {
   CreateMileageBody,
-  GetDashboardResponse,
   GetSelfAssessmentParams,
-  GetSelfAssessmentResponse,
   ListMileageQueryParams,
   ListMileageResponse,
 } from "@workspace/api-zod";
 import { db, mileageLogsTable } from "@workspace/db";
 import { audit } from "../lib/audit";
 import { badRequest } from "../lib/http";
-import { currentTaxYear, daysBetween, isTaxYear, taxYearForDate, taxYearRange, todayISO } from "../lib/periods";
+import { currentTaxYear, isTaxYear, taxYearForDate, taxYearRange } from "../lib/periods";
 import { ctxOf, requireBusiness } from "../middlewares/auth";
 import { dashboard, mileageSummary, taxSummary } from "../services/ledger";
+import { legacyDashboard, legacySelfAssessment } from "../services/legacy-reports";
 
 const router: IRouter = Router();
 
 router.get("/dashboard", requireBusiness("read"), async (req, res) => {
-  const { business } = ctxOf(req);
-  const d = await dashboard(business);
-  res.json(
-    GetDashboardResponse.parse({
-      taxYear: d.taxYear,
-      turnover: d.income,
-      expenses: d.expenses + d.mileageClaimEstimate,
-      profit: d.profit,
-      deadlineDays: d.filingDeadline ? Math.max(0, daysBetween(todayISO(), d.filingDeadline)) : 0,
-      mileageMiles: d.mileageMiles,
-      mileageClaim: d.mileageClaimEstimate,
-      vatProgress: d.vatThreshold.percent,
-      recentActivity: d.recent.slice(0, 5).map((t) => ({
-        id: t.id,
-        label: t.description,
-        detail: t.category,
-        date: t.date,
-        amount: t.amount,
-        kind: t.kind,
-      })),
-    }),
-  );
+  res.json(legacyDashboard(await dashboard(ctxOf(req).business)));
 });
 
 router.get("/mileage", requireBusiness("read"), async (req, res) => {
@@ -107,32 +85,7 @@ router.get("/self-assessment/:taxYear", requireBusiness("read"), async (req, res
   const { business } = ctxOf(req);
   const parsed = GetSelfAssessmentParams.safeParse(req.params);
   if (!parsed.success || !isTaxYear(parsed.data.taxYear)) throw badRequest("taxYear must look like 2025-26");
-  const s = await taxSummary(business, parsed.data.taxYear);
-  const fmt = (d: string) => `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}`;
-  const totalExpenses = s.allowableExpenses + (business.type === "limited_company" ? 0 : s.mileage.estimatedClaim);
-  const expenseBreakdown = [...s.expensesByGroup.map((l) => ({ category: l.label, amount: l.amount }))];
-  if (business.type !== "limited_company" && s.mileage.estimatedClaim > 0) {
-    expenseBreakdown.push({ category: "Car, van and travel expenses (simplified mileage, estimate)", amount: s.mileage.estimatedClaim });
-  }
-  res.json(
-    GetSelfAssessmentResponse.parse({
-      taxYear: s.taxYear,
-      periodStart: fmt(s.periodStart),
-      periodEnd: fmt(s.periodEnd),
-      turnover: s.turnover,
-      totalExpenses,
-      profit: s.netProfit,
-      expenseBreakdown,
-      // Box numbers change between forms and years, so LECOVA labels the
-      // figures by heading instead of quoting box numbers it has not verified.
-      boxMappings: [
-        { box: "Turnover", label: "Your turnover (SA103)", amount: s.turnover },
-        { box: "Expenses", label: "Total allowable expenses (SA103)", amount: totalExpenses },
-        { box: "Profit", label: "Net profit (SA103)", amount: s.netProfit },
-      ],
-      disclaimer: s.disclaimer,
-    }),
-  );
+  res.json(legacySelfAssessment(business, await taxSummary(business, parsed.data.taxYear)));
 });
 
 export default router;
