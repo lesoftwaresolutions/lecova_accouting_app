@@ -43,8 +43,9 @@ select throws_ok($$ insert into public.accounting_transactions (business_id, kin
   values ('aaaaaaaa-0000-4000-8000-000000000001', 'expense', '2025-07-01', 'x', 0, 'Other', '2025-26') $$, '23514', null, 'transaction amount must be above zero');
 select throws_ok($$ insert into public.accounting_transactions (business_id, kind, date, description, amount, category, tax_year, vat_amount)
   values ('aaaaaaaa-0000-4000-8000-000000000001', 'expense', '2025-07-01', 'x', 10, 'Other', '2025-26', 11) $$, '23514', null, 'VAT cannot exceed the gross amount');
-select throws_ok($$ insert into public.accounting_transactions (business_id, kind, date, description, amount, category, tax_year)
-  values ('aaaaaaaa-0000-4000-8000-000000000001', 'expense', '2025-07-01', 'x', 10, 'Other', '2025/26') $$, '23514', null, 'tax year must look like 2025-26');
+insert into public.accounting_transactions (business_id, kind, date, description, amount, category, tax_year, client_ref)
+  values ('aaaaaaaa-0000-4000-8000-000000000001', 'expense', '2026-04-05', 'x', 10, 'Other', '2099/00', 'tax-year-check');
+select is((select tax_year from public.accounting_transactions where client_ref = 'tax-year-check'), '2025-26', 'the tax year is always worked out from the date, whatever is supplied');
 select throws_ok($$ insert into public.accounting_transactions (business_id, kind, date, description, amount, category, tax_year, payment_method)
   values ('aaaaaaaa-0000-4000-8000-000000000001', 'expense', '2025-07-01', 'x', 10, 'Other', '2025-26', 'bitcoin') $$, '23514', null, 'payment method must be a known one');
 select throws_ok($$ insert into public.accounting_transactions (business_id, kind, date, description, amount, category, tax_year, client_ref)

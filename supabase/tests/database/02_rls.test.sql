@@ -45,16 +45,16 @@ select is((select count(*)::int from public.accounting_transactions), 2, 'Alice 
 select is((select count(*)::int from public.businesses), 1, 'Alice sees only her own business');
 select is((select count(*)::int from public.accounting_transactions where business_id = 'bbbbbbbb-0000-4000-8000-000000000002'), 0, 'Alice cannot see Bob''s transactions even by asking for them');
 select is((select count(*)::int from public.vehicles), 1, 'Alice sees only her own vehicle');
-select lives_ok($$ insert into public.accounting_transactions (business_id, kind, date, description, amount, category, tax_year)
-  values ('aaaaaaaa-0000-4000-8000-000000000001', 'expense', '2025-07-10', 'Dummy bike lock', 25, 'Equipment', '2025-26') $$, 'Alice can add a transaction to her business');
-select throws_ok($$ insert into public.accounting_transactions (business_id, kind, date, description, amount, category, tax_year)
-  values ('bbbbbbbb-0000-4000-8000-000000000002', 'expense', '2025-07-10', 'Sneaky', 1, 'Other', '2025-26') $$, '42501', null, 'Alice cannot add a transaction to Bob''s business');
+select lives_ok($$ insert into public.accounting_transactions (business_id, kind, date, description, amount, category)
+  values ('aaaaaaaa-0000-4000-8000-000000000001', 'expense', '2025-07-10', 'Dummy bike lock', 25, 'Equipment') $$, 'Alice can add a transaction to her business');
+select throws_ok($$ insert into public.accounting_transactions (business_id, kind, date, description, amount, category)
+  values ('bbbbbbbb-0000-4000-8000-000000000002', 'expense', '2025-07-10', 'Sneaky', 1, 'Other') $$, '42501', null, 'Alice cannot add a transaction to Bob''s business');
 select is(pg_temp.affected($$ update public.accounting_transactions set description = 'changed' where business_id = 'bbbbbbbb-0000-4000-8000-000000000002' $$), 0, 'Alice cannot change Bob''s transactions');
 select throws_ok($$ update public.accounting_transactions set business_id = 'bbbbbbbb-0000-4000-8000-000000000002' where client_ref = 'seed-alice-0001' $$, '42501', null, 'a transaction cannot be moved to another business');
 select throws_ok($$ delete from public.accounting_transactions where client_ref = 'seed-alice-0002' $$, '42501', null, 'financial records cannot be deleted directly');
 select is(pg_temp.affected($$ update public.accounting_transactions set deleted_at = now() where client_ref = 'seed-alice-0002' $$), 1, 'Alice can soft-delete her own transaction');
-select throws_ok($$ insert into public.accounting_transactions (business_id, kind, date, description, amount, category, tax_year, created_by)
-  values ('aaaaaaaa-0000-4000-8000-000000000001', 'expense', '2025-07-10', 'Blame Bob', 5, 'Other', '2025-26', '22222222-2222-4222-8222-222222222222') $$, '42501', null, 'a record cannot be attributed to someone else');
+select throws_ok($$ insert into public.accounting_transactions (business_id, kind, date, description, amount, category, created_by)
+  values ('aaaaaaaa-0000-4000-8000-000000000001', 'expense', '2025-07-10', 'Blame Bob', 5, 'Other', '22222222-2222-4222-8222-222222222222') $$, '42501', null, 'a record cannot be attributed to someone else');
 select is(pg_temp.affected($$ update public.businesses set name = 'Alice Deliveries (renamed dummy)' where id = 'aaaaaaaa-0000-4000-8000-000000000001' $$), 1, 'the owner can change business settings');
 select throws_ok($$ update public.businesses set next_invoice_number = 1 where id = 'aaaaaaaa-0000-4000-8000-000000000001' $$, '42501', null, 'the invoice counter cannot be edited directly');
 select throws_ok($$ insert into public.invoices (business_id, invoice_number, issue_date, due_date)
@@ -64,7 +64,7 @@ select throws_ok($$ insert into public.business_members (business_id, profile_id
   values ('bbbbbbbb-0000-4000-8000-000000000002', '11111111-1111-4111-8111-111111111111', 'owner') $$, '42501', null, 'Alice cannot make herself a member of Bob''s business');
 select throws_ok($$ select * from public.beta_invites $$, '42501', null, 'the invite list is not readable through the API');
 select throws_ok($$ insert into public.audit_log (business_id, action, entity) values ('aaaaaaaa-0000-4000-8000-000000000001', 'fake', 'x') $$, '42501', null, 'nobody can write to the audit trail directly');
-select is((select count(*)::int from public.audit_log), 1, 'the owner can read her business''s audit trail');
+select ok((select count(*) from public.audit_log where action = 'transaction.create' and profile_id = '11111111-1111-4111-8111-111111111111') >= 1, 'the owner can read her business''s audit trail, including her own changes');
 select is((select count(*)::int from public.profiles), 3, 'Alice sees her own profile and the 2 people in her business, not Bob');
 select is(pg_temp.affected($$ update public.profiles set full_name = 'Alice R. (dummy)' where id = '11111111-1111-4111-8111-111111111111' $$), 1, 'Alice can change her own name');
 select throws_ok($$ update public.profiles set email = 'stolen@example.com' where id = '11111111-1111-4111-8111-111111111111' $$, '42501', null, 'the profile email can only change through Supabase Auth');
@@ -80,8 +80,8 @@ select throws_ok($$ update public.documents set storage_key = 'bbbbbbbb-0000-400
 -- ------------------------------------------------------------ Carol, viewer of A
 select pg_temp.act_as('44444444-4444-4444-8444-444444444444');
 select is((select count(*)::int from public.accounting_transactions), 3, 'the viewer sees her business''s transactions');
-select throws_ok($$ insert into public.accounting_transactions (business_id, kind, date, description, amount, category, tax_year)
-  values ('aaaaaaaa-0000-4000-8000-000000000001', 'expense', '2025-07-11', 'Viewer write', 3, 'Other', '2025-26') $$, '42501', null, 'a viewer cannot add records');
+select throws_ok($$ insert into public.accounting_transactions (business_id, kind, date, description, amount, category)
+  values ('aaaaaaaa-0000-4000-8000-000000000001', 'expense', '2025-07-11', 'Viewer write', 3, 'Other') $$, '42501', null, 'a viewer cannot add records');
 select is(pg_temp.affected($$ update public.accounting_transactions set description = 'viewer edit' $$), 0, 'a viewer cannot change records');
 select is(pg_temp.affected($$ update public.businesses set name = 'Viewer rename' $$), 0, 'a viewer cannot change business settings');
 select is((select count(*)::int from public.audit_log), 0, 'a viewer cannot read the audit trail');
