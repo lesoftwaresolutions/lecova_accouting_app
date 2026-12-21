@@ -18,6 +18,10 @@ insert into public.business_members (business_id, profile_id, role) values
 insert into public.audit_log (business_id, profile_id, action, entity) values
   ('aaaaaaaa-0000-4000-8000-000000000001', '11111111-1111-4111-8111-111111111111', 'test.event', 'business');
 
+-- A document already recorded for Alice's business (uploads are tested in 04_storage).
+insert into public.documents (business_id, filename, mime_type, size_bytes, sha256, storage_key)
+  values ('aaaaaaaa-0000-4000-8000-000000000001', 'receipt.jpg', 'image/jpeg', 1000, repeat('b', 64), 'aaaaaaaa-0000-4000-8000-000000000001/receipt-1');
+
 -- Runs a statement as the current user and returns how many rows it changed.
 create function pg_temp.affected(statement text) returns int language plpgsql as $$
 declare n int;
@@ -73,8 +77,8 @@ select lives_ok($$ select * from public.categories $$, 'signed-in users can read
 select throws_ok($$ insert into public.categories (name) values ('Made up') $$, '42501', null, 'shared categories cannot be changed');
 select lives_ok($$ insert into public.self_assessment_summaries (profile_id, tax_year) values ('11111111-1111-4111-8111-111111111111', '2025-26') $$, 'Alice can save her own Self Assessment summary');
 select throws_ok($$ insert into public.self_assessment_summaries (profile_id, tax_year) values ('22222222-2222-4222-8222-222222222222', '2025-26') $$, '42501', null, 'Alice cannot save a summary for Bob');
-select lives_ok($$ insert into public.documents (business_id, filename, mime_type, size_bytes, sha256, storage_key)
-  values ('aaaaaaaa-0000-4000-8000-000000000001', 'receipt.jpg', 'image/jpeg', 1000, repeat('b', 64), 'aaaaaaaa-0000-4000-8000-000000000001/receipt-1') $$, 'Alice can record an uploaded document');
+select throws_ok($$ insert into public.documents (business_id, filename, mime_type, size_bytes, sha256, storage_key)
+  values ('aaaaaaaa-0000-4000-8000-000000000001', 'made-up.jpg', 'image/jpeg', 1000, repeat('e', 64), 'aaaaaaaa-0000-4000-8000-000000000001/made-up') $$, '42501', null, 'document records can only be created by register_document (stage 4)');
 select throws_ok($$ update public.documents set storage_key = 'bbbbbbbb-0000-4000-8000-000000000002/their-file' where filename = 'receipt.jpg' $$, '42501', null, 'a document cannot be re-pointed at another stored file');
 
 -- ------------------------------------------------------------ Carol, viewer of A

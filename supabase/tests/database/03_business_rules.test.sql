@@ -142,9 +142,11 @@ select is((select count(*)::int from public.businesses where id = 'aaaaaaaa-0000
 
 -- ============================================================ receipts (Alice)
 select pg_temp.act_as('11111111-1111-4111-8111-111111111111');
+reset role; -- recording the file directly stands in for register_document, which 04_storage tests
 with d as (insert into public.documents (business_id, filename, mime_type, size_bytes, sha256, storage_key)
            values ('aaaaaaaa-0000-4000-8000-000000000001', 'helmet.jpg', 'image/jpeg', 2000, repeat('c', 64), 'aaaaaaaa-0000-4000-8000-000000000001/helmet') returning id)
 insert into pg_temp.t_ids select 'doc1', id from d;
+set local role authenticated;
 select is(public.confirm_document(pg_temp.ref('doc1'), '{"date":"2025-08-01","description":"Dummy helmet","supplier":"Dummy Shop","category":"Equipment and delivery gear","amount":35.5}') -> 'document' ->> 'status',
   'confirmed', 'confirming a receipt saves the record and marks the document confirmed');
 select is((select document_id = pg_temp.ref('doc1') and source = 'Dummy Shop' from public.accounting_transactions where client_ref = 'document:' || pg_temp.ref('doc1')), true,
@@ -152,9 +154,11 @@ select is((select document_id = pg_temp.ref('doc1') and source = 'Dummy Shop' fr
 select throws_ok($$ select public.confirm_document(pg_temp.ref('doc1'), '{"date":"2025-08-01","description":"Again","category":"Travel","amount":1}') $$, 'PT409', null, 'a receipt cannot be saved as a record twice');
 
 -- ============================================================ bank statement import (Alice)
+reset role; -- recording the file directly stands in for register_document, which 04_storage tests
 with d as (insert into public.documents (business_id, filename, mime_type, size_bytes, sha256, storage_key, kind)
            values ('aaaaaaaa-0000-4000-8000-000000000001', 'statement.csv', 'text/csv', 900, repeat('d', 64), 'aaaaaaaa-0000-4000-8000-000000000001/statement', 'bank_statement') returning id)
 insert into pg_temp.t_ids select 'doc2', id from d;
+set local role authenticated;
 insert into pg_temp.t_ids select 'batch', id from public.create_import_batch('aaaaaaaa-0000-4000-8000-000000000001', jsonb_build_object(
   'documentId', pg_temp.ref('doc2'), 'sourceType', 'csv', 'rows', '[
     {"date":"2025-07-05","description":"PHONE MOUNT","moneyOut":19.99},
