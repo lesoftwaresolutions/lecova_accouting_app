@@ -13,6 +13,7 @@ import { createReaderClient, ReaderError, type StatementReading } from '@workspa
 import type { DocumentExtraction } from '@workspace/contracts';
 import { File } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
+import { bytesToBase64 } from '@/lib/base64';
 
 export { ReaderError };
 export type { StatementReading };
@@ -83,3 +84,9 @@ export async function readReceiptFile(file: PickedFile, kind = 'receipt'): Promi
 export async function readStatementFile(file: PickedFile): Promise<StatementReading> {
   return readerClient.readStatement(await fileToBase64(file.uri), file.filename);
 }
+
+/** The on-device reader in the shape the Supabase data layer expects (it passes the uploaded file's bytes). */
+export const deviceReader = {
+  readReceipt: (bytes: Uint8Array, filename: string, kind: string) => readerClient.readReceipt(bytesToBase64(bytes), filename, kind),
+  readStatement: (bytes: Uint8Array, filename: string) => readerClient.readStatement(bytesToBase64(bytes), filename),
+};

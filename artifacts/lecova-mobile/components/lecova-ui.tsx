@@ -17,6 +17,7 @@ import { Feather } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollViewCompat';
+import { supabaseMode } from '@/lib/supabase';
 
 type FeatherName = ComponentProps<typeof Feather>['name'];
 
@@ -572,6 +573,24 @@ export function ErrorState({
 
 export function FirebaseSetupScreen() {
   const colors = useColors();
+  if (supabaseMode) {
+    return (
+      <Page contentStyle={{ flexGrow: 1, justifyContent: 'center' }}>
+        <BrandHeader
+          eyebrow="Private beta setup"
+          title="Connect LECOVA's Supabase project."
+          description="This build is set to use Supabase but has no connection settings. Add them and restart the app."
+        />
+        <Card>
+          <Text style={{ color: colors.foreground, fontFamily: 'Manrope_700Bold', fontSize: 17 }}>Required app configuration</Text>
+          {['EXPO_PUBLIC_SUPABASE_URL', 'EXPO_PUBLIC_SUPABASE_ANON_KEY'].map((key) => (
+            <Text key={key} style={{ color: colors.secondaryForeground, fontFamily: 'DMSans_500Medium', fontSize: 11 }}>{key}</Text>
+          ))}
+        </Card>
+        <Notice>Use the project's public anon key. Never put the service-role key in the app.</Notice>
+      </Page>
+    );
+  }
   return (
     <Page contentStyle={{ flexGrow: 1, justifyContent: 'center' }}>
       <BrandHeader

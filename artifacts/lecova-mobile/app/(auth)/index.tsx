@@ -11,6 +11,7 @@ import {
 } from '@/components/lecova-ui';
 import { useColors } from '@/hooks/useColors';
 import { useAuth } from '@/providers/auth-provider';
+import { apiMode } from '@/lib/api';
 
 type AuthMode = 'sign-in' | 'sign-up';
 
@@ -19,6 +20,16 @@ function authErrorMessage(error: unknown): string {
     typeof error === 'object' && error !== null && 'code' in error
       ? String(error.code)
       : '';
+  // Supabase Auth
+  if (code === 'invalid_credentials') return 'That email and password combination was not recognised.';
+  if (code === 'email_not_confirmed') return 'Confirm your email address using the link we sent you, then sign in.';
+  if (code === 'user_already_exists' || code === 'email_exists') return 'An account already uses this email. Sign in instead.';
+  if (code === 'weak_password') return 'Choose a password with at least six characters.';
+  if (code === 'email_address_invalid') return 'Enter a valid email address.';
+  if (code === 'over_request_rate_limit' || code === 'over_email_send_rate_limit') return 'Too many attempts. Please wait a few minutes and try again.';
+  if (error instanceof Error && /network request failed|fetch/i.test(error.message)) {
+    return 'A network error interrupted sign-in. Check your connection and retry.';
+  }
   if (code === 'auth/invalid-credential' || code === 'auth/wrong-password') {
     return 'That email and password combination was not recognised.';
   }
@@ -41,7 +52,9 @@ function authErrorMessage(error: unknown): string {
 
 export default function AuthenticationScreen() {
   const colors = useColors();
-  const { user, loading, configured, signIn, signUp } = useAuth();
+  const { user, loading, configured, accountStatus, signIn, signUp, resendVerification, sendPasswordReset } = useAuth();
+  const [info, setInfo] = useState('');
+  const [unconfirmed, setUnconfirmed] = useState('');
   const [mode, setMode] = useState<AuthMode>('sign-in');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -51,12 +64,17 @@ export default function AuthenticationScreen() {
   const [busy, setBusy] = useState(false);
 
   if (!configured) return <Redirect href="/" />;
-  if (!loading && user) return <Redirect href="/" />;
+  // Straight to the right place (going through "/" first redirects twice, which the web build does not follow).
+  if (!loading && user && accountStatus !== 'loading') {
+    return <Redirect href={accountStatus === 'ready' || accountStatus === 'legacy' ? '/(tabs)' : '/account'} />;
+  }
 
   const isSignUp = mode === 'sign-up';
 
   const submit = async () => {
     setError('');
+    setInfo('');
+    setUnconfirmed('');
     const normalizedEmail = email.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
       setError('Enter a valid email address.');
@@ -78,12 +96,19 @@ export default function AuthenticationScreen() {
     setBusy(true);
     try {
       if (isSignUp) {
-        await signUp(normalizedEmail, password, businessName);
+        const result = await signUp(normalizedEmail, password, businessName);
+        if (result === 'check_email') {
+          setInfo(`We sent a link to ${normalizedEmail}. Open it to confirm your email, then sign in here.`);
+          setMode('sign-in');
+          setPassword('');
+          setConfirmPassword('');
+        }
       } else {
         await signIn(normalizedEmail, password);
       }
     } catch (submitError) {
       setError(authErrorMessage(submitError));
+      if ((submitError as { code?: string })?.code === 'email_not_confirmed') setUnconfirmed(normalizedEmail);
     } finally {
       setBusy(false);
     }
@@ -164,6 +189,23 @@ export default function AuthenticationScreen() {
             {error}
           </Text>
         ) : null}
+        {info ? <Notice>{info}</Notice> : null}
+        {unconfirmed ? (
+          <ActionButton
+            title="Send the confirmation link again"
+            tone="secondary"
+            onPress={async () => {
+              try {
+                await resendVerification(unconfirmed);
+                setError('');
+                setInfo('Another link is on its way.');
+              } catch (e) {
+                setError(authErrorMessage(e));
+              }
+            }}
+            testID="button-resend-confirmation"
+          />
+        ) : null}
         <ActionButton
           title={busy ? 'Please wait…' : isSignUp ? 'Create account' : 'Sign in'}
           icon={isSignUp ? 'user-plus' : 'log-in'}
@@ -197,11 +239,35 @@ export default function AuthenticationScreen() {
           >
             {isSignUp ? 'Sign in' : 'Create an account'}
           </Text>
+          {!isSignUp && sendPasswordReset ? (
+            <Text
+              accessibilityRole="button"
+              onPress={async () => {
+                setError('');
+                const normalizedEmail = email.trim();
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+                  setError('Enter your email address above first.');
+                  return;
+                }
+                try {
+                  await sendPasswordReset(normalizedEmail);
+                  setInfo('If an account exists for that email, a reset link is on its way. It opens the LECOVA web app, where you choose a new password.');
+                } catch (e) {
+                  setError(authErrorMessage(e));
+                }
+              }}
+              style={{ color: colors.primary, fontFamily: 'DMSans_600SemiBold', fontSize: 12, paddingVertical: 6 }}
+              testID="button-forgot-password"
+            >
+              Forgot password?
+            </Text>
+          ) : null}
         </View>
       </Card>
       <Notice>
-        Each account can read and change only its own Firestore records. The
-        existing PostgreSQL Rider example is separate and is not imported.
+        {apiMode
+          ? 'LECOVA is an invite-only beta: use the email address your invite was sent to. Each account sees only its own business records. LECOVA never asks for your online banking login.'
+          : 'Each account can read and change only its own Firestore records. The existing PostgreSQL Rider example is separate and is not imported.'}
       </Notice>
     </FormPage>
   );

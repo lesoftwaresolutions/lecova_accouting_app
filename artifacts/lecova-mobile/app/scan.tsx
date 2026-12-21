@@ -7,6 +7,7 @@ import type { DocumentDto, DuplicateWarning } from '@workspace/contracts';
 import { ActionButton, BrandHeader, Card, Field, FormPage, LoadingState, Notice } from '@/components/lecova-ui';
 import { Chips, Small, isISODate, money, todayISO, useApiMutation } from '@/components/api-ui';
 import { ApiError, api, uploadFile, type PickedFile } from '@/lib/api';
+import { supabaseMode } from '@/lib/supabase';
 import { useColors } from '@/hooks/useColors';
 
 const KINDS = [
@@ -16,9 +17,10 @@ const KINDS = [
 ] as const;
 
 /**
- * Photograph or pick a receipt, let the server read it (self-hosted OCR, no
- * paid AI), then check and confirm. The photo is sent straight to the API and
- * is not saved to the phone's gallery or storage by LECOVA.
+ * Photograph or pick a receipt, have it read (no paid AI), then check and
+ * confirm. API-server mode: the server reads it. Supabase mode: it is read on
+ * this phone by the bundled reader and the image goes to the business's
+ * private storage. Either way LECOVA does not save it to the gallery or storage.
  */
 export default function ScanScreen() {
   const colors = useColors();
@@ -79,7 +81,7 @@ export default function ScanScreen() {
 
   return (
     <FormPage>
-      <BrandHeader eyebrow="Capture" title={doc ? 'Check and confirm.' : 'Scan a receipt.'} description={doc ? 'Nothing is added to your books until you confirm. Correct anything that was misread.' : 'Lay the receipt flat in good light. LECOVA reads it on its own server and waits for you to check.'} />
+      <BrandHeader eyebrow="Capture" title={doc ? 'Check and confirm.' : 'Scan a receipt.'} description={doc ? 'Nothing is added to your books until you confirm. Correct anything that was misread.' : supabaseMode ? 'Lay the receipt flat in good light. LECOVA reads it on this phone, saves the image to your private storage and waits for you to check.' : 'Lay the receipt flat in good light. LECOVA reads it on its own server and waits for you to check.'} />
       {!doc && (
         <Card>
           <Chips options={KINDS} value={kind} onChange={setKind} />

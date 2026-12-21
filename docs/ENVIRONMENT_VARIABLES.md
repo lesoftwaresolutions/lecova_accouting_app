@@ -39,14 +39,20 @@ Legend: **Secret** = must be kept private. **Public** = safe to ship in the brow
 | `BASE_PATH`, `PORT` | Build/dev | Config | Existing Replit settings. |
 | `API_PROXY_TARGET` | Dev only | Config | Proxies `/api` to a local API during development. |
 | `VITE_AUTH_DEV_BYPASS` | **Never in production** | Config | Shows the local test sign-in. Only works in a development build. |
+| `VITE_DATA_BACKEND` | No | Config | Unset = existing API server + Firebase sign-in. `supabase` = Supabase Auth, database, storage and Edge Functions (stage 7). Without the two settings below the app shows the Firebase/API mode, never a half-configured Supabase. |
+| `VITE_SUPABASE_URL` | If `supabase` | Public | Project URL, e.g. `https://<project-ref>.supabase.co`. |
+| `VITE_SUPABASE_ANON_KEY` | If `supabase` | Public | The project's **anon (public)** key. Safe in the browser because row-level security decides access. **Never the service-role key.** |
 
 ## Mobile app (`artifacts/lecova-mobile`)
 
 | Name | Required | Kind | Purpose |
 |---|---|---|---|
 | `EXPO_PUBLIC_FIREBASE_API_KEY`, `..._AUTH_DOMAIN`, `..._PROJECT_ID`, `..._APP_ID`, `..._MESSAGING_SENDER_ID` | Yes | Public | Firebase config (existing). |
-| `EXPO_PUBLIC_DATA_BACKEND` | No | Config | Unset = existing Firestore storage (current beta). `api` = shared backend. **Do not switch for beta testers until the Firestore migration is approved and run.** |
+| `EXPO_PUBLIC_DATA_BACKEND` | No | Config | Unset = existing Firestore storage (current beta). `api` = shared API server. `supabase` = Supabase (stage 8). **Do not switch for beta testers until the Firestore migration is approved and run.** |
 | `EXPO_PUBLIC_API_URL` | If `api` | Public | Base URL of the API server (without `/api`). |
+| `EXPO_PUBLIC_SUPABASE_URL` | If `supabase` | Public | Project URL. If it or the key is missing, a `supabase` build shows a "Connect LECOVA's Supabase project" screen; it never falls back to Firestore. |
+| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | If `supabase` | Public | The project's **anon (public)** key. **Never the service-role key.** |
+| `EXPO_PUBLIC_DOCUMENT_READER_URL` | For receipt/statement reading | Public | Full URL of the hosted reader page (`…/ocr/engine.html`, served by the web app). Without it, uploads still work and the details are typed in by hand. |
 
 ## Migration tool (`scripts`)
 

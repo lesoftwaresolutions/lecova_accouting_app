@@ -51,7 +51,7 @@ export function supabaseLedgerSource(sb: SupabaseClient): LedgerSource {
       all<Invoice>("invoices", () => sb.from("invoices").select("*").eq("business_id", businessId).eq("status", "sent").order("id")),
     async recentTransactions(businessId, limit) {
       const { data, error } = await sb.from("accounting_transactions").select("*").eq("business_id", businessId).is("deleted_at", null)
-        .order("date", { ascending: false }).order("created_at", { ascending: false }).limit(limit);
+        .order("date", { ascending: false }).order("created_at", { ascending: false }).order("id", { ascending: false }).limit(limit);
       if (error) fail(error);
       return (data ?? []).map((r) => toRow<Transaction>("accounting_transactions", r));
     },

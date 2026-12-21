@@ -1,20 +1,28 @@
 import { Platform } from 'react-native';
+import { File } from 'expo-file-system';
+import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
+import { createSupabaseApi, SupabaseApiError, blobBytes, type UploadFile } from '@workspace/supabase-api';
 import { auth } from '@/lib/firebase';
+import { supabase, supabaseAnonKey, supabaseMode, supabaseUrl } from '@/lib/supabase';
+import { deviceReader } from '@/lib/document-reader';
 
 /**
- * Shared LECOVA API (the same PostgreSQL-backed service the web app uses).
- *
- * The mobile app only uses it when EXPO_PUBLIC_DATA_BACKEND=api and
- * EXPO_PUBLIC_API_URL are set. Otherwise it keeps the original Firestore
- * storage, so existing beta testers are unaffected until their records have
- * been migrated (which needs the owner's approval).
+ * The shared LECOVA backend (the same records the web app shows), in one of two forms:
+ *   - EXPO_PUBLIC_DATA_BACKEND=supabase: the LECOVA Supabase project, through
+ *     lib/supabase-api, which gives the same answers as the API server;
+ *   - EXPO_PUBLIC_DATA_BACKEND=api with EXPO_PUBLIC_API_URL: the API server.
+ * Otherwise the app keeps the original Firestore storage, so existing beta
+ * testers are unaffected until their records have been migrated (which
+ * needs the owner's approval).
  *
  * Nothing financial is written to device storage: responses live only in the
  * in-memory react-query cache and are gone when the app closes.
  */
 const rawBase = (process.env.EXPO_PUBLIC_API_URL ?? '').trim().replace(/\/+$/, '');
 export const API_BASE = rawBase ? (rawBase.endsWith('/api') ? rawBase : `${rawBase}/api`) : '';
-export const apiMode = process.env.EXPO_PUBLIC_DATA_BACKEND === 'api' && API_BASE.length > 0;
+/** True when the app uses a shared backend (Supabase or the API server) rather than Firestore. */
+export const apiMode = supabaseMode || (process.env.EXPO_PUBLIC_DATA_BACKEND === 'api' && API_BASE.length > 0);
+export { supabaseMode };
 
 export class ApiError extends Error {
   constructor(
@@ -32,6 +40,27 @@ export function setApiBusiness(id: string | null) {
   businessId = id;
 }
 
+const supabaseApi = supabase
+  ? createSupabaseApi({ supabase, url: supabaseUrl, anonKey: supabaseAnonKey, businessId: () => businessId, reader: deviceReader })
+  : null;
+
+/** Forget cached memberships (after signing out or switching account). */
+export function resetApiCache() {
+  supabaseApi?.reset();
+}
+
+type Init = { method?: string; body?: unknown; form?: FormData; upload?: { fields?: Record<string, string>; file?: UploadFile }; idempotent?: boolean };
+
+/** One request to the Supabase data layer, answering like the API server. */
+async function supabaseOnce<T>(path: string, init: Init): Promise<T> {
+  try {
+    return await supabaseApi!.request<T>(path, { method: init.method, body: init.body, form: init.form, upload: init.upload });
+  } catch (e) {
+    if (e instanceof SupabaseApiError) throw new ApiError(e.status, e.code, e.message, e.details);
+    throw e;
+  }
+}
+
 async function authHeaders(): Promise<Record<string, string>> {
   const user = auth?.currentUser;
   if (!user) throw new ApiError(401, 'unauthenticated', 'Please sign in again.');
@@ -47,14 +76,23 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
  * ignores repeats), are retried on network failure: a flaky mobile
  * connection never creates duplicate records.
  */
-export async function api<T>(
-  path: string,
-  init: { method?: string; body?: unknown; form?: FormData; idempotent?: boolean } = {},
-): Promise<T> {
-  const method = init.method ?? (init.body !== undefined || init.form ? 'POST' : 'GET');
+export async function api<T>(path: string, init: Init = {}): Promise<T> {
+  const method = init.method ?? (init.body !== undefined || init.form || init.upload ? 'POST' : 'GET');
   const retryable = method === 'GET' || init.idempotent === true;
   let lastError: unknown;
+  if (supabaseMode && !supabaseApi) throw new ApiError(0, 'unconfigured', 'This build has no Supabase settings.');
   for (let attempt = 0; attempt < (retryable ? 3 : 1); attempt++) {
+    if (supabaseApi) {
+      try {
+        return await supabaseOnce<T>(path, { ...init, method });
+      } catch (error) {
+        if (error instanceof ApiError && !(error.status >= 500 && retryable && attempt < 2)) throw error;
+        lastError = error;
+        if (!retryable || attempt === 2) break;
+        await sleep(600 * (attempt + 1));
+        continue;
+      }
+    }
     try {
       const headers = await authHeaders();
       let body: BodyInit | undefined;
@@ -112,7 +150,32 @@ export interface PickedFile {
   type: string;
 }
 
+const MAX_PHOTO_WIDTH = 2200;
+
+/**
+ * The picked file as bytes for Supabase Storage. Photos are saved as JPEG at
+ * most 2,200 pixels wide (still sharp for a receipt), which keeps uploads
+ * quick on mobile data and the free storage allowance in hand.
+ */
+async function uploadFromPicked(file: PickedFile): Promise<UploadFile> {
+  let { uri, name } = file;
+  if (Platform.OS !== 'web' && file.type.startsWith('image/')) {
+    let image = await ImageManipulator.manipulate(uri).renderAsync();
+    if (image.width > MAX_PHOTO_WIDTH) image = await ImageManipulator.manipulate(uri).resize({ width: MAX_PHOTO_WIDTH }).renderAsync();
+    const saved = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.85 });
+    uri = saved.uri;
+    name = name.replace(/\.[^.]*$/, '') + '.jpg';
+  }
+  if (Platform.OS === 'web') {
+    const blob = await (await fetch(uri)).blob();
+    return { name, size: blob.size, bytes: () => blobBytes(blob) };
+  }
+  const f = new File(uri);
+  return { name, size: f.size ?? 0, bytes: async () => new Uint8Array(await f.arrayBuffer()) };
+}
+
 export async function uploadFile<T>(path: string, file: PickedFile, fields: Record<string, string> = {}): Promise<T> {
+  if (supabaseApi) return api<T>(path, { upload: { fields, file: await uploadFromPicked(file) } });
   const form = new FormData();
   for (const [k, v] of Object.entries(fields)) form.append(k, v);
   if (Platform.OS === 'web') {

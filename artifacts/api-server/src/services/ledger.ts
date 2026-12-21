@@ -72,7 +72,7 @@ export const dbLedgerSource: LedgerSource = {
       .select()
       .from(transactionsTable)
       .where(and(eq(transactionsTable.businessId, businessId), isNull(transactionsTable.deletedAt)))
-      .orderBy(desc(transactionsTable.date), desc(transactionsTable.createdAt))
+      .orderBy(desc(transactionsTable.date), desc(transactionsTable.createdAt), desc(transactionsTable.id)) // id: stable order for same-moment rows
       .limit(limit),
   async pendingReview(businessId) {
     const [{ docs }] = await db

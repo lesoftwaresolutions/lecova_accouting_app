@@ -36,8 +36,12 @@ type Step = {
   method: "GET" | "POST" | "PATCH" | "DELETE";
   path: string;
   body?: unknown;
-  form?: { file?: { path?: string; bytes?: Buffer; name: string; type: string }; fields?: Record<string, string> };
+  form?: { file?: { path?: string; bytes?: Buffer; generated?: string; name: string; type: string }; fields?: Record<string, string> };
   file?: boolean;
+  /** Send the adapter the upload as a phone does (plain fields and bytes, no FormData/Blob). */
+  phone?: boolean;
+  /** Extra check on the adapter's answer (so "both sides failed the same way" cannot pass). */
+  check?: (body: any) => boolean;
   save?: string | ((body: any) => Record<string, string>);
 };
 
@@ -113,11 +117,27 @@ let sbBusiness: string | null = null;
 let adapter: ReturnType<typeof createSupabaseApi>;
 
 const reader = {
-  readReceipt: async (file: Blob, filename: string, kind: string) => analyseReceipt(new Uint8Array(await file.arrayBuffer()), filename, kind),
-  readStatement: async (file: Blob, filename: string) => analyseStatement(new Uint8Array(await file.arrayBuffer()), filename) as never,
+  readReceipt: (bytes: Uint8Array, filename: string, kind: string) => analyseReceipt(bytes, filename, kind),
+  readStatement: (bytes: Uint8Array, filename: string) => analyseStatement(bytes, filename) as never,
 };
 
+/** Files made at the start of the run (dummy content). */
+const generated: Record<string, Buffer> = {};
+async function textPdf(lines: string[]): Promise<Buffer> {
+  const PDFDocument = (await import("pdfkit")).default;
+  return new Promise((resolve) => {
+    const doc = new PDFDocument({ size: "A6", margin: 20, info: { CreationDate: new Date("2025-05-12T10:00:00Z") } });
+    const chunks: Buffer[] = [];
+    doc.on("data", (c: Buffer) => chunks.push(c));
+    doc.on("end", () => resolve(Buffer.concat(chunks)));
+    doc.font("Helvetica").fontSize(10);
+    for (const l of lines) doc.text(l);
+    doc.end();
+  });
+}
+
 function fileBytes(f: NonNullable<NonNullable<Step["form"]>["file"]>) {
+  if (f.generated) return generated[f.generated];
   return f.bytes ?? readFileSync(path.join(FIXTURES, f.path!));
 }
 
@@ -144,6 +164,15 @@ async function viaAdapter(s: Step, p: string): Promise<Res> {
     if (s.file) {
       const f = await adapter.file(p);
       return { status: 200, body: null, file: { name: f.filename ?? null, type: f.blob.type, bytes: Buffer.from(await f.blob.arrayBuffer()) } };
+    }
+    if (s.form && s.phone) {
+      const f = s.form.file;
+      const bytes = f ? new Uint8Array(fileBytes(f)) : null;
+      const out = await adapter.call(p, {
+        method: s.method,
+        upload: { fields: s.form.fields, file: f && bytes ? { name: f.name, size: bytes.length, bytes: async () => bytes } : undefined },
+      });
+      return { status: out.status, body: out.body };
     }
     let form: FormData | undefined;
     if (s.form) {
@@ -242,12 +271,17 @@ const steps: Step[] = [
   { name: "documents: disguised file", method: "POST", path: "/documents", form: { fields: { kind: "receipt" }, file: { bytes: Buffer.from("<html><script>x</script></html>"), name: "x.png", type: "image/png" } } },
   { name: "documents: no file", method: "POST", path: "/documents", form: { fields: { kind: "receipt" } } },
   { name: "documents: statement refused", method: "POST", path: "/documents", form: { fields: { kind: "bank_statement" }, file: { path: "r11-text.pdf", name: "s.pdf", type: "application/pdf" } } },
+  { name: "documents: phone upload", phone: true, method: "POST", path: "/documents", form: { fields: { kind: "receipt", extract: "false" }, file: { path: "r07-month-name.png", name: "IMG_0042.png", type: "image/png" } } },
+  { name: "documents: phone upload, text PDF read", phone: true, method: "POST", path: "/documents", form: { fields: { kind: "purchase_invoice" }, file: { generated: "cafe", name: "scan.pdf", type: "application/pdf" } }, check: (b) => b?.status === "needs_review" && b?.extraction?.gross === 7 && b?.extraction?.date === "2025-05-12" },
+  { name: "documents: phone disguised file", phone: true, method: "POST", path: "/documents", form: { fields: { kind: "receipt" }, file: { bytes: Buffer.from("<html></html>"), name: "x.jpg", type: "image/jpeg" } } },
+  { name: "documents: phone no file", phone: true, method: "POST", path: "/documents", form: { fields: { kind: "receipt" } } },
   { name: "documents: confirm", method: "POST", path: "/documents/{d1}/confirm", body: { kind: "expense", date: "2025-05-16", description: "Dummy fuel", category: "Fuel", amount: 54.2, vatAmount: 9.03 } },
   { name: "documents: attach", method: "POST", path: "/documents/{d2}/attach", body: { transactionId: "{t3}" } },
   { name: "documents: list", method: "GET", path: "/documents" },
   { name: "documents: get", method: "GET", path: "/documents/{d1}" },
   { name: "documents: file", method: "GET", path: "/documents/{d1}/file", file: true },
   { name: "imports: upload", method: "POST", path: "/imports", form: { file: { bytes: statementCsv, name: "statement.csv", type: "text/csv" } }, save: (b) => ({ b1: b.id, row0: b.rows?.[0]?.id, row1: b.rows?.[1]?.id }) },
+  { name: "imports: phone upload", phone: true, method: "POST", path: "/imports", form: { file: { bytes: Buffer.concat([statementCsv, Buffer.from("\n20/05/2025,TESCO,,12.30,931.75")]), name: "statement-may.csv", type: "text/csv" } } },
   { name: "imports: same file", method: "POST", path: "/imports", form: { file: { bytes: statementCsv, name: "statement.csv", type: "text/csv" } } },
   { name: "imports: choices", method: "PATCH", path: "/imports/{b1}/rows", body: { rows: [{ id: "{row0}", decision: "skip" }, { id: "{row1}", decision: "import", category: "Fuel", description: "Shell fuel (edited)" }] } },
   { name: "imports: bad choice", method: "PATCH", path: "/imports/{b1}/rows", body: { rows: [{ id: randomUUID(), decision: "import" }] } },
@@ -279,6 +313,7 @@ const steps: Step[] = [
 const results: { name: string; ok: boolean; detail: string[] }[] = [];
 
 beforeAll(async () => {
+  generated.cafe = await textPdf(["DUMMY CAFE LTD", "12 High Street", "Date: 12/05/2025", "Sandwich 4.20", "Coffee 2.80", "VAT 20% 1.17", "TOTAL 7.00", "Paid by card"]);
   if (!ANON || !SERVICE) throw new Error("Set SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY (local stack values).");
   // API server side: an invited, verified dummy user.
   await invite(email);
@@ -351,6 +386,7 @@ describe("API server vs Supabase adapter", () => {
       } else {
         detail.push(...diff(nE(e.body), nS(a.body)));
       }
+      if (s.check && !s.check(a.body)) detail.push(`check failed: ${JSON.stringify(a.body).slice(0, 300)}`);
       results.push({ name: s.name, ok: detail.length === 0, detail });
       expect(detail, `${s.name}`).toEqual([]);
     });

@@ -11,19 +11,29 @@ import {
   sendEmailVerification,
   signInWithEmailAndPassword,
   signOut,
-  type User,
 } from 'firebase/auth';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { BusinessDto, MeDto } from '@workspace/contracts';
 import { auth, db, firebaseConfigured } from '@/lib/firebase';
-import { ApiError, api, apiMode, setApiBusiness } from '@/lib/api';
+import { ApiError, api, apiMode, resetApiCache, setApiBusiness } from '@/lib/api';
+import { supabase, supabaseMode } from '@/lib/supabase';
+
+/** The signed-in person, whichever sign-in service is in use. */
+export interface AppUser {
+  uid: string;
+  email: string | null;
+  emailVerified: boolean;
+}
+
+/** After sign-up: usable now, or waiting for the person to confirm their email first (Supabase). */
+export type SignUpResult = 'signed_in' | 'check_email';
 
 /** Where a signed-in user stands with the shared API (API mode only). */
 export type AccountStatus = 'legacy' | 'loading' | 'not_invited' | 'unverified' | 'needs_business' | 'ready' | 'error';
 
 interface AuthContextValue {
-  user: User | null;
+  user: AppUser | null;
   loading: boolean;
   configured: boolean;
   signIn: (email: string, password: string) => Promise<void>;
@@ -31,7 +41,7 @@ interface AuthContextValue {
     email: string,
     password: string,
     businessName: string,
-  ) => Promise<void>;
+  ) => Promise<SignUpResult>;
   signOutUser: () => Promise<void>;
   /** API mode: server-side account state (invite, verification, business). */
   accountStatus: AccountStatus;
@@ -40,13 +50,15 @@ interface AuthContextValue {
   business: BusinessDto | null;
   pendingBusinessName: string;
   refreshAccount: () => Promise<unknown>;
-  resendVerification: () => Promise<void>;
+  resendVerification: (email?: string) => Promise<void>;
+  /** Supabase mode: email a password reset link (it opens the LECOVA web app). */
+  sendPasswordReset?: (email: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<AppUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [pendingBusinessName, setPendingBusinessName] = useState('');
   const queryClient = useQueryClient();
@@ -72,6 +84,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
+    if (supabaseMode) {
+      if (!supabase) {
+        setLoading(false);
+        return;
+      }
+      const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+        // Deferred: Supabase asks that no other auth calls run inside this callback.
+        setTimeout(() => {
+          const u = session?.user;
+          setUser((prev) => {
+            if (prev?.uid !== u?.id) resetApiCache();
+            return u ? { uid: u.id, email: u.email ?? null, emailVerified: Boolean(u.email_confirmed_at) } : null;
+          });
+          const pending = (u?.user_metadata as { business_name?: unknown } | undefined)?.business_name;
+          if (typeof pending === 'string') setPendingBusinessName((cur) => cur || pending);
+          setLoading(false);
+        }, 0);
+      });
+      return () => data.subscription.unsubscribe();
+    }
     if (!auth || !firebaseConfigured) {
       setLoading(false);
       return;
@@ -80,7 +112,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return onAuthStateChanged(
       auth,
       (nextUser) => {
-        setUser(nextUser);
+        setUser(nextUser ? { uid: nextUser.uid, email: nextUser.email, emailVerified: nextUser.emailVerified } : null);
         setLoading(false);
       },
       () => {
@@ -91,6 +123,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signIn = async (email: string, password: string) => {
+    if (supabaseMode) {
+      if (!supabase) throw new Error('Supabase is not configured for this app yet.');
+      const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      if (error) throw error;
+      return;
+    }
     if (!auth) throw new Error('Firebase is not configured for this app yet.');
     await signInWithEmailAndPassword(auth, email.trim(), password);
   };
@@ -99,7 +137,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     email: string,
     password: string,
     businessName: string,
-  ) => {
+  ): Promise<SignUpResult> => {
+    if (supabaseMode) {
+      if (!supabase) throw new Error('Supabase is not configured for this app yet.');
+      // The invite list is checked by Supabase before any account is created.
+      const { data, error } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: { data: { business_name: businessName.trim() } },
+      });
+      if (error) throw error;
+      setPendingBusinessName(businessName.trim());
+      return data.session ? 'signed_in' : 'check_email';
+    }
     if (!auth || !db) {
       throw new Error('Firebase is not configured for this app yet.');
     }
@@ -108,7 +158,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const created = await createUserWithEmailAndPassword(auth, email.trim(), password);
       setPendingBusinessName(businessName.trim());
       await sendEmailVerification(created.user);
-      return;
+      return 'signed_in';
     }
     const credential = await createUserWithEmailAndPassword(
       auth,
@@ -120,33 +170,56 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       businessName: businessName.trim(),
       createdAt: serverTimestamp(),
     });
+    return 'signed_in';
   };
 
   const signOutUser = async () => {
-    if (!auth) throw new Error('Firebase is not configured for this app yet.');
-    await signOut(auth);
+    if (supabaseMode) {
+      await supabase?.auth.signOut();
+    } else {
+      if (!auth) throw new Error('Firebase is not configured for this app yet.');
+      await signOut(auth);
+    }
     setApiBusiness(null);
+    resetApiCache();
     queryClient.clear();
   };
 
   const refreshAccount = async () => {
-    if (auth?.currentUser) {
+    if (supabaseMode) {
+      await supabase?.auth.refreshSession();
+    } else if (auth?.currentUser) {
       await auth.currentUser.reload();
       await auth.currentUser.getIdToken(true);
     }
     return meQuery.refetch();
   };
 
-  const resendVerification = async () => {
+  const resendVerification = async (email?: string) => {
+    if (supabaseMode) {
+      const to = email ?? user?.email;
+      if (!supabase || !to) return;
+      const { error } = await supabase.auth.resend({ type: 'signup', email: to });
+      if (error) throw error;
+      return;
+    }
     if (auth?.currentUser) await sendEmailVerification(auth.currentUser);
   };
+
+  const sendPasswordReset = supabaseMode
+    ? async (email: string) => {
+        if (!supabase) return;
+        const { error } = await supabase.auth.resetPasswordForEmail(email.trim());
+        if (error) throw error;
+      }
+    : undefined;
 
   return (
     <AuthContext.Provider
       value={{
         user,
         loading,
-        configured: firebaseConfigured,
+        configured: supabaseMode ? Boolean(supabase) : firebaseConfigured,
         signIn,
         signUp,
         signOutUser,
@@ -157,6 +230,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         pendingBusinessName,
         refreshAccount,
         resendVerification,
+        sendPasswordReset,
       }}
     >
       {children}

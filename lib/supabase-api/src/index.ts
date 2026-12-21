@@ -80,11 +80,34 @@ export interface StatementReading {
   balanceCheck: { ok: boolean; message: string } | null;
 }
 
-/** Reads documents on the device (lib/ocr-engine). */
+/** Reads documents on the device (lib/ocr-engine). Gets the file's bytes, so it works the same in a browser and on a phone. */
 export interface DocumentReader {
-  readReceipt(file: Blob, filename: string, kind: string): Promise<DocumentExtraction>;
-  readStatement(file: Blob, filename: string): Promise<StatementReading>;
+  readReceipt(bytes: Uint8Array, filename: string, kind: string): Promise<DocumentExtraction>;
+  readStatement(bytes: Uint8Array, filename: string): Promise<StatementReading>;
 }
+
+/**
+ * A file to upload. Browsers pass a FormData with a Blob (as for the API
+ * server); React Native, whose Blob cannot hand back its bytes reliably,
+ * passes one of these through ApiRequest.upload instead.
+ */
+export interface UploadFile {
+  name: string;
+  size: number;
+  bytes(): Promise<Uint8Array>;
+}
+
+/** The bytes of a Blob, also where Blob.arrayBuffer() is missing (older React Native). */
+export async function blobBytes(blob: Blob): Promise<Uint8Array> {
+  if (typeof blob.arrayBuffer === "function") return new Uint8Array(await blob.arrayBuffer());
+  return new Uint8Array(await new Response(blob).arrayBuffer());
+}
+
+export const uploadFromBlob = (blob: Blob, name?: string): UploadFile => ({
+  name: name ?? (blob as File).name ?? "upload",
+  size: blob.size,
+  bytes: () => blobBytes(blob),
+});
 
 export interface SupabaseApiOptions {
   supabase: SupabaseClient;
@@ -102,6 +125,24 @@ export interface ApiRequest {
   method?: string;
   body?: unknown;
   form?: FormData;
+  /** Instead of form: plain fields and a file (React Native). */
+  upload?: { fields?: Record<string, string>; file?: UploadFile };
+}
+
+/** The fields and file of an upload request, from either form. */
+function uploadParts(init: ApiRequest): { field: (name: string) => string | undefined; file: UploadFile | null } {
+  if (init.upload) {
+    return { field: (n) => init.upload!.fields?.[n], file: init.upload.file ?? null };
+  }
+  const form = init.form;
+  const raw = form?.get("file");
+  return {
+    field: (n) => {
+      const v = form?.get(n);
+      return typeof v === "string" ? v : undefined;
+    },
+    file: typeof Blob !== "undefined" && raw instanceof Blob ? uploadFromBlob(raw) : null,
+  };
 }
 
 export interface ApiResult<T = unknown> {
@@ -298,16 +339,18 @@ export function createSupabaseApi(opts: SupabaseApiOptions): SupabaseApi {
   // ------------------------------------------------------------- files
 
   /** Upload to private storage, then the server-side check (documents-intake), as the API server's upload routes do. */
-  async function uploadChecked(b: Biz, file: Blob, filename: string, kind: string) {
+  async function uploadChecked(b: Biz, file: UploadFile, filename: string, kind: string) {
     if (!file.size) throw new SupabaseApiError(400, "no_file", "Choose a file to upload.");
     if (file.size > MAX_UPLOAD_BYTES) throw new SupabaseApiError(413, "file_too_large", "The file is too large.");
-    const bytes = new Uint8Array(await file.arrayBuffer());
+    const bytes = await file.bytes();
+    if (!bytes.length) throw new SupabaseApiError(400, "no_file", "Choose a file to upload.");
+    if (bytes.length > MAX_UPLOAD_BYTES) throw new SupabaseApiError(413, "file_too_large", "The file is too large.");
     const detected = detectFileType(bytes, filename);
     if (!detected || !ACCEPTED_BY_KIND[kind as keyof typeof ACCEPTED_BY_KIND]?.includes(detected.category)) {
       throw new SupabaseApiError(415, "unsupported_file", unsupportedMessage(kind));
     }
     const storageKey = `${b.business.id}/${newId()}`;
-    const { error } = await sb.storage.from("documents").upload(storageKey, bytes, { contentType: detected.mimeType, upsert: false });
+    const { error } = await sb.storage.from("documents").upload(storageKey, bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer, { contentType: detected.mimeType, upsert: false });
     if (error) {
       const status = Number((error as { statusCode?: string | number }).statusCode ?? 0);
       if (status === 413) throw new SupabaseApiError(413, "file_too_large", "The file is too large.");
@@ -319,12 +362,12 @@ export function createSupabaseApi(opts: SupabaseApiOptions): SupabaseApi {
     return { duplicate: body.duplicate, document: toRow<DocumentRecord>("documents", body.document), bytes };
   }
 
-  async function extractAndSave(doc: DocumentRecord, file: Blob) {
+  async function extractAndSave(doc: DocumentRecord, bytes: Uint8Array) {
     let extraction: DocumentExtraction | null = null;
     let error: string | null = null;
     try {
       if (!opts.reader) throw new Error(READ_FAILED);
-      extraction = await opts.reader.readReceipt(file, doc.filename, doc.kind);
+      extraction = await opts.reader.readReceipt(bytes, doc.filename, doc.kind);
     } catch (err) {
       error = err instanceof Error && err.message && err.message.length < 200 ? err.message : READ_FAILED;
     }
@@ -536,17 +579,16 @@ export function createSupabaseApi(opts: SupabaseApiOptions): SupabaseApi {
   // --- documents (receipts, invoices, platform statements)
   route("POST", "/documents", async (_m, _q, init) => {
     const b = await biz("write");
-    const form = init.form;
-    const rawKind = form?.get("kind");
+    const { field, file } = uploadParts(init);
+    const rawKind = field("kind");
     const kind = typeof rawKind === "string" && (DOCUMENT_KINDS as readonly string[]).includes(rawKind) ? rawKind : "receipt";
     if (kind === "bank_statement") throw badRequest("Upload bank statements through the statement import instead.");
-    const file = form?.get("file");
-    if (!(file instanceof Blob)) throw new SupabaseApiError(400, "no_file", "Choose a file to upload.");
-    const filename = cleanName((file as File).name ?? "upload");
-    const { duplicate, document } = await uploadChecked(b, file, filename, kind);
+    if (!file) throw new SupabaseApiError(400, "no_file", "Choose a file to upload.");
+    const filename = cleanName(file.name || "upload");
+    const { duplicate, document, bytes } = await uploadChecked(b, file, filename, kind);
     if (duplicate) return ok({ ...documentDto(document), duplicateOf: document.id }, 200);
-    const extract = form?.get("extract") !== "false" && kind !== "vehicle" && kind !== "other";
-    return ok(extract ? await extractAndSave(document, file) : documentDto(document), 201);
+    const extract = field("extract") !== "false" && kind !== "vehicle" && kind !== "other";
+    return ok(extract ? await extractAndSave(document, bytes) : documentDto(document), 201);
   });
 
   route("GET", "/documents", async (_m, q) => {
@@ -564,7 +606,7 @@ export function createSupabaseApi(opts: SupabaseApiOptions): SupabaseApi {
     const b = await biz("write");
     const doc = await loadDoc(b, m[1]);
     if (doc.status === "confirmed") throw new SupabaseApiError(409, "bad_state", "This document is already confirmed.");
-    return ok(await extractAndSave(doc, await download(doc.storageKey)));
+    return ok(await extractAndSave(doc, await blobBytes(await download(doc.storageKey))));
   });
 
   route("POST", "/documents/:id/confirm", async (m, _q, init) => {
@@ -609,10 +651,10 @@ export function createSupabaseApi(opts: SupabaseApiOptions): SupabaseApi {
   // --- bank statement imports
   route("POST", "/imports", async (_m, _q, init) => {
     const b = await biz("write");
-    const file = init.form?.get("file");
-    if (!(file instanceof Blob)) throw new SupabaseApiError(400, "no_file", "Choose a file to upload.");
-    const filename = cleanName((file as File).name ?? "upload");
-    const { duplicate, document } = await uploadChecked(b, file, filename, "bank_statement");
+    const { file } = uploadParts(init);
+    if (!file) throw new SupabaseApiError(400, "no_file", "Choose a file to upload.");
+    const filename = cleanName(file.name || "upload");
+    const { duplicate, document, bytes } = await uploadChecked(b, file, filename, "bank_statement");
     if (duplicate) {
       const existing = await run<{ id: string }[]>(
         sb.from("import_batches").select("id").eq("document_id", document.id).order("created_at", { ascending: false }).limit(1) as never,
@@ -622,7 +664,7 @@ export function createSupabaseApi(opts: SupabaseApiOptions): SupabaseApi {
     let reading: StatementReading;
     try {
       if (!opts.reader) throw new Error("no reader");
-      reading = await opts.reader.readStatement(file, filename);
+      reading = await opts.reader.readStatement(bytes, filename);
     } catch {
       throw new SupabaseApiError(422, "unreadable", "This statement could not be read. Try the CSV or Excel export from your online banking.");
     }
@@ -965,7 +1007,7 @@ export function createSupabaseApi(opts: SupabaseApiOptions): SupabaseApi {
 
   async function call<T>(path: string, init: ApiRequest = {}): Promise<ApiResult<T>> {
     const url = new URL(path, "http://lecova.invalid");
-    const method = (init.method ?? (init.body !== undefined || init.form ? "POST" : "GET")).toUpperCase();
+    const method = (init.method ?? (init.body !== undefined || init.form || init.upload ? "POST" : "GET")).toUpperCase();
     let pathMatched = false;
     for (const [m, re, handler] of routes) {
       const match = re.exec(url.pathname);

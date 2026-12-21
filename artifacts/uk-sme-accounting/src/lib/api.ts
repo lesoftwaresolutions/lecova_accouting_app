@@ -69,8 +69,8 @@ const supabaseApi = supabase
       anonKey: supabaseAnonKey,
       businessId: () => businessId,
       reader: {
-        readReceipt: (file, filename, kind) => readReceipt(new File([file], filename), kind),
-        readStatement: (file, filename) => readStatement(new File([file], filename)),
+        readReceipt: (bytes, filename, kind) => readReceipt(new File([bytes as BlobPart], filename), kind),
+        readStatement: (bytes, filename) => readStatement(new File([bytes as BlobPart], filename)),
       },
     })
   : null;
