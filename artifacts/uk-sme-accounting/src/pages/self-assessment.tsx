@@ -1,19 +1,36 @@
-import { useGetSelfAssessment } from '@workspace/api-client-react';
-import { ArrowDownToLine, CheckCircle2, FileDown, Info } from 'lucide-react';
+import { Fragment, useState } from 'react';
+import type { TaxSummaryDto } from '@workspace/contracts';
+import { CheckCircle2, Info, Printer } from 'lucide-react';
 import { ErrorState, LoadingState, PageHeading } from '@/components/app-shell';
-
-const money = (value = 0) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(value);
-const taxYear = '2025-26';
+import { NotesList, Notice, Section, useApi } from '@/components/kit';
+import { useBusiness } from '@/lib/auth';
+import { currentTaxYear, money, recentTaxYears, shortDate, taxYearLabel } from '@/lib/format';
 
 export default function SelfAssessment() {
-  const query = useGetSelfAssessment(taxYear);
-  if (query.isLoading) return <section className="content"><PageHeading eyebrow="Your books / 03" title="Self Assessment" description="A close-tax-year view of the figures you will take to HMRC." /><LoadingState rows={6} /></section>;
-  if (query.isError || !query.data) return <section className="content"><PageHeading eyebrow="Your books / 03" title="Self Assessment" description="A close-tax-year view of the figures you will take to HMRC." /><ErrorState onRetry={() => query.refetch()} /></section>;
-  const data = query.data;
-  const maxExpense = Math.max(...(data.expenseBreakdown ?? []).map((item) => item.amount), 1);
+  const business = useBusiness();
+  const isCompany = business.type === 'limited_company';
+  const [taxYear, setTaxYear] = useState(currentTaxYear());
+  const query = useApi<TaxSummaryDto>(`/reports/tax-summary?taxYear=${taxYear}`);
+  const d = query.data;
+  const maxExpense = Math.max(1, ...(d?.expensesByGroup ?? []).map((e) => e.amount));
+
   return <section className="content">
-    <PageHeading eyebrow="Your books / 03" title="Self Assessment" description="A close-tax-year view of the figures you will take to HMRC." action={<button className="button button-primary" type="button" onClick={() => window.print()} data-testid="button-export-statement"><ArrowDownToLine /> Export statement</button>} />
-    <div className="statement-hero"><div className="statement-intro"><p className="eyebrow">Statement ready for review</p><h2>{data.taxYear} is taking shape.</h2><p>These figures are mapped to the self-employment pages of your return. Have a look, then export a copy for your records or your accountant.</p><div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 25, color: 'hsl(var(--primary-foreground) / .7)', fontSize: 11 }}><CheckCircle2 style={{ width: 16, color: 'hsl(var(--accent))' }} /> Period: {new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(data.periodStart))} — {new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(data.periodEnd))}</div></div><div className="profit-box"><small>Taxable profit before other reliefs</small><div className="metric">{money(data.profit)}</div><small>Turnover {money(data.turnover)} less expenses {money(data.totalExpenses)}</small></div></div>
-    <div className="dashboard-grid"><div className="card card-pad span-5"><div className="card-header"><div><span className="card-label">Expense breakdown</span><h2 style={{ marginTop: 7 }}>What your costs are doing</h2></div></div><div className="bar-breakdown">{(data.expenseBreakdown ?? []).map((item) => <div className="breakdown-row" key={item.category}><div className="breakdown-meta"><span>{item.category}</span><span>{money(item.amount)}</span></div><div className="progress-track"><div className="progress-fill" style={{ width: `${Math.round((item.amount / maxExpense) * 100)}%`, background: 'hsl(var(--ring))' }} /></div></div>)}</div><div className="hmrc-note" style={{ marginTop: 20 }}><Info style={{ width: 14, verticalAlign: 'middle', marginRight: 5 }} /> Only costs marked allowable are included in this statement.</div></div><div className="card card-pad span-7"><div className="card-header"><div><span className="card-label">SA103S mapping</span><h2 style={{ marginTop: 7 }}>Your boxes, already lined up</h2></div><span className="tag blue">Short form</span></div><div className="mapping-grid">{(data.boxMappings ?? []).map((item) => <div className="mapping-row" key={item.box}><span className="box">Box {item.box}</span><span>{item.label}</span><span className="mapping-amount">{money(item.amount)}</span></div>)}</div><div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 18 }}><button className="button button-ghost" type="button" onClick={() => window.print()} data-testid="button-download-sa-pdf"><FileDown /> Download PDF</button></div></div><div className="card card-pad span-12"><div className="card-header"><div><span className="card-label">A careful note from LECOVA</span><h2 style={{ marginTop: 7 }}>You are still in control</h2></div></div><p className="subhead" style={{ maxWidth: 790, lineHeight: 1.7 }}>{data.disclaimer}</p></div></div>
+    <PageHeading eyebrow={isCompany ? 'Company tax' : 'Self Assessment'} title={isCompany ? 'Corporation tax estimate' : 'Tax summary'} description={isCompany ? 'Your company profit for the financial year and a rough corporation tax estimate.' : 'Your self-employment figures grouped under the expense headings used on the Self Assessment self-employment pages, with a rough tax estimate.'} action={<button className="button button-ghost" onClick={() => window.print()} data-testid="button-download-sa-pdf"><Printer /> Print / save as PDF</button>} />
+    <div className="toolbar"><div className="toolbar-left"><select className="select" value={taxYear} onChange={(e) => setTaxYear(e.target.value)} aria-label="Tax year" data-testid="select-sa-tax-year">{recentTaxYears(6).map((y) => <option key={y} value={y}>{isCompany ? `Financial year starting in ${taxYearLabel(y)}` : `Tax year ${taxYearLabel(y)}`}</option>)}</select></div></div>
+    {query.isLoading ? <LoadingState rows={5} /> : query.isError || !d ? <ErrorState onRetry={() => query.refetch()} /> : <>
+      <Notice tone="warn">{d.disclaimer}</Notice>
+      <div className="statement-hero"><div className="statement-intro"><p className="eyebrow">For your review</p><h2>{isCompany ? `${shortDate(d.periodStart)} – ${shortDate(d.periodEnd)}` : `${taxYearLabel(d.taxYear)} so far`}</h2><p>Figures come from records you have confirmed. Check them, then use them to complete your return yourself or pass them to your accountant.</p><div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 25, color: 'hsl(var(--primary-foreground) / .7)', fontSize: 11 }}><CheckCircle2 style={{ width: 16, color: 'hsl(var(--accent))' }} /> Period: {shortDate(d.periodStart)} — {shortDate(d.periodEnd)}{d.filingDeadline && ` · online filing deadline ${shortDate(d.filingDeadline)}`}</div></div><div className="profit-box"><small>{isCompany ? 'Profit before corporation tax (estimate)' : 'Net profit (estimate)'}</small><div className="metric" data-testid="text-net-profit">{money(d.netProfit)}</div><small>Turnover {money(d.turnover)} less allowable expenses {money(d.allowableExpenses)}</small></div></div>
+      <div className="dashboard-grid">
+        <Section className="span-6" label="Expenses by heading" title="Where your allowable costs go">
+          <div className="bar-breakdown">{d.expensesByGroup.length ? d.expensesByGroup.map((item) => <div className="breakdown-row" key={item.label}><div className="breakdown-meta"><span>{item.label}</span><span>{money(item.amount)}</span></div><div className="progress-track"><div className="progress-fill" style={{ width: `${Math.round((item.amount / maxExpense) * 100)}%`, background: 'hsl(var(--ring))' }} /></div></div>) : <p className="subhead">No allowable expenses recorded for this period.</p>}</div>
+          {!isCompany && d.mileage.estimatedClaim > 0 && <div className="hmrc-note" style={{ marginTop: 14 }}><Info style={{ width: 14, verticalAlign: 'middle', marginRight: 5 }} /> Includes {money(d.mileage.estimatedClaim)} for {d.mileage.businessMiles.toLocaleString('en-GB')} business miles at HMRC simplified rates.</div>}
+        </Section>
+        <Section className="span-6" label="Rough estimate, not your bill" title={d.estimate.label}>
+          {d.estimate.available ? <div className="kv">{d.estimate.lines.map((l) => <Fragment key={l.label}><span>{l.label}</span><span className="mono">{money(l.amount)}</span></Fragment>)}<span className="total">Estimated total</span><span className="total mono" data-testid="text-tax-estimate">{money(d.estimate.total)}</span></div> : <Notice>An estimate is not available for this business.</Notice>}
+          <NotesList notes={d.estimate.assumptions} />
+        </Section>
+        {d.mileage.notes.length > 0 && <Section className="span-12" label="Mileage" title="Notes on vehicles"><NotesList notes={d.mileage.notes} /></Section>}
+      </div>
+    </>}
   </section>;
 }

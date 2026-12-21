@@ -1,25 +1,38 @@
 import { type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
-import { BarChart3, Bike, BriefcaseBusiness, Calculator, FileText, Gauge, Menu, ReceiptText, Settings, WalletCards } from 'lucide-react';
+import { BarChart3, Bike, Bot, BriefcaseBusiness, Calculator, FileText, Gauge, Landmark, LogOut, PieChart, ReceiptText, ScanLine, Settings, Truck, Users, WalletCards } from 'lucide-react';
 import { LecovaMark } from '@/components/lecova-mark';
+import { useAuth } from '@/lib/auth';
+import { currentTaxYear, taxYearLabel } from '@/lib/format';
 
 const navItems = [
   { href: '/', label: 'Overview', icon: Gauge },
   { href: '/transactions', label: 'Transactions', icon: ReceiptText },
-  { href: '/mileage', label: 'Mileage log', icon: Bike },
-  { href: '/self-assessment', label: 'Self Assessment', icon: Calculator },
+  { href: '/documents', label: 'Receipts & documents', icon: ScanLine },
+  { href: '/imports', label: 'Bank statements', icon: Landmark },
+  { href: '/invoices', label: 'Invoices', icon: FileText },
+  { href: '/contacts', label: 'Contacts', icon: Users },
+  { href: '/mileage', label: 'Vehicles & mileage', icon: Bike },
+  { href: '/platforms', label: 'Delivery platforms', icon: Truck },
 ];
 
 const workspaceItems = [
-  { href: '/invoices', label: 'Invoices', icon: FileText },
-  { href: '/vat', label: 'VAT', icon: BarChart3 },
-  { href: '/payroll', label: 'Payroll', icon: WalletCards },
+  { href: '/reports', label: 'Reports & exports', icon: PieChart },
+  { href: '/self-assessment', label: 'Tax summary', icon: Calculator },
+  { href: '/assistant', label: 'Assistant', icon: Bot },
+  { href: '/vat', label: 'VAT', icon: BarChart3, soon: true },
+  { href: '/payroll', label: 'Payroll', icon: WalletCards, soon: true },
 ];
+
+const initials = (s: string) => s.split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((p) => p[0]!.toUpperCase()).join('') || 'L';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [location] = useLocation();
-  const current = [...navItems, ...workspaceItems].find((item) => item.href === location);
+  const { me, business, signOut, selectBusiness } = useAuth();
+  const current = [...navItems, ...workspaceItems, { href: '/settings', label: 'Settings' }].find((item) => item.href === location);
   const isActive = (href: string) => href === '/' ? location === '/' : location.startsWith(href);
+  const who = me?.profile.fullName || me?.profile.email || 'You';
+  const isCompany = business?.type === 'limited_company';
 
   return (
     <div className="app-shell">
@@ -31,28 +44,33 @@ export function AppShell({ children }: { children: ReactNode }) {
         <p className="nav-label">Your books</p>
         <nav className="nav-stack" aria-label="Primary navigation">
           {navItems.map(({ href, label, icon: Icon }) => (
-            <Link key={href} href={href} className={`nav-item ${isActive(href) ? 'active' : ''}`} data-testid={`link-nav-${label.toLowerCase().replaceAll(' ', '-')}`}>
+            <Link key={href} href={href} className={`nav-item ${isActive(href) ? 'active' : ''}`} data-testid={`link-nav-${href.slice(1) || 'overview'}`}>
               <Icon /><span>{label}</span>
             </Link>
           ))}
         </nav>
-        <p className="nav-label" style={{ marginTop: 28 }}>Workspace</p>
+        <p className="nav-label" style={{ marginTop: 22 }}>Insight</p>
         <nav className="nav-stack" aria-label="Workspace navigation">
-          {workspaceItems.map(({ href, label, icon: Icon }) => (
-            <Link key={href} href={href} className={`nav-item ${isActive(href) ? 'active' : ''}`} data-testid={`link-nav-${label.toLowerCase()}`}>
+          {workspaceItems.map(({ href, label, icon: Icon, soon }) => (
+            <Link key={href} href={href} className={`nav-item ${isActive(href) ? 'active' : ''}`} data-testid={`link-nav-${href.slice(1)}`}>
               <Icon /><span>{label}</span>
-              {label !== 'Invoices' && <span style={{ marginLeft: 'auto', fontSize: 10, opacity: .45 }}>Soon</span>}
+              {soon && <span style={{ marginLeft: 'auto', fontSize: 10, opacity: .45 }}>Soon</span>}
             </Link>
           ))}
         </nav>
         <div className="sidebar-footer">
           <div className="tax-chip">
-            <p>Current tax year</p>
-            <strong>2025 / 26</strong>
+            <p>{isCompany ? 'Business' : 'Current tax year'}</p>
+            <strong>{isCompany ? business?.name : taxYearLabel(currentTaxYear())}</strong>
           </div>
+          {me && me.businesses.length > 1 && (
+            <select className="select" style={{ width: '100%', marginBottom: 8 }} value={business?.id} onChange={(e) => selectBusiness(e.target.value)} aria-label="Switch business">
+              {me.businesses.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+            </select>
+          )}
           <Link href="/settings" className="user-row" data-testid="link-settings-profile">
-            <span className="avatar">RE</span>
-            <span><strong style={{ fontSize: 12 }}>Rider example</strong><small>Illustrative account</small></span>
+            <span className="avatar">{initials(who)}</span>
+            <span style={{ minWidth: 0 }}><strong style={{ fontSize: 12, display: 'block', overflow: 'hidden', textOverflow: 'ellipsis' }}>{business?.name ?? 'LECOVA'}</strong><small style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis' }}>{me?.profile.email}</small></span>
             <Settings style={{ marginLeft: 'auto', width: 15, opacity: .55 }} />
           </Link>
         </div>
@@ -61,17 +79,17 @@ export function AppShell({ children }: { children: ReactNode }) {
         <header className="topbar">
           <div className="crumb"><span>LECOVA</span><span style={{ margin: '0 7px', opacity: .5 }}>/</span><strong>{current?.label ?? 'Workspace'}</strong></div>
           <div className="top-actions">
-            <button className="icon-button" type="button" aria-label="Open menu" data-testid="button-open-menu"><Menu /></button>
             <Link href="/settings" className="icon-button" aria-label="Open settings" data-testid="link-settings"><Settings /></Link>
-            <span className="avatar">RE</span>
+            <button className="icon-button" type="button" aria-label="Sign out" title="Sign out" onClick={() => void signOut()} data-testid="button-sign-out"><LogOut /></button>
+            <span className="avatar">{initials(who)}</span>
           </div>
         </header>
         {children}
       </main>
       <nav className="mobile-nav" aria-label="Mobile navigation">
-        {[...navItems.slice(0, 3), { href: '/self-assessment', label: 'SA', icon: Calculator }, { href: '/settings', label: 'Settings', icon: Settings }].map(({ href, label, icon: Icon }) => (
-          <Link key={href} href={href} className={isActive(href) ? 'active' : ''} data-testid={`mobile-nav-${label.toLowerCase().replaceAll(' ', '-')}`}>
-            <Icon /><span>{label}</span>
+        {[navItems[0], navItems[1], navItems[2], navItems[4], { href: '/settings', label: 'More', icon: Settings }].map(({ href, label, icon: Icon }) => (
+          <Link key={href} href={href} className={isActive(href) ? 'active' : ''} data-testid={`mobile-nav-${label.toLowerCase().split(' ')[0]}`}>
+            <Icon /><span>{label.split(' ')[0]}</span>
           </Link>
         ))}
       </nav>
