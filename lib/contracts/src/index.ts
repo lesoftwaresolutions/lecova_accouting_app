@@ -379,6 +379,7 @@ export interface BusinessDto {
 export interface MeDto {
   profile: { id: string; email: string | null; fullName: string };
   businesses: BusinessDto[];
+  isAdmin: boolean;
 }
 
 export interface TransactionDto {
@@ -516,6 +517,21 @@ export interface DocumentExtraction {
   suggestedCategory: string | null;
   warnings: string[];
   text: string;
+  /** Present for delivery platform statements. */
+  platform?: PlatformStatementSuggestion;
+}
+
+export interface PlatformStatementSuggestion {
+  platform: "uber_eats" | "deliveroo" | "just_eat" | "other";
+  periodStart: string | null;
+  periodEnd: string | null;
+  grossEarnings: number | null;
+  tips: number | null;
+  bonuses: number | null;
+  fees: number | null;
+  adjustments: number | null;
+  payout: number | null;
+  warnings: string[];
 }
 
 export interface DocumentDto {

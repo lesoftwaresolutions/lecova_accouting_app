@@ -56,3 +56,14 @@ describe("accounting assistant", () => {
     expect(empty.answer).toMatch(/couldn't find any confirmed records/);
   });
 });
+
+describe("period parsing", () => {
+  it("honours an explicit year after a month name", async () => {
+    const { resolvePeriod } = await import("../src/services/assistant");
+    const biz = { type: "sole_trader", financialYearStartMonth: 4, financialYearStartDay: 6 } as never;
+    expect(resolvePeriod("fuel in July 2025?", biz, "2026-12-21")).toMatchObject({ from: "2025-07-01", to: "2025-07-31" });
+    expect(resolvePeriod("fuel in july", biz, "2026-12-21")).toMatchObject({ from: "2026-07-01" });
+    expect(resolvePeriod("income in december", biz, "2026-06-01")).toMatchObject({ from: "2025-12-01" });
+    expect(resolvePeriod("income for the 2024-25 tax year", biz, "2026-12-21")).toMatchObject({ from: "2024-04-06", to: "2025-04-05" });
+  });
+});

@@ -60,9 +60,11 @@ export function resolvePeriod(q: string, business: Business, today = todayISO(),
   for (let i = 0; i < 12; i++) {
     if (new RegExp(`\\b(in |for |during )?${MONTHS[i]}\\b`).test(s) || new RegExp(`\\b${MONTHS[i].slice(0, 3)}\\b`).test(s.replace(/\bmay\b(?= i\b)/, ""))) {
       if (MONTHS[i] === "may" && !/\b(in|for|during) may\b/.test(s)) continue;
-      const year = Number(today.slice(0, 4));
+      // An explicit year ("July 2025", "jul 2025") wins; otherwise the most recent such month.
+      const named = new RegExp(`\\b${MONTHS[i].slice(0, 3)}[a-z]*\\s+(20\\d{2})\\b`).exec(s);
+      const year = named ? Number(named[1]) : Number(today.slice(0, 4));
       let start = `${year}-${String(i + 1).padStart(2, "0")}-01`;
-      if (start > today) start = `${year - 1}-${String(i + 1).padStart(2, "0")}-01`;
+      if (!named && start > today) start = `${year - 1}-${String(i + 1).padStart(2, "0")}-01`;
       return { from: start, to: monthEnd(start), label: monthName(start) };
     }
   }

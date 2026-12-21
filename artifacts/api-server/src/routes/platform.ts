@@ -2,7 +2,7 @@ import { Router, type IRouter } from "express";
 import { and, desc, eq, gte, isNull, lte } from "drizzle-orm";
 import { z } from "zod";
 import { PlatformEarningInput, RecurringInput } from "@workspace/contracts";
-import { db, platformEarningsTable, recurringRulesTable, transactionsTable } from "@workspace/db";
+import { db, documentsTable, platformEarningsTable, recurringRulesTable, transactionsTable } from "@workspace/db";
 import { audit } from "../lib/audit";
 import { platformDto, transactionDto } from "../lib/dto";
 import { HttpError, badRequest, notFound, paramId, parse } from "../lib/http";
@@ -78,6 +78,13 @@ router.post("/platform-earnings", requireBusiness("write"), async (req, res) => 
       clientRef: input.clientRef ?? null,
     })
     .returning();
+  if (row.documentId) {
+    // The uploaded statement has now been reviewed and turned into a record.
+    await db
+      .update(documentsTable)
+      .set({ status: "confirmed" })
+      .where(and(eq(documentsTable.id, row.documentId), eq(documentsTable.businessId, business.id)));
+  }
   await audit(req, "platform_earning.create", "platform_earning", row.id, { gross: row.grossEarnings, payout: row.payout });
   res.status(201).json(platformDto(row));
 });

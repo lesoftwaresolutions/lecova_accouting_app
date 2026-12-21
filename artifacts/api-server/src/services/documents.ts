@@ -1,6 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import type { Request } from "express";
-import type { DocumentExtraction } from "@workspace/contracts";
+import type { DocumentExtraction, PlatformStatementSuggestion } from "@workspace/contracts";
 import { db, documentsTable, type DocumentRecord } from "@workspace/db";
 import { audit } from "../lib/audit";
 import { logger } from "../lib/logger";
@@ -57,7 +57,7 @@ export async function storeDocument(
 }
 
 /** Delivery platform statement fields, when they are labelled clearly. */
-export function parsePlatformStatement(text: string) {
+export function parsePlatformStatement(text: string): PlatformStatementSuggestion {
   const grab = (re: RegExp) => {
     for (const line of text.split("\n")) {
       if (re.test(line)) {
@@ -67,7 +67,7 @@ export function parsePlatformStatement(text: string) {
     }
     return null;
   };
-  const platform = /uber/i.test(text) ? "uber_eats" : /deliveroo|roofoods/i.test(text) ? "deliveroo" : /just\s?eat/i.test(text) ? "just_eat" : "other";
+  const platform: PlatformStatementSuggestion["platform"] = /uber/i.test(text) ? "uber_eats" : /deliveroo|roofoods/i.test(text) ? "deliveroo" : /just\s?eat/i.test(text) ? "just_eat" : "other";
   const dates: string[] = [];
   for (const line of text.split("\n")) {
     const d = parseUkDate(line);
@@ -100,7 +100,7 @@ export async function extractDocument(req: Request, doc: DocumentRecord, buffer:
     const text = await extractText(buffer, doc.mimeType, 5);
     extraction = parseReceipt(text.lines, text.method, text.confidence);
     if (doc.kind === "platform_statement") {
-      (extraction as DocumentExtraction & { platform?: unknown }).platform = parsePlatformStatement(extraction.text);
+      extraction.platform = parsePlatformStatement(extraction.text);
     }
   } catch (err) {
     logger.warn({ err, documentId: doc.id }, "Document extraction failed");
