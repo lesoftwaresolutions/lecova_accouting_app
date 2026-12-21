@@ -2,7 +2,7 @@
 -- Everything runs in one transaction and is rolled back. Dummy data only.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(39);
+select plan(35);
 
 -- ------------------------------------------------------------ tables exist
 select tables_are('public', array[
@@ -20,9 +20,6 @@ select fk_ok('public', 'profiles', 'id', 'auth', 'users', 'id', 'profile id refe
 select is(
   (select count(*)::int from pg_tables where schemaname = 'public' and not rowsecurity),
   0, 'Row Level Security is enabled on every public table');
-select is(
-  (select count(*)::int from pg_policies where schemaname = 'public'),
-  0, 'no access policies exist yet (stage 2 adds them), so access is denied by default');
 
 -- ------------------------------------------------------------ dummy seed loaded
 select is((select count(*)::int from public.profiles where email like '%@lecova.test'), 2, 'seed: two dummy profiles created by the auth trigger');
@@ -87,15 +84,7 @@ select lives_ok($$ insert into public.mileage_logs (business_id, date, purpose, 
 select throws_ok($$ delete from public.businesses where id = 'aaaaaaaa-0000-4000-8000-000000000001' $$, '23503', null, 'a business with records cannot be deleted (no cascading deletes)');
 select throws_ok($$ delete from auth.users where id = '11111111-1111-4111-8111-111111111111' $$, '23503', null, 'deleting a sign-in account cannot silently delete its profile and records');
 
--- ------------------------------------------------------------ the public API sees nothing yet
-set local role authenticated;
-select set_config('request.jwt.claims', '{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}', true);
-select is((select count(*)::int from public.accounting_transactions), 0, 'signed-in user sees no transactions until stage 2 policies exist');
-select is((select count(*)::int from public.businesses), 0, 'signed-in user sees no businesses until stage 2 policies exist');
-reset role;
-set local role anon;
-select is((select count(*)::int from public.profiles), 0, 'signed-out user sees no profiles');
-reset role;
+-- Access rules are tested in 02_rls.test.sql.
 
 select * from finish();
 rollback;
