@@ -22,6 +22,17 @@ import {
   listTransactions,
 } from '@/lib/finance';
 import { useAuth } from '@/providers/auth-provider';
+import { apiMode } from '@/lib/api';
+
+const TOOLS = [
+  { title: 'Scan a receipt', icon: 'camera', href: '/scan' },
+  { title: 'Import bank statement', icon: 'upload', href: '/import' },
+  { title: 'Invoices', icon: 'file-text', href: '/invoices' },
+  { title: 'Delivery platforms', icon: 'truck', href: '/platforms' },
+  { title: 'Vehicles', icon: 'navigation', href: '/vehicles' },
+  { title: 'Reports', icon: 'bar-chart-2', href: '/reports' },
+  { title: 'Ask about your books', icon: 'message-circle', href: '/assistant' },
+] as const;
 import { useColors } from '@/hooks/useColors';
 
 export default function HomeScreen() {
@@ -186,6 +197,18 @@ export default function HomeScreen() {
               />
             </View>
           </View>
+          {apiMode ? (
+            <>
+              <SectionTitle title="More tools" />
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                {TOOLS.map((t) => (
+                  <View key={t.href} style={{ width: '48%' }}>
+                    <ActionButton title={t.title} icon={t.icon} tone="secondary" onPress={() => router.push(t.href)} testID={`button-tool-${t.href.slice(1)}`} />
+                  </View>
+                ))}
+              </View>
+            </>
+          ) : null}
           <SectionTitle title="Recent transactions" />
           {yearTransactions.length === 0 ? (
             <Card>

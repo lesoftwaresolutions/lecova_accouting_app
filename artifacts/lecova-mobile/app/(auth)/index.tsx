@@ -51,7 +51,7 @@ export default function AuthenticationScreen() {
   const [busy, setBusy] = useState(false);
 
   if (!configured) return <Redirect href="/" />;
-  if (!loading && user) return <Redirect href="/(tabs)" />;
+  if (!loading && user) return <Redirect href="/" />;
 
   const isSignUp = mode === 'sign-up';
 
