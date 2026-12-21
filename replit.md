@@ -9,7 +9,10 @@ LECOVA is a UK accounting product in development, with a public marketing websit
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/api-server test` — API integration tests (needs a PostgreSQL database named `lecova_test`)
+- `pnpm --filter @workspace/scripts migrate:firestore plan` — dry-run of the Firestore migration (see `docs/MIGRATION_RUNBOOK.md`)
+- Required env: `DATABASE_URL`; production also needs `FIREBASE_PROJECT_ID`, `STORAGE_ENCRYPTION_KEY`, `CORS_ORIGINS` (full list in `docs/ENVIRONMENT_VARIABLES.md`)
+- Schema changes go through reviewed SQL migrations in `lib/db/migrations/` with a matching rollback file, not `push`, once real data exists
 
 ## Stack
 
@@ -33,7 +36,8 @@ LECOVA is a UK accounting product in development, with a public marketing websit
 - Keep the marketing website and accounting app as separate artifacts in this same Replit project; do not create another project for LECOVA.
 - The existing accounting records remain in the built-in PostgreSQL database and are not changed by website or brand work.
 - Existing seeded account values are illustrative demo data, not real customer financial records; keep that clear in the UI.
-- The web accounting app currently uses PostgreSQL/Drizzle; the mobile app currently uses Firebase Auth and Firestore. They do not synchronize.
+- The web app and the shared API use PostgreSQL/Drizzle with Firebase Auth for sign-in (invite-only beta, per-business isolation, enforced on the server). The mobile app defaults to its original Firestore storage; setting `EXPO_PUBLIC_DATA_BACKEND=api` switches it to the shared API. Do not switch beta testers until the Firestore migration (`docs/MIGRATION_RUNBOOK.md`) is approved and run.
+- Status, tests and approvals: `docs/STAGE_REPORT_2026-12-21.md`. Environment variables (names only): `docs/ENVIRONMENT_VARIABLES.md`. Parity: `docs/FEATURE_PARITY.md`. Costs: `docs/COST_PLAN.md`.
 - The product target is one shared backend and database with web/mobile parity. Treat consolidation and synchronization as roadmap work; preserve existing data and do not claim this target is implemented until it is shipped and tested.
 - Do not migrate records or change database storage without an audited, non-destructive implementation plan.
 - Before significant code or data changes, follow `docs/LECOVA_SAFE_DEVELOPMENT_GUIDELINES.md` for baseline audits, checkpoints, backups and rollback planning.
