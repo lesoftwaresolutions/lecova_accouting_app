@@ -7,7 +7,11 @@
     "hello": "tsx ./src/hello.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "migrate:firestore": "tsx ./src/firestore-migration.ts",
-    "test": "node --import tsx --test ./test/*.test.ts"
+    "test": "node --import tsx --test ./test/firestore-migration.test.ts",
+    "migrate:supabase": "tsx ./src/firestore-to-supabase.ts",
+    "test:supabase": "node --import tsx --test ./test/firestore-to-supabase.test.ts",
+    "firestore:counts": "tsx ./src/firestore-counts.ts",
+    "test:counts": "node --import tsx --test ./test/firestore-counts.test.ts"
   },
   "devDependencies": {
     "@types/node": "catalog:",

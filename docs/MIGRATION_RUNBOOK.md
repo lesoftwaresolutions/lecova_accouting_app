@@ -2,6 +2,8 @@
 
 Two separate migrations. **Neither has been run against live data.** Each needs your approval first.
 
+> **Supabase route (stages 9–12).** The backend is moving to Supabase, so beta data will be moved with `scripts/src/firestore-to-supabase.ts` (export → plan → apply → rollback) instead of section 2 below. The count-only check is `scripts/src/firestore-counts.ts`. See `docs/SUPABASE_STAGE_9.md`. Sections 1–2 describe the earlier Replit PostgreSQL route and are kept for reference.
+
 ## 1. Database schema: `lib/db/migrations/0001_shared_backend.sql`
 
 The migration is additive only: new tables and new nullable or defaulted columns. Nothing is dropped and no existing data changes. It has been tested on a copy of the baseline schema: apply, roll back, apply again.

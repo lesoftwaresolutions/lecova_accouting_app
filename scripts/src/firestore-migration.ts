@@ -115,12 +115,12 @@ export function taxYearFor(iso: string): string {
   const start = m > 4 || (m === 4 && d >= 6) ? y : y - 1;
   return `${start}-${String(start + 1).slice(-2)}`;
 }
-const penceToPounds = (p: number) => (p / 100).toFixed(2);
-const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-const normEmail = (v: unknown) => (typeof v === "string" && v.includes("@") ? v.trim().toLowerCase() : null);
+export const penceToPounds = (p: number) => (p / 100).toFixed(2);
+export const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+export const normEmail = (v: unknown) => (typeof v === "string" && v.includes("@") ? v.trim().toLowerCase() : null);
 const dupKey = (date: string, amount: string, description: string) => `${date}|${amount}|${description.trim().toLowerCase()}`;
 
-function args(argv: string[]) {
+export function args(argv: string[]) {
   const out: Record<string, string | boolean> = {};
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]!;
@@ -130,10 +130,10 @@ function args(argv: string[]) {
   }
   return out;
 }
-function dbLabel(url: string) {
+export function dbLabel(url: string) {
   try { const u = new URL(url); return `${u.hostname}${u.port ? `:${u.port}` : ""}${u.pathname}`; } catch { return "(unparseable DATABASE_URL)"; }
 }
-function writeJson(path: string, data: unknown) {
+export function writeJson(path: string, data: unknown) {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, JSON.stringify(data, null, 2), { mode: 0o600 });
 }
@@ -171,7 +171,7 @@ async function listDocuments(base: string, token: string, path: string) {
   return docs;
 }
 
-async function runExport(opts: Record<string, string | boolean>) {
+export async function runExport(opts: Record<string, string | boolean>) {
   const projectId = process.env.FIREBASE_PROJECT_ID;
   const token = process.env.FIRESTORE_ACCESS_TOKEN;
   if (!projectId || !token) throw new Error("Set FIREBASE_PROJECT_ID and FIRESTORE_ACCESS_TOKEN (read-only access is enough).");
@@ -198,6 +198,86 @@ async function runExport(opts: Record<string, string | boolean>) {
   writeJson(out, snapshot);
   console.log(`Exported ${users.length} user(s), ${users.reduce((n, u) => n + u.transactions.length, 0)} transaction(s), ${users.reduce((n, u) => n + u.mileage.length, 0)} journey(s) to ${out}`);
   console.log("This file contains private financial data. Keep it out of git and delete it after the migration.");
+}
+
+/** What already exists in the target business, so a re-run skips copied records and flags duplicates. */
+export interface ExistingRecords {
+  transactionRefs: Set<string>;
+  transactionKeys: Set<string>;
+  journeyRefs: Set<string>;
+}
+export const noExistingRecords = (): ExistingRecords => ({ transactionRefs: new Set(), transactionKeys: new Set(), journeyRefs: new Set() });
+export const duplicateKey = (date: string, amount: string, description: string) => dupKey(date, amount, description);
+
+/**
+ * Checks and converts one Firestore user's records. Shared by the PostgreSQL and
+ * Supabase targets, so both apply exactly the same rules. No I/O.
+ */
+export function planRecords(
+  u: FsUser,
+  existing: ExistingRecords,
+  importPossibleDuplicates: boolean,
+  refPrefix = "fs:",
+  maxRefLength = Infinity,
+): { transactions: PlannedTransaction[]; journeys: PlannedJourney[] } {
+  const existingRefs = existing.transactionRefs;
+  const existingKeys = existing.transactionKeys;
+  const existingJourneyRefs = existing.journeyRefs;
+  const options = { importPossibleDuplicates };
+  const batchKeys = new Set<string>();
+  const transactions: PlannedTransaction[] = u.transactions.map((t) => {
+    const clientRef = `${refPrefix}${t.id}`;
+    if (clientRef.length > maxRefLength) return { firestoreId: t.id, clientRef, decision: "skip_invalid", reasons: ["The Firestore id is too long to keep as a reference."] };
+    if (existingRefs.has(clientRef)) return { firestoreId: t.id, clientRef, decision: "skip_already_migrated", reasons: ["Already imported by an earlier run."] };
+    const reasons: string[] = [];
+    if (!isIsoDate(t.date)) reasons.push("Date is not a valid YYYY-MM-DD date.");
+    if (t.kind !== "income" && t.kind !== "expense") reasons.push("Kind is neither income nor expense.");
+    if (!Number.isInteger(t.amountPence) || (t.amountPence as number) <= 0) reasons.push("Amount is not a positive whole number of pence.");
+    const description = str(t.description, 240);
+    if (!description) reasons.push("Description is empty.");
+    if (reasons.length) return { firestoreId: t.id, clientRef, decision: "skip_invalid", reasons };
+    const date = t.date as string;
+    const amount = penceToPounds(t.amountPence as number);
+    const taxYear = taxYearFor(date);
+    if (t.taxYear !== taxYear) reasons.push(`Stored tax year "${String(t.taxYear)}" corrected to ${taxYear} from the date.`);
+    const key = dupKey(date, amount, description);
+    const row = {
+      kind: t.kind as "income" | "expense",
+      date,
+      description,
+      category: str(t.category, 100) || "Other",
+      amount,
+      allowable: t.kind === "expense" ? t.allowable !== false : false,
+      source: str(t.source, 240) || null,
+      taxYear,
+    };
+    if (existingKeys.has(key) || batchKeys.has(key)) {
+      reasons.push("Same date, amount and description as another record.");
+      batchKeys.add(key);
+      return { firestoreId: t.id, clientRef, decision: options.importPossibleDuplicates ? "import" : "needs_review_possible_duplicate", reasons, row };
+    }
+    batchKeys.add(key);
+    return { firestoreId: t.id, clientRef, decision: "import", reasons, row };
+  });
+
+  const journeys: PlannedJourney[] = u.mileage.map((m) => {
+    const clientRef = `${refPrefix}${m.id}`;
+    if (clientRef.length > maxRefLength) return { firestoreId: m.id, clientRef, decision: "skip_invalid", reasons: ["The Firestore id is too long to keep as a reference."] };
+    if (existingJourneyRefs.has(clientRef)) return { firestoreId: m.id, clientRef, decision: "skip_already_migrated", reasons: ["Already imported by an earlier run."] };
+    const reasons: string[] = [];
+    if (!isIsoDate(m.date)) reasons.push("Date is not a valid YYYY-MM-DD date.");
+    if (typeof m.miles !== "number" || !(m.miles > 0) || m.miles > 100000) reasons.push("Miles is not a positive number.");
+    const purpose = str(m.purpose, 240);
+    if (!purpose) reasons.push("Purpose is empty.");
+    if (reasons.length) return { firestoreId: m.id, clientRef, decision: "skip_invalid", reasons };
+    const date = m.date as string;
+    const taxYear = taxYearFor(date);
+    if (m.taxYear !== taxYear) reasons.push(`Stored tax year "${String(m.taxYear)}" corrected to ${taxYear} from the date.`);
+    const legacy = Number.isInteger(m.amountPence) ? penceToPounds(m.amountPence as number) : "0.00";
+    reasons.push("No vehicle is recorded in Firestore; the journey is imported without one and the claim is recalculated by the tax rules, not copied.");
+    return { firestoreId: m.id, clientRef, decision: "import", reasons, row: { date, purpose, miles: (m.miles as number).toFixed(2), amountClaimed: legacy, taxYear } };
+  });
+  return { transactions, journeys };
 }
 
 // ---------------------------------------------------------------- plan (read-only)
@@ -273,57 +353,7 @@ export async function buildPlan(
       for (const r of jr.rows) existingJourneyRefs.add(r.client_ref);
     }
 
-    const batchKeys = new Set<string>();
-    const transactions: PlannedTransaction[] = u.transactions.map((t) => {
-      const clientRef = `fs:${t.id}`;
-      if (existingRefs.has(clientRef)) return { firestoreId: t.id, clientRef, decision: "skip_already_migrated", reasons: ["Already imported by an earlier run."] };
-      const reasons: string[] = [];
-      if (!isIsoDate(t.date)) reasons.push("Date is not a valid YYYY-MM-DD date.");
-      if (t.kind !== "income" && t.kind !== "expense") reasons.push("Kind is neither income nor expense.");
-      if (!Number.isInteger(t.amountPence) || (t.amountPence as number) <= 0) reasons.push("Amount is not a positive whole number of pence.");
-      const description = str(t.description, 240);
-      if (!description) reasons.push("Description is empty.");
-      if (reasons.length) return { firestoreId: t.id, clientRef, decision: "skip_invalid", reasons };
-      const date = t.date as string;
-      const amount = penceToPounds(t.amountPence as number);
-      const taxYear = taxYearFor(date);
-      if (t.taxYear !== taxYear) reasons.push(`Stored tax year "${String(t.taxYear)}" corrected to ${taxYear} from the date.`);
-      const key = dupKey(date, amount, description);
-      const row = {
-        kind: t.kind as "income" | "expense",
-        date,
-        description,
-        category: str(t.category, 100) || "Other",
-        amount,
-        allowable: t.kind === "expense" ? t.allowable !== false : false,
-        source: str(t.source, 240) || null,
-        taxYear,
-      };
-      if (existingKeys.has(key) || batchKeys.has(key)) {
-        reasons.push("Same date, amount and description as another record.");
-        batchKeys.add(key);
-        return { firestoreId: t.id, clientRef, decision: options.importPossibleDuplicates ? "import" : "needs_review_possible_duplicate", reasons, row };
-      }
-      batchKeys.add(key);
-      return { firestoreId: t.id, clientRef, decision: "import", reasons, row };
-    });
-
-    const journeys: PlannedJourney[] = u.mileage.map((m) => {
-      const clientRef = `fs:${m.id}`;
-      if (existingJourneyRefs.has(clientRef)) return { firestoreId: m.id, clientRef, decision: "skip_already_migrated", reasons: ["Already imported by an earlier run."] };
-      const reasons: string[] = [];
-      if (!isIsoDate(m.date)) reasons.push("Date is not a valid YYYY-MM-DD date.");
-      if (typeof m.miles !== "number" || !(m.miles > 0) || m.miles > 100000) reasons.push("Miles is not a positive number.");
-      const purpose = str(m.purpose, 240);
-      if (!purpose) reasons.push("Purpose is empty.");
-      if (reasons.length) return { firestoreId: m.id, clientRef, decision: "skip_invalid", reasons };
-      const date = m.date as string;
-      const taxYear = taxYearFor(date);
-      if (m.taxYear !== taxYear) reasons.push(`Stored tax year "${String(m.taxYear)}" corrected to ${taxYear} from the date.`);
-      const legacy = Number.isInteger(m.amountPence) ? penceToPounds(m.amountPence as number) : "0.00";
-      reasons.push("No vehicle is recorded in Firestore; the journey is imported without one and the claim is recalculated by the tax rules, not copied.");
-      return { firestoreId: m.id, clientRef, decision: "import", reasons, row: { date, purpose, miles: (m.miles as number).toFixed(2), amountClaimed: legacy, taxYear } };
-    });
+    const { transactions, journeys } = planRecords(u, { transactionRefs: existingRefs, transactionKeys: existingKeys, journeyRefs: existingJourneyRefs }, options.importPossibleDuplicates);
 
     users.push({
       uid: u.uid,
