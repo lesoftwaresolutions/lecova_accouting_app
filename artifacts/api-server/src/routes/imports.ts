@@ -3,6 +3,7 @@ import { and, asc, desc, eq, gte, inArray, isNull, lte } from "drizzle-orm";
 import ExcelJS from "exceljs";
 import Papa from "papaparse";
 import { ImportRowsDecisionInput } from "@workspace/contracts";
+import { decodeCsv, worksheetRows } from "@workspace/doc-parsing";
 import { db, importBatchesTable, importRowsTable, transactionsTable } from "@workspace/db";
 import { audit } from "../lib/audit";
 import { defaultAllowable, looksLikePlatformIncome, suggestExpenseCategory, suggestIncomeCategory } from "../lib/categories";
@@ -24,24 +25,7 @@ const router: IRouter = Router();
 async function readXlsx(buffer: Buffer): Promise<unknown[][]> {
   const wb = new ExcelJS.Workbook();
   await wb.xlsx.load(buffer as never);
-  const ws = wb.worksheets[0];
-  if (!ws) return [];
-  const rows: unknown[][] = [];
-  ws.eachRow({ includeEmpty: false }, (row) => {
-    const values = (row.values as unknown[]).slice(1).map((v) => {
-      if (v && typeof v === "object" && "result" in (v as object)) return (v as { result: unknown }).result;
-      if (v && typeof v === "object" && "text" in (v as object)) return (v as { text: unknown }).text;
-      return v;
-    });
-    rows.push(values);
-  });
-  return rows.slice(0, 20000);
-}
-
-function decodeCsv(buffer: Buffer): string {
-  const utf8 = buffer.toString("utf8");
-  // Fall back to Latin-1 (some UK bank exports) if UTF-8 decoding produced replacement characters.
-  return (utf8.includes("\uFFFD") ? buffer.toString("latin1") : utf8).replace(/^\uFEFF/, "");
+  return worksheetRows(wb.worksheets[0] as never);
 }
 
 router.post("/imports", requireBusiness("write"), uploadLimiter, singleUpload, async (req, res) => {
@@ -55,7 +39,7 @@ router.post("/imports", requireBusiness("write"), uploadLimiter, singleUpload, a
   let parsed: ParsedStatement;
   try {
     if (file.category === "csv") {
-      const result = Papa.parse<string[]>(decodeCsv(file.buffer), { skipEmptyLines: true });
+      const result = Papa.parse<string[]>(decodeCsv(new Uint8Array(file.buffer)), { skipEmptyLines: true });
       parsed = parseStatementTable(result.data.slice(0, 20000));
     } else if (file.category === "xlsx") {
       parsed = parseStatementTable(await readXlsx(file.buffer));

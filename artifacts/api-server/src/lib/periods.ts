@@ -4,15 +4,9 @@
  */
 import type { Business } from "@workspace/db";
 
-export function todayISO(now: Date = new Date()): string {
-  // Use UK local date so "today" matches the user's calendar.
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/London",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(now);
-}
+// Shared with the on-device document reader.
+import { addDays, todayISO } from "@workspace/doc-parsing";
+export { addDays, todayISO };
 
 /** "2025-26" for any date from 6 April 2025 to 5 April 2026. */
 export function taxYearForDate(date: string): string {
@@ -39,12 +33,6 @@ export function currentTaxYear(now: Date = new Date()): string {
 /** Online Self Assessment deadline: 31 January after the tax year ends. */
 export function selfAssessmentDeadline(taxYear: string): string {
   return `${Number(taxYear.slice(0, 4)) + 2}-01-31`;
-}
-
-export function addDays(date: string, days: number): string {
-  const d = new Date(`${date}T12:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
 }
 
 export function addMonths(date: string, months: number): string {

@@ -8,21 +8,12 @@
  */
 import { createRequire } from "node:module";
 import path from "node:path";
+import { hasTextLayer, ocrTextToLines, pdfItemsToLines, type ExtractedText, type PdfTextItem, type TextLine } from "@workspace/doc-parsing";
 import { logger } from "../lib/logger";
 
 const require = createRequire(import.meta.url);
 
-export interface TextLine {
-  text: string;
-  page: number;
-}
-
-export interface ExtractedText {
-  method: "pdf_text" | "ocr" | "pdf_ocr";
-  lines: TextLine[];
-  confidence: number; // 0..1
-  pages: number;
-}
+export type { ExtractedText, TextLine } from "@workspace/doc-parsing";
 
 type TesseractWorker = { recognize: (img: Buffer) => Promise<{ data: { text: string; confidence: number } }>; terminate: () => Promise<unknown> };
 let workerPromise: Promise<TesseractWorker> | null = null;
@@ -101,7 +92,6 @@ async function unpdf() {
   return import("unpdf");
 }
 
-/** Rebuilds visual lines from pdf.js text items using their y coordinates. */
 async function pdfTextLines(data: Uint8Array): Promise<{ lines: TextLine[]; pages: number }> {
   const { getDocumentProxy } = await unpdf();
   const pdf = await getDocumentProxy(data);
@@ -110,27 +100,7 @@ async function pdfTextLines(data: Uint8Array): Promise<{ lines: TextLine[]; page
   for (let p = 1; p <= pages; p++) {
     const page = await pdf.getPage(p);
     const content = await page.getTextContent();
-    const rows = new Map<number, { x: number; str: string; w: number }[]>();
-    for (const item of content.items as { str: string; transform: number[]; width: number }[]) {
-      if (!item.str || !item.str.trim()) continue;
-      const y = Math.round(item.transform[5] / 3) * 3;
-      const x = item.transform[4];
-      const list = rows.get(y) ?? [];
-      list.push({ x, str: item.str, w: item.width });
-      rows.set(y, list);
-    }
-    for (const y of [...rows.keys()].sort((a, b) => b - a)) {
-      const items = rows.get(y)!.sort((a, b) => a.x - b.x);
-      let text = "";
-      let lastEnd = -Infinity;
-      for (const it of items) {
-        // Wide horizontal gaps become two spaces so columns stay separable.
-        text += text ? (it.x - lastEnd > 12 ? "  " : " ") : "";
-        text += it.str.trim();
-        lastEnd = it.x + it.w;
-      }
-      lines.push({ text, page: p });
-    }
+    lines.push(...pdfItemsToLines(content.items as PdfTextItem[], p));
   }
   return { lines, pages: pdf.numPages };
 }
@@ -139,8 +109,7 @@ export async function extractText(buffer: Buffer, mimeType: string, maxPdfOcrPag
   if (mimeType === "application/pdf") {
     const data = new Uint8Array(buffer);
     const { lines, pages } = await pdfTextLines(data.slice());
-    const chars = lines.reduce((s, l) => s + l.text.length, 0);
-    if (chars >= 40 * Math.min(pages, 3) || chars > 400) {
+    if (hasTextLayer(lines, pages)) {
       return { method: "pdf_text", lines, confidence: 0.95, pages };
     }
     // Scanned PDF: render each page and OCR it.
@@ -155,7 +124,7 @@ export async function extractText(buffer: Buffer, mimeType: string, maxPdfOcrPag
       });
       const { text, confidence } = await ocrImage(Buffer.from(image));
       confidenceSum += confidence;
-      for (const t of text.split(/\r?\n/)) if (t.trim()) ocrLines.push({ text: t.trim(), page: p });
+      ocrLines.push(...ocrTextToLines(text, p));
     }
     if (pages > count) logger.info({ pages, count }, "Scanned PDF truncated for OCR");
     return { method: "pdf_ocr", lines: ocrLines, confidence: count ? confidenceSum / count : 0, pages };
@@ -163,11 +132,7 @@ export async function extractText(buffer: Buffer, mimeType: string, maxPdfOcrPag
   const { text, confidence } = await ocrImage(buffer);
   return {
     method: "ocr",
-    lines: text
-      .split(/\r?\n/)
-      .map((t) => t.trim())
-      .filter(Boolean)
-      .map((t) => ({ text: t, page: 1 })),
+    lines: ocrTextToLines(text, 1),
     confidence,
     pages: 1,
   };

@@ -5,6 +5,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import DocumentReaderHost from '@/components/DocumentReaderHost';
 import {
   DMSans_400Regular,
   DMSans_500Medium,
@@ -93,6 +94,7 @@ export default function RootLayout() {
             <AuthProvider>
               <KeyboardProvider>
                 <RootLayoutNav />
+                <DocumentReaderHost />
               </KeyboardProvider>
             </AuthProvider>
           </QueryClientProvider>

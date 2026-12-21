@@ -75,6 +75,13 @@ reset role;
 set local role authenticated;
 
 -- ------------------------------------------------------------ recording an upload (register_document)
+-- Since stage 6 a file must pass the server check (documents-intake) first;
+-- here the database owner records the checks that function would make.
+reset role;
+insert into private.upload_checks (storage_key, business_id, uploaded_by, sha256, mime_type, category, size_bytes) values
+  ('aaaaaaaa-0000-4000-8000-000000000001/0a000000-0000-4000-8000-000000000001', 'aaaaaaaa-0000-4000-8000-000000000001', '11111111-1111-4111-8111-111111111111', repeat('a1', 32), 'image/jpeg', 'image', 1234),
+  ('aaaaaaaa-0000-4000-8000-000000000001/0a000000-0000-4000-8000-000000000006', 'aaaaaaaa-0000-4000-8000-000000000001', '11111111-1111-4111-8111-111111111111', repeat('a1', 32), 'image/jpeg', 'image', 1234);
+set local role authenticated;
 select pg_temp.act_as('11111111-1111-4111-8111-111111111111');
 select throws_ok($$ insert into public.documents (business_id, filename, mime_type, size_bytes, sha256, storage_key)
   values ('aaaaaaaa-0000-4000-8000-000000000001', 'fake.jpg', 'image/jpeg', 1, repeat('f', 64), 'aaaaaaaa-0000-4000-8000-000000000001/0a000000-0000-4000-8000-000000000001') $$,
@@ -83,7 +90,7 @@ select is((public.register_document('aaaaaaaa-0000-4000-8000-000000000001', json
   'storageKey', 'aaaaaaaa-0000-4000-8000-000000000001/0a000000-0000-4000-8000-000000000001', 'filename', 'Till receipt <b>.jpg', 'kind', 'receipt', 'sha256', repeat('a1', 32))) ->> 'duplicate'),
   'false', 'Alice can record her upload');
 select is((select size_bytes || ':' || mime_type || ':' || status from public.documents where storage_key = 'aaaaaaaa-0000-4000-8000-000000000001/0a000000-0000-4000-8000-000000000001'),
-  '1234:image/jpeg:uploaded', 'the size and type come from storage, not from the app');
+  '1234:image/jpeg:uploaded', 'the size and type come from the server check, not from the app');
 select is((select filename from public.documents where storage_key = 'aaaaaaaa-0000-4000-8000-000000000001/0a000000-0000-4000-8000-000000000001'), 'Till receipt _b_.jpg',
   'unsafe characters in the file name are replaced');
 select is((select uploaded_by from public.documents where storage_key = 'aaaaaaaa-0000-4000-8000-000000000001/0a000000-0000-4000-8000-000000000001'),

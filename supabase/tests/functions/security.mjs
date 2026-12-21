@@ -77,9 +77,12 @@ for (const p of [path, regPath]) {
   const up = await fetch(`${API}/storage/v1/object/documents/${p}`, { method: "POST", headers: { Authorization: `Bearer ${alice}`, apikey: ANON, "Content-Type": "application/pdf" }, body: "%PDF-1.4 dummy" });
   check(`storage: Alice uploads ${p.slice(-1) === "1" ? "orphan" : "file to keep"}`, up.ok, await up.text());
 }
-const reg = await fetch(`${API}/rest/v1/rpc/register_document`, { method: "POST", headers: { Authorization: `Bearer ${alice}`, apikey: ANON, "Content-Type": "application/json" }, body: JSON.stringify({ p_business_id: A, p_input: { storageKey: regPath, sha256: "a".repeat(64), filename: "kept.pdf", kind: "receipt" } }) });
-const regBody = await reg.text();
-check("storage: kept.pdf registered as a document", reg.ok, regBody);
+// Since stage 6 a file is registered through the documents-intake function,
+// which checks its contents first; calling register_document directly is refused.
+const direct = await fetch(`${API}/rest/v1/rpc/register_document`, { method: "POST", headers: { Authorization: `Bearer ${alice}`, apikey: ANON, "Content-Type": "application/json" }, body: JSON.stringify({ p_business_id: A, p_input: { storageKey: regPath, sha256: "a".repeat(64), filename: "kept.pdf", kind: "receipt" } }) });
+check("storage: registering without the server check is refused (409)", direct.status === 409, await direct.text());
+r = await call("documents-intake", "", { tok: alice, method: "POST", body: { businessId: A, storageKey: regPath, filename: "kept.pdf", kind: "receipt" } });
+check("storage: kept.pdf checked and registered as a document", r.status === 201, r);
 sql(`update storage.objects set created_at = now() - interval '8 days' where bucket_id = 'documents' and name in ('${path}','${regPath}');`);
 
 r = await call("cleanup-uploads", "", { method: "POST", body: { dryRun: true } }); check("cleanup: no token -> 401", r.status === 401, r);

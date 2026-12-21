@@ -53,3 +53,6 @@ Thumbs.db
 
 # Generated Edge Function bundles (lib/edge-functions/build.mjs)
 supabase/functions/*/bundle.js
+
+# Generated on-device reader (lib/ocr-engine/build.mjs), rebuilt by the web app dev/build scripts
+artifacts/uk-sme-accounting/public/ocr/

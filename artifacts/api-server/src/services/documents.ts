@@ -1,15 +1,16 @@
 import { and, eq } from "drizzle-orm";
 import type { Request } from "express";
-import type { DocumentExtraction, PlatformStatementSuggestion } from "@workspace/contracts";
+import type { DocumentExtraction } from "@workspace/contracts";
 import { db, documentsTable, type DocumentRecord } from "@workspace/db";
 import { audit } from "../lib/audit";
 import { logger } from "../lib/logger";
 import { storeFile } from "../lib/storage";
 import type { ValidatedFile } from "../lib/uploads";
 import { ctxOf } from "../middlewares/auth";
+
+export { parsePlatformStatement } from "@workspace/doc-parsing";
 import { extractText } from "./ocr";
-import { findAmounts, parseUkDate } from "./parse-common";
-import { parseReceipt } from "./parse-receipt";
+import { parsePlatformStatement, parseReceipt } from "@workspace/doc-parsing";
 
 /**
  * Stores a validated file once per business. The same file (same SHA-256)
@@ -54,39 +55,6 @@ export async function storeDocument(
     .returning();
   await audit(req, "document.upload", "document", doc.id, { kind, sizeBytes: doc.sizeBytes, mimeType: doc.mimeType });
   return { document: doc, duplicate: false };
-}
-
-/** Delivery platform statement fields, when they are labelled clearly. */
-export function parsePlatformStatement(text: string): PlatformStatementSuggestion {
-  const grab = (re: RegExp) => {
-    for (const line of text.split("\n")) {
-      if (re.test(line)) {
-        const a = findAmounts(line);
-        if (a.length) return Math.abs(a[a.length - 1].pence) / 100;
-      }
-    }
-    return null;
-  };
-  const platform: PlatformStatementSuggestion["platform"] = /uber/i.test(text) ? "uber_eats" : /deliveroo|roofoods/i.test(text) ? "deliveroo" : /just\s?eat/i.test(text) ? "just_eat" : "other";
-  const dates: string[] = [];
-  for (const line of text.split("\n")) {
-    const d = parseUkDate(line);
-    if (d) dates.push(d.date);
-    if (dates.length > 20) break;
-  }
-  dates.sort();
-  return {
-    platform,
-    periodStart: dates[0] ?? null,
-    periodEnd: dates[dates.length - 1] ?? null,
-    grossEarnings: grab(/\b(fares?|delivery\s+fees?|gross\s+earnings|total\s+earnings|earnings|order\s+fees)\b/i),
-    tips: grab(/\btips?\b/i),
-    bonuses: grab(/\b(bonus|boost|incentive|promotion|quest|surge)\b/i),
-    fees: grab(/\b(service\s+fee|commission|platform\s+fee|booking\s+fee)\b/i),
-    adjustments: grab(/\badjustments?\b/i),
-    payout: grab(/\b(total\s+paid|payout|paid\s+to\s+you|net\s+pay|amount\s+transferred|you\s+received|total\s+payout)\b/i),
-    warnings: ["Platform statement layouts vary. Check every figure against your statement before saving."],
-  };
 }
 
 /** Runs extraction and stores the suggestion. Failure never loses the file. */

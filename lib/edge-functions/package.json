@@ -11,7 +11,8 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.100.0",
     "@workspace/api-zod": "workspace:*",
-    "@workspace/contracts": "workspace:*"
+    "@workspace/contracts": "workspace:*",
+    "@workspace/doc-parsing": "workspace:*"
   },
   "devDependencies": {
     "@workspace/db": "workspace:*",
