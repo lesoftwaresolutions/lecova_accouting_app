@@ -28,6 +28,14 @@ async function buildAll() {
     // - uses native modules and loads them dynamically (e.g. sharp)
     // - use path traversal to read files (e.g. @google-cloud/secret-manager loads sibling .proto files)
     external: [
+      // LECOVA document processing: these load wasm, language data, fonts or
+      // native binaries from their own package folders at runtime.
+      "tesseract.js",
+      "@tesseract.js-data/*",
+      "@napi-rs/canvas",
+      "pdfkit",
+      "exceljs",
+      "unpdf",
       "*.node",
       "sharp",
       "better-sqlite3",
