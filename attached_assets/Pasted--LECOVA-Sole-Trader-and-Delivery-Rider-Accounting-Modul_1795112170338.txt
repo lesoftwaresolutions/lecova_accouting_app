@@ -1,0 +1,143 @@
+# LECOVA – Sole Trader and Delivery Rider Accounting Module
+
+Expand LECOVA to support all types of UK sole traders, including bicycle delivery riders, motorcycle couriers, car delivery drivers, freelancers, cleaners, tradespeople and independent contractors.
+
+### 1. Business onboarding
+
+During registration or business setup, allow users to choose:
+
+- Sole Trader
+- Freelancer
+- Delivery Rider
+- Courier / Delivery Driver
+- Tradesperson
+- Cleaner
+- Consultant
+- Other Self-Employed Business
+
+Allow the user to select one or multiple business activities where appropriate.
+
+### 2. Delivery rider management
+
+Create a dedicated Delivery Rider dashboard.
+
+Support:
+- Uber Eats.
+- Deliveroo.
+- Just Eat.
+- Independent delivery companies.
+- Other delivery platforms.
+
+Allow users to record:
+- Daily and weekly earnings.
+- Platform commissions and fees.
+- Bonuses and incentives.
+- Cash tips.
+- Adjustments and refunds.
+- Weekly platform statements.
+- Total delivery income.
+
+Allow PDF and CSV statement uploads and AI-assisted extraction.
+
+Keep gross earnings, platform deductions and actual payouts separate to prevent double counting.
+
+### 3. Bicycle and vehicle expenses
+
+Support:
+- Bicycle purchases.
+- E-bike purchases.
+- Motorcycle expenses.
+- Repairs and servicing.
+- Tyres and replacement parts.
+- Brakes and lights.
+- Safety equipment.
+- Delivery bags.
+- Phone and mobile data.
+- Business insurance.
+- Other business-related expenses.
+
+Allow users to photograph receipts using their camera or upload PDFs.
+
+Automatically suggest expense categories but allow manual correction.
+
+For mixed personal and business expenses, allow business-use percentage allocation.
+
+### 4. Business mileage and journey records
+
+Allow delivery riders to record:
+- Journey date.
+- Starting location.
+- Destination.
+- Business purpose.
+- Distance travelled.
+- Vehicle type.
+- Business miles.
+- Optional journey notes.
+
+Support bicycle, electrically assisted pedal cycle, motorcycle, car and van.
+
+Provide manual mileage entry and optional GPS-assisted tracking with explicit permission.
+
+Keep mileage logs separate from tax-deductible expense calculations.
+
+Use HMRC rules applicable to the user's business type, vehicle and tax year. Do not automatically apply employee bicycle mileage allowances as deductible expenses for sole traders.
+
+### 5. Sole trader financial dashboard
+
+Show:
+- Total business income.
+- Platform earnings.
+- Other business income.
+- Platform fees.
+- Recorded expenses.
+- Estimated business profit.
+- Monthly and yearly summaries.
+- Business mileage.
+- Outstanding invoices.
+- Estimated tax reserve.
+
+Clearly distinguish estimated profit from taxable profit and actual tax liability.
+
+### 6. UK Self Assessment preparation
+
+Create a Sole Trader Tax Preparation section.
+
+Support:
+- UK tax year from 6 April to 5 April.
+- Income summaries.
+- Expense summaries.
+- Business mileage records.
+- Platform earnings reports.
+- Supporting receipt documents.
+- Profit and loss reports.
+- Downloadable Excel and PDF summaries.
+
+Provide configurable tax estimates based on current HMRC rules.
+
+Clearly explain that calculations are estimates, not professional tax advice.
+
+Plan for Making Tax Digital compatibility and future HMRC integration.
+
+### 7. Easy experience for beginners
+
+Make the system simple enough for someone who has never used accounting software.
+
+Provide:
+- Simple onboarding.
+- Clear explanations.
+- Guided expense entry.
+- Camera receipt scanning.
+- Automatic transaction categorisation suggestions.
+- Weekly earnings summaries.
+- Easy monthly reports.
+- AI accounting assistant.
+
+All features must work on the website and mobile app using the same database and backend.
+
+### 8. Final requirement
+
+LECOVA must support both ordinary small businesses and individual self-employed delivery workers.
+
+Do not make delivery riders a separate application.
+
+Make Delivery Rider Mode an optional business profile and dashboard within the main LECOVA accounting platform.

@@ -1,0 +1,265 @@
+# LECOVA – MASTER PROJECT INSTRUCTION
+## Safe Upgrade, Feature Development, Web & Mobile Synchronisation
+
+**Company:** LE Software Solutions  
+**Product:** LECOVA  
+**Market:** United Kingdom  
+**Target customers:** Sole traders, freelancers, self-employed individuals and small businesses.
+
+IMPORTANT: This is an existing working project. Your responsibility is to carefully improve and extend it, not rebuild it.
+
+Follow every instruction below.
+
+# 1. PROTECT THE EXISTING APPLICATION
+
+Before making ANY code changes:
+
+1. Inspect the complete existing Replit project.
+2. Read the existing product documentation, roadmap and architecture documents.
+3. Inspect the frontend, backend, APIs, database, authentication and mobile application.
+4. Identify all existing working features.
+5. Identify existing users, database tables, relationships and stored financial records.
+6. Identify whether the website and mobile application use separate databases or data stores.
+7. Identify current dependencies, environment variables and external integrations.
+8. Identify existing bugs and incomplete functionality.
+
+Create a baseline audit report.
+
+CRITICAL PROTECTION RULES:
+
+- Do not rebuild the application from scratch.
+- Do not delete existing files or working components unnecessarily.
+- Do not delete, reset or replace the existing database.
+- Do not delete existing user accounts.
+- Do not overwrite or lose financial records.
+- Do not change existing authentication without a migration plan.
+- Do not remove existing website pages.
+- Do not remove existing functionality.
+- Do not expose API keys, passwords or private credentials.
+- Do not introduce breaking changes without an approved migration strategy.
+
+Before significant modifications, create a recoverable backup or checkpoint using the available Replit facilities.
+
+If a safe backup cannot be created, stop before performing destructive operations and explain the limitation.
+
+# 2. ESTABLISH ONE UNIFIED ACCOUNTING PLATFORM
+
+LECOVA must support:
+
+- Sole traders.
+- Freelancers.
+- Delivery riders.
+- Couriers.
+- Tradespeople.
+- Independent contractors.
+- Small businesses.
+- Limited companies.
+
+Use one accounting platform with configurable business profiles.
+
+Do not create separate applications or independent accounting databases for different business types.
+
+Where the existing architecture supports it, use shared business logic, APIs and database services.
+
+If the existing website and mobile application have separate databases, do not immediately merge them.
+
+First inspect their structures, identify duplicate and conflicting records, prepare a migration plan, and preserve all existing data.
+
+Only perform migrations after establishing backups, validation and rollback procedures.
+
+# 3. WEB AND MOBILE FEATURE PARITY
+
+The website and mobile application must provide the same core accounting functionality.
+
+Required features:
+
+- Dashboard.
+- Income.
+- Expenses.
+- Invoices.
+- Invoice duplication.
+- Customers.
+- Suppliers.
+- Document management.
+- Camera receipt scanning.
+- Invoice OCR.
+- Bank statement uploads.
+- AI bank statement extraction.
+- Excel exports.
+- CSV exports.
+- Google Sheets integration.
+- Mileage.
+- Vehicle management.
+- Financial reports.
+- AI accounting assistant.
+- Tax preparation records.
+
+Mobile-specific camera functions must have equivalent website functionality through webcam capture or document upload.
+
+A record created on one platform must become available on the other through the shared data architecture.
+
+Do not claim synchronisation is complete until it has been tested.
+
+# 4. CORE ACCOUNTING FUNCTIONALITY
+
+Improve the existing accounting system without breaking existing records.
+
+Income:
+- Manual income entry.
+- Customer details.
+- Payment date.
+- Income category.
+- Payment method.
+- Supporting documents.
+
+Expenses:
+- Manual expense entry.
+- Expense categories.
+- Supplier details.
+- VAT information.
+- Payment method.
+- Receipt attachments.
+- Business-use percentage.
+- Duplicate warnings.
+
+Invoices:
+- Create and edit invoices.
+- Copy existing invoices into new drafts.
+- Generate unique invoice numbers.
+- Customer details.
+- Invoice line items.
+- VAT calculations.
+- Discounts.
+- Due dates.
+- Payment tracking.
+- Paid and unpaid statuses.
+- Overdue invoices.
+- PDF generation.
+- Email and sharing.
+
+IMPORTANT: Copying an invoice must never modify the original invoice. Each new invoice must receive its own unique number and record.
+
+# 5. SMART CAMERA DOCUMENT SCANNER
+
+Implement:
+- Mobile camera capture.
+- Website webcam capture where available.
+- Image upload.
+- PDF upload.
+- Receipt scanning.
+- Invoice scanning.
+- Multi-page document support.
+- OCR extraction.
+- AI-assisted field identification.
+
+Extract supplier, invoice number, dates, descriptions, net amount, VAT and gross amount.
+
+Display extracted information for user review.
+
+Allow corrections before saving.
+
+Keep the original document securely attached to the accounting record.
+
+Never automatically post uncertain extracted information into financial records.
+
+# 6. AI BANK STATEMENT CONVERTER
+
+Create a bank statement processing module.
+
+Allow PDF and supported transaction file uploads.
+
+Extract transaction date, description, money in, money out and balance.
+
+Support different UK bank statement formats.
+
+Provide:
+- Transaction review.
+- Duplicate detection.
+- Category suggestions.
+- Balance verification.
+- Opening and closing balance checks.
+- Excel export.
+- CSV export.
+- Google Sheets export.
+
+Google Sheets must use secure Google authentication and appropriate user permissions.
+
+Do not expose Google credentials in frontend code.
+
+Do not automatically treat every incoming transaction as business income or every outgoing transaction as an allowable expense.
+
+Require user review and appropriate transaction classification.
+
+# 7. VEHICLE AND SOLE TRADER SUPPORT
+
+Support:
+
+- Bicycle.
+- Electric bicycle.
+- Motorcycle.
+- Scooter.
+- Car.
+- Electric car.
+- Van.
+- Electric van.
+
+Provide:
+- Vehicle profiles.
+- Business mileage.
+- Journey records.
+- Fuel and charging.
+- Repairs and servicing.
+- Insurance.
+- Vehicle-related receipts.
+- Business-use percentage.
+- Vehicle expense reports.
+
+Support delivery platform earnings including Uber Eats, Deliveroo, Just Eat and other providers.
+
+Record platform gross earnings, commissions, adjustments, tips and actual payouts separately.
+
+Do not double-count platform fees or deductions.
+
+Keep mileage records separate from tax deductions.
+
+Apply current HMRC rules according to vehicle type and business circumstances.
+
+# 8. UK ACCOUNTING AND TAX PREPARATION
+
+Support:
+- UK tax year.
+- GBP currency.
+- UK date formatting.
+- VAT recording.
+- Sole trader reporting.
+- Limited company accounting distinctions.
+- Self Assessment preparation.
+- Business expense reports.
+- Mileage records.
+- Financial year summaries.
+
+Research current HMRC rules before implementing tax calculations.
+
+Plan for Making Tax Digital and future HMRC integrations.
+
+Do not claim HMRC approval, MTD compatibility or tax filing functionality unless it has genuinely been implemented and tested.
+
+# 9. AI ACCOUNTING ASSISTANT
+
+Provide an assistant that answers questions using the authenticated user's actual accounting data.
+
+Examples:
+- How much did I earn this month?
+- What were my expenses?
+- Which invoices are overdue?
+- What is my estimated profit?
+- Show my business mileage.
+- Summarise my financial year.
+
+The assistant must respect user permissions, avoid inventing figures and never modify accounting records without explicit confirmation.
+
+# 10. DESIGN AND WEBSITE PROTECTION
+
+Maintain the existing LECOVA branding.
+
+Keep the website professional, modern
