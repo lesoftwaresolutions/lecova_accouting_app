@@ -1,5 +1,7 @@
 # LECOVA Supabase — Stage 9 report: Firebase beta-user check and migration plan
 
+> **Decision (owner, after stage 9):** all data in Firebase is fake test data and is **not needed**. Nothing will be migrated from Firebase. Supabase starts empty apart from dummy data, and real beta users will be invited fresh. Firebase is removed from the code in stage 11. The Firebase project itself is left as it is: deleting it is the owner's choice, and it is never done by Claude. The migration and count tools below are therefore not needed; they can be removed in stage 11's clean-up.
+
 Stage 9 is read-only. No Firebase data was read, nothing in Firebase or in any Supabase project was changed, and no user was moved, invited or emailed. The migration tool built here was tested on the **local** Supabase stack with **synthetic** data only.
 
 ## 1. What could be checked, and what needs you
