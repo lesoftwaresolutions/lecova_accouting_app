@@ -1,7 +1,7 @@
 kind = "mobile"
 previewPath = "/mobile/"
 title = "LECOVA Mobile"
-description = "A native Expo companion for invited LECOVA beta testers. It will support Firebase Authentication and private Firestore accounting records for new user accounts, while leaving the existing PostgreSQL demo account untouched."
+description = "A native Expo companion for invited LECOVA beta testers, on the LECOVA Supabase project (Supabase Auth, PostgreSQL with Row Level Security, Storage and Edge Functions). It shows the same books as the web app and runs in Expo Go."
 version = "1.0.0"
 id = "artifacts/lecova-mobile"
 router = "expo-domain"

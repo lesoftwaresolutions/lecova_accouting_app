@@ -16,11 +16,14 @@ import {
   currentTaxYear,
   formatPence,
   formatTaxYear,
+  higherMileageRatePence,
   isInTaxYear,
   listMileage,
 } from '@/lib/finance';
 import { useAuth } from '@/providers/auth-provider';
 import { useColors } from '@/hooks/useColors';
+import type { MileageSummaryDto } from '@workspace/contracts';
+import { api } from '@/lib/api';
 
 export default function MileageScreen() {
   const colors = useColors();
@@ -37,15 +40,22 @@ export default function MileageScreen() {
     isInTaxYear(item.date, taxYear),
   );
   const totalMiles = records.reduce((sum, item) => sum + item.miles, 0);
-  const totalClaimPence = records.reduce(
-    (sum, item) => sum + item.amountPence,
-    0,
-  );
+  const summary = useQuery({
+    queryKey: ['api', `/mileage/summary?taxYear=${taxYear}`],
+    queryFn: () => api<MileageSummaryDto>(`/mileage/summary?taxYear=${taxYear}`),
+    enabled: Boolean(uid),
+  });
+  // The claim is worked out per vehicle by the reports, so it is read from
+  // the summary rather than added up journey by journey.
+  const totalClaimPence = Math.round((summary.data?.estimatedClaim ?? 0) * 100);
 
   return (
     <Page
       refreshing={query.isRefetching}
-      onRefresh={() => void query.refetch()}
+      onRefresh={() => {
+        void query.refetch();
+        void summary.refetch();
+      }}
     >
       <BrandHeader
         eyebrow={`Your books · ${formatTaxYear(taxYear)}`}
@@ -159,22 +169,11 @@ export default function MileageScreen() {
                 {item.date} · {item.miles.toLocaleString('en-GB')} miles
               </Text>
             </View>
-            <Text
-              style={{
-                color: colors.accentForeground,
-                fontFamily: 'Manrope_700Bold',
-                fontSize: 13,
-              }}
-            >
-              {formatPence(item.amountPence)}
-            </Text>
           </Card>
         ))
       )}
       <Notice>
-        Claim estimates use the simplified mileage rates entered in the app:
-        45p for the first 10,000 business miles and 25p after that. Check current
-        HMRC guidance for your circumstances.
+        {'Claims follow the HMRC simplified rate for each vehicle type: cars and vans share one 10,000-mile band, motorcycles are 24p a mile, and bicycles get no simplified mileage deduction for the self-employed. Manage vehicles from Home.'}
       </Notice>
     </Page>
   );

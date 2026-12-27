@@ -1,0 +1,13 @@
+{
+  "name": "@workspace/doc-parsing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure, dependency-light reading of receipts, statements and file types. Shared by the API server, the on-device OCR engine (web and Expo Go) and the Supabase Edge Functions.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@workspace/contracts": "workspace:*"
+  }
+}

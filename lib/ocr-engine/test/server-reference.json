@@ -1,0 +1,1982 @@
+{
+ "p01-platform.png": {
+  "confidence": 0.95,
+  "currency": "GBP",
+  "date": "2025-09-01",
+  "description": "Uber Eats \u2013 Fares",
+  "gross": 289.3,
+  "invoiceNumber": null,
+  "lineItems": [
+   {
+    "amount": 312.4,
+    "description": "Fares"
+   },
+   {
+    "amount": 22,
+    "description": "Tips"
+   },
+   {
+    "amount": 45.1,
+    "description": "Service fee"
+   }
+  ],
+  "method": "ocr",
+  "net": null,
+  "platform": {
+   "adjustments": null,
+   "bonuses": null,
+   "fees": 45.1,
+   "grossEarnings": 312.4,
+   "payout": 289.3,
+   "periodEnd": "2025-09-07",
+   "periodStart": "2025-09-01",
+   "platform": "uber_eats",
+   "tips": 22,
+   "warnings": [
+    "Platform statement layouts vary. Check every figure against your statement before saving."
+   ]
+  },
+  "suggestedCategory": "Vehicle repairs and servicing",
+  "supplier": "Uber Eats",
+  "text": "Uber Eats\nWeekly statement\nPeriod: 01/09/2025 - 07/09/2025\nFares \u00a3312.40\nTips \u00a322.00\nService fee \u00a345.10\nTotal payout \u00a3289.30",
+  "vat": null,
+  "vatRate": null,
+  "warnings": []
+ },
+ "r01-fuel-clean.png": {
+  "confidence": 0.95,
+  "currency": "GBP",
+  "date": "2025-08-14",
+  "description": "DUMMY FUEL STATION LTD \u2013 Car wash",
+  "gross": 54.2,
+  "invoiceNumber": null,
+  "lineItems": [
+   {
+    "amount": 6,
+    "description": "Car wash"
+   }
+  ],
+  "method": "ocr",
+  "net": 45.17,
+  "suggestedCategory": "Vehicle fuel and charging",
+  "supplier": "DUMMY FUEL STATION LTD",
+  "text": "DUMMY FUEL STATION LTD\n12 Example Road, Testtown\nVAT Reg No: GB 123 4567 89\nDate: 14/08/2025 07:42\nUnleaded 32.10L \u00a348.20\nCar wash \u00a36.00\nSUBTOTAL \u00a345.17\nVAT 20% \u00a39.03\nTOTAL \u00a354.20\nCard payment \u00a354.20\nThank you for your custom",
+  "vat": 9.03,
+  "vatRate": 20,
+  "warnings": []
+ },
+ "r02-cafe-mono-jpeg.jpg": {
+  "confidence": 0.94,
+  "currency": "GBP",
+  "date": "2025-09-03",
+  "description": "Testtown Cafe Stores \u2013 Flat white",
+  "gross": 8.35,
+  "invoiceNumber": null,
+  "lineItems": [
+   {
+    "amount": 3.4,
+    "description": "Flat white"
+   },
+   {
+    "amount": 4.95,
+    "description": "Toastie"
+   }
+  ],
+  "method": "ocr",
+  "net": null,
+  "suggestedCategory": null,
+  "supplier": "Testtown Cafe Stores",
+  "text": "Testtown Cafe Stores\n1 Sample Street\nDate: 03/09/2025\nFlat white \u00a33.40\nToastie \u00a34.95\nTOTAL \u00a38.35\nCard payment \u00a38.35\nThank you for your custom",
+  "vat": null,
+  "vatRate": null,
+  "warnings": []
+ },
+ "r03-phone-photo.jpg": {
+  "confidence": 0.93,
+  "currency": "GBP",
+  "date": "2025-07-21",
+  "description": "EXAMPLE CYCLE PARTS LTD \u2013 Inner tube 700c",
+  "gross": 28.99,
+  "invoiceNumber": null,
+  "lineItems": [
+   {
+    "amount": 7.99,
+    "description": "Inner tube 700c"
+   },
+   {
+    "amount": 14.5,
+    "description": "Brake pads"
+   }
+  ],
+  "method": "ocr",
+  "net": 24.16,
+  "suggestedCategory": "Vehicle repairs and servicing",
+  "supplier": "EXAMPLE CYCLE PARTS LTD",
+  "text": "EXAMPLE CYCLE PARTS LTD\nUnit 4, Demo Park\nVAT Reg No: GB 987 6543 21\nDate: 21/07/2025\nInner tube 700c \u00a37.99\nBrake pads \u00a314.50\nChain lube \u00a36 50\nSUBTOTAL \u00a324.16\nVAT 20% \u00a34.83\nTOTAL \u00a328.99\nCard payment \u00a328.99\nThank you for your custom",
+  "vat": 4.83,
+  "vatRate": 20,
+  "warnings": []
+ },
+ "r04-thermal-small.png": {
+  "confidence": 0.92,
+  "currency": "GBP",
+  "date": "2025-10-02",
+  "description": "MOCK MOBILE SHOP LTD \u2013 SIN top-up",
+  "gross": 22.99,
+  "invoiceNumber": null,
+  "lineItems": [
+   {
+    "amount": 10,
+    "description": "SIN top-up"
+   },
+   {
+    "amount": 12.99,
+    "description": "Phone case"
+   }
+  ],
+  "method": "ocr",
+  "net": 19.16,
+  "suggestedCategory": "Phone, internet & office costs",
+  "supplier": "MOCK MOBILE SHOP LTD",
+  "text": "MOCK MOBILE SHOP LTD\nVAT Reg No: GB 111 2222 33\nDate: 02/10/25 12:01\nSIN top-up \u00a310.00\nPhone case \u00a312.99\nSUBTOTAL \u00a319.16\nVAT 20% \u00a33.83\nTOTAL \u00a322.99\nCard payment \u00a322.99\nThank you for your custom",
+  "vat": 3.83,
+  "vatRate": 20,
+  "warnings": []
+ },
+ "r05-grand-total.png": {
+  "confidence": 0.95,
+  "currency": "GBP",
+  "date": "2025-11-11",
+  "description": "PRETEND HARDWARE LIMITED \u2013 Hi-vis vest",
+  "gross": 26.48,
+  "invoiceNumber": null,
+  "lineItems": [
+   {
+    "amount": 8.99,
+    "description": "Hi-vis vest"
+   },
+   {
+    "amount": 12.5,
+    "description": "Thermal gloves"
+   },
+   {
+    "amount": 4.99,
+    "description": "Delivery bag strap"
+   }
+  ],
+  "method": "ocr",
+  "net": 22.07,
+  "suggestedCategory": "Equipment and delivery gear",
+  "supplier": "PRETEND HARDWARE LIMITED",
+  "text": "PRETEND HARDWARE LIMITED\nVAT Reg No: GB 555 6666 77\nDate: 11/11/2025\nHi-vis vest \u00a38.99\nThermal gloves \u00a312.50\nDelivery bag strap \u00a34.99\nSUBTOTAL \u00a322.07\nVAT 20% \u00a34.41\nGRAND TOTAL \u00a326.48\nCard payment \u00a326.48\nThank you for your custom",
+  "vat": 4.41,
+  "vatRate": 20,
+  "warnings": []
+ },
+ "r06-webp.webp": {
+  "confidence": 0.95,
+  "currency": "GBP",
+  "date": "2025-06-30",
+  "description": "SAMPLE STATIONERY LTD \u2013 Printer ink",
+  "gross": 28.49,
+  "invoiceNumber": null,
+  "lineItems": [
+   {
+    "amount": 23.99,
+    "description": "Printer ink"
+   },
+   {
+    "amount": 4.5,
+    "description": "A4 paper"
+   }
+  ],
+  "method": "ocr",
+  "net": 23.74,
+  "suggestedCategory": "Phone, internet & office costs",
+  "supplier": "SAMPLE STATIONERY LTD",
+  "text": "SAMPLE STATIONERY LTD\nVAT Reg No: GB 222 3333 44\nDate: 30/06/2025\nPrinter ink \u00a323.99\nA4 paper \u00a34.50\nSUBTOTAL \u00a323.74\nVAT 20% \u00a34.75\nTOTAL \u00a328.49\nCard payment \u00a328.49\nThank you for your custom",
+  "vat": 4.75,
+  "vatRate": 20,
+  "warnings": []
+ },
+ "r07-month-name.png": {
+  "confidence": 0.95,
+  "currency": "GBP",
+  "date": "2025-09-03",
+  "description": "DEMO PARKING LTD \u2013 Parking 3 hours",
+  "gross": 7.5,
+  "invoiceNumber": null,
+  "lineItems": [
+   {
+    "amount": 7.5,
+    "description": "Parking 3 hours"
+   }
+  ],
+  "method": "ocr",
+  "net": null,
+  "suggestedCategory": "Vehicle tax, MOT and parking",
+  "supplier": "DEMO PARKING LTD",
+  "text": "DEMO PARKING LTD\nCar park 7\nDate: 3 Sep 2025\nParking 3 hours \u00a37.50\nTOTAL \u00a37.50\nCard payment \u00a37.50\nThank you for your custom",
+  "vat": null,
+  "vatRate": null,
+  "warnings": []
+ },
+ "r08-low-contrast.jpg": {
+  "confidence": 0.94,
+  "currency": "GBP",
+  "date": "2025-05-19",
+  "description": "TRIAL TYRES LTD \u2013 Tyre fitting",
+  "gross": 28,
+  "invoiceNumber": null,
+  "lineItems": [
+   {
+    "amount": 25,
+    "description": "Tyre fitting"
+   },
+   {
+    "amount": 3,
+    "description": "Valve"
+   }
+  ],
+  "method": "ocr",
+  "net": 23.33,
+  "suggestedCategory": "Vehicle repairs and servicing",
+  "supplier": "TRIAL TYRES LTD",
+  "text": "TRIAL TYRES LTD\nVAT Reg No: GB 333 4444 55\nDate: 19/05/2025\nTyre fitting \u00a325.00\nValve \u00a33.00\nSUBTOTAL \u00a32333\nVAT 20% \u00a34.67\nTOTAL \u00a328.00\nCard payment \u00a328.00\nThank you for your custom",
+  "vat": 4.67,
+  "vatRate": 20,
+  "warnings": []
+ },
+ "r09-rotated.png": {
+  "confidence": 0.94,
+  "currency": "GBP",
+  "date": "2025-12-01",
+  "description": "IMAGINARY TOOLS (Tp \u2013 Date:",
+  "gross": 18.98,
+  "invoiceNumber": null,
+  "lineItems": [
+   {
+    "amount": 1.12,
+    "description": "Date:"
+   },
+   {
+    "amount": 15.99,
+    "description": "Screwdriver set"
+   },
+   {
+    "amount": 2.99,
+    "description": "Cable ties"
+   }
+  ],
+  "method": "ocr",
+  "net": 15.82,
+  "suggestedCategory": "Equipment and delivery gear",
+  "supplier": "IMAGINARY TOOLS (Tp",
+  "text": "IMAGINARY TOOLS (Tp\nVAT Reg No: GB 444 5555 66\nDate: 01.12.2025\nScrewdriver set \u00a315.99\nCable ties \u00a32.99\nSUBTOTAL \u00a315.82\nVAT 20% \u00a33.16\nTOTAL \u00a318.98\nCard payment \u00a318.98\nThank you for your custom",
+  "vat": 3.16,
+  "vatRate": 20,
+  "warnings": []
+ },
+ "r10-freemono.png": {
+  "confidence": 0.95,
+  "currency": "GBP",
+  "date": "2025-04-28",
+  "description": "FICTIONAL PRINT SHOP LTD \u2013 Flyers x500",
+  "gross": 65,
+  "invoiceNumber": null,
+  "lineItems": [
+   {
+    "amount": 45,
+    "description": "Flyers x500"
+   },
+   {
+    "amount": 20,
+    "description": "Design fee"
+   }
+  ],
+  "method": "ocr",
+  "net": 54.17,
+  "suggestedCategory": "Advertising and marketing",
+  "supplier": "FICTIONAL PRINT SHOP LTD",
+  "text": "FICTIONAL PRINT SHOP LTD\nVAT Reg No: GB 666 7777 88\nDate: 28/04/2025\nFlyers x500 \u00a345.00\nDesign fee \u00a320.00\nSUBTOTAL \u00a354.17\nVAT 20% \u00a310.83\nTOTAL \u00a365.00\nCard payment \u00a365.00\nThank you for your custom",
+  "vat": 10.83,
+  "vatRate": 20,
+  "warnings": []
+ },
+ "r11-text.pdf": {
+  "confidence": 0.95,
+  "currency": "GBP",
+  "date": "2025-08-14",
+  "description": "DUMMY FUEL STATION LTD \u2013 Car wash",
+  "gross": 54.2,
+  "invoiceNumber": null,
+  "lineItems": [
+   {
+    "amount": 6,
+    "description": "Car wash"
+   }
+  ],
+  "method": "pdf_text",
+  "net": 45.17,
+  "suggestedCategory": "Vehicle fuel and charging",
+  "supplier": "DUMMY FUEL STATION LTD",
+  "text": "DUMMY FUEL STATION LTD\n12 Example Road, Testtown\nVAT Reg No: GB 123 4567 89\nDate: 14/08/2025 07:42\nUnleaded 32.10L \u00a348.20\nCar wash \u00a36.00\nSUBTOTAL \u00a345.17\nVAT 20% \u00a39.03\nTOTAL \u00a354.20\nCard payment \u00a354.20\nThank you for your custom",
+  "vat": 9.03,
+  "vatRate": 20,
+  "warnings": []
+ },
+ "r12-scanned.pdf": {
+  "confidence": 0.95,
+  "currency": "GBP",
+  "date": "2025-08-14",
+  "description": "DUMMY FUEL STATION LTD \u2013 Car wash",
+  "gross": 54.2,
+  "invoiceNumber": null,
+  "lineItems": [
+   {
+    "amount": 6,
+    "description": "Car wash"
+   }
+  ],
+  "method": "pdf_ocr",
+  "net": 45.17,
+  "suggestedCategory": "Vehicle fuel and charging",
+  "supplier": "DUMMY FUEL STATION LTD",
+  "text": "DUMMY FUEL STATION LTD\n12 Example Road, Testtown\nVAT Reg No: GB 123 4567 89\nDate: 14/08/2025 07:42\nUnleaded 32.10L \u00a348.20\nCar wash \u00a36.00\nSUBTOTAL \u00a345.17\nVAT 20% \u00a39.03\nTOTAL \u00a354.20\nCard payment \u00a354.20\nThank you for your custom",
+  "vat": 9.03,
+  "vatRate": 20,
+  "warnings": []
+ },
+ "s01-statement.csv": {
+  "balanceCheck": {
+   "message": "Every running balance agrees with the amounts read.",
+   "ok": true
+  },
+  "sourceType": "csv",
+  "statement": {
+   "closingBalance": null,
+   "openingBalance": null,
+   "rows": [
+    {
+     "balance": 123896,
+     "confidence": 0.98,
+     "date": "2025-09-01",
+     "description": "DUMMY FUEL STATION REF1000",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1104,
+     "raw": [
+      "01/09/2025",
+      "DUMMY FUEL STATION REF1000",
+      "11.04",
+      "",
+      "1238.96"
+     ]
+    },
+    {
+     "balance": 160091,
+     "confidence": 0.98,
+     "date": "2025-09-02",
+     "description": "UBER EATS PAYOUT REF1001",
+     "issues": [],
+     "moneyIn": 36195,
+     "moneyOut": null,
+     "raw": [
+      "02/09/2025",
+      "UBER EATS PAYOUT REF1001",
+      "",
+      "361.95",
+      "1600.91"
+     ]
+    },
+    {
+     "balance": 152872,
+     "confidence": 0.98,
+     "date": "2025-09-03",
+     "description": "TESTTOWN CAFE REF1002",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 7219,
+     "raw": [
+      "03/09/2025",
+      "TESTTOWN CAFE REF1002",
+      "72.19",
+      "",
+      "1528.72"
+     ]
+    },
+    {
+     "balance": 146022,
+     "confidence": 0.98,
+     "date": "2025-09-04",
+     "description": "MOCK MOBILE TOPUP REF1003",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 6850,
+     "raw": [
+      "04/09/2025",
+      "MOCK MOBILE TOPUP REF1003",
+      "68.50",
+      "",
+      "1460.22"
+     ]
+    },
+    {
+     "balance": 167943,
+     "confidence": 0.98,
+     "date": "2025-09-05",
+     "description": "DELIVEROO PAYOUT REF1004",
+     "issues": [],
+     "moneyIn": 21921,
+     "moneyOut": null,
+     "raw": [
+      "05/09/2025",
+      "DELIVEROO PAYOUT REF1004",
+      "",
+      "219.21",
+      "1679.43"
+     ]
+    },
+    {
+     "balance": 163458,
+     "confidence": 0.98,
+     "date": "2025-09-06",
+     "description": "PRETEND HARDWARE REF1005",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4485,
+     "raw": [
+      "06/09/2025",
+      "PRETEND HARDWARE REF1005",
+      "44.85",
+      "",
+      "1634.58"
+     ]
+    },
+    {
+     "balance": 155502,
+     "confidence": 0.98,
+     "date": "2025-09-07",
+     "description": "SAMPLE INSURANCE CO REF1006",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 7956,
+     "raw": [
+      "07/09/2025",
+      "SAMPLE INSURANCE CO REF1006",
+      "79.56",
+      "",
+      "1555.02"
+     ]
+    },
+    {
+     "balance": 148526,
+     "confidence": 0.98,
+     "date": "2025-09-08",
+     "description": "DEMO PARKING REF1007",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 6976,
+     "raw": [
+      "08/09/2025",
+      "DEMO PARKING REF1007",
+      "69.76",
+      "",
+      "1485.26"
+     ]
+    },
+    {
+     "balance": 144094,
+     "confidence": 0.98,
+     "date": "2025-09-09",
+     "description": "DUMMY FUEL STATION REF1008",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4432,
+     "raw": [
+      "09/09/2025",
+      "DUMMY FUEL STATION REF1008",
+      "44.32",
+      "",
+      "1440.94"
+     ]
+    },
+    {
+     "balance": 145695,
+     "confidence": 0.98,
+     "date": "2025-09-10",
+     "description": "UBER EATS PAYOUT REF1009",
+     "issues": [],
+     "moneyIn": 1601,
+     "moneyOut": null,
+     "raw": [
+      "10/09/2025",
+      "UBER EATS PAYOUT REF1009",
+      "",
+      "16.01",
+      "1456.95"
+     ]
+    },
+    {
+     "balance": 144874,
+     "confidence": 0.98,
+     "date": "2025-09-11",
+     "description": "TESTTOWN CAFE REF1010",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 821,
+     "raw": [
+      "11/09/2025",
+      "TESTTOWN CAFE REF1010",
+      "8.21",
+      "",
+      "1448.74"
+     ]
+    },
+    {
+     "balance": 140919,
+     "confidence": 0.98,
+     "date": "2025-09-12",
+     "description": "MOCK MOBILE TOPUP REF1011",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 3955,
+     "raw": [
+      "12/09/2025",
+      "MOCK MOBILE TOPUP REF1011",
+      "39.55",
+      "",
+      "1409.19"
+     ]
+    },
+    {
+     "balance": 153516,
+     "confidence": 0.98,
+     "date": "2025-09-13",
+     "description": "DELIVEROO PAYOUT REF1012",
+     "issues": [],
+     "moneyIn": 12597,
+     "moneyOut": null,
+     "raw": [
+      "13/09/2025",
+      "DELIVEROO PAYOUT REF1012",
+      "",
+      "125.97",
+      "1535.16"
+     ]
+    },
+    {
+     "balance": 149966,
+     "confidence": 0.98,
+     "date": "2025-09-14",
+     "description": "PRETEND HARDWARE REF1013",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 3550,
+     "raw": [
+      "14/09/2025",
+      "PRETEND HARDWARE REF1013",
+      "35.50",
+      "",
+      "1499.66"
+     ]
+    },
+    {
+     "balance": 148711,
+     "confidence": 0.98,
+     "date": "2025-09-15",
+     "description": "SAMPLE INSURANCE CO REF1014",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1255,
+     "raw": [
+      "15/09/2025",
+      "SAMPLE INSURANCE CO REF1014",
+      "12.55",
+      "",
+      "1487.11"
+     ]
+    },
+    {
+     "balance": 140588,
+     "confidence": 0.98,
+     "date": "2025-09-16",
+     "description": "DEMO PARKING REF1015",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 8123,
+     "raw": [
+      "16/09/2025",
+      "DEMO PARKING REF1015",
+      "81.23",
+      "",
+      "1405.88"
+     ]
+    },
+    {
+     "balance": 138596,
+     "confidence": 0.98,
+     "date": "2025-09-17",
+     "description": "DUMMY FUEL STATION REF1016",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1992,
+     "raw": [
+      "17/09/2025",
+      "DUMMY FUEL STATION REF1016",
+      "19.92",
+      "",
+      "1385.96"
+     ]
+    },
+    {
+     "balance": 145685,
+     "confidence": 0.98,
+     "date": "2025-09-18",
+     "description": "UBER EATS PAYOUT REF1017",
+     "issues": [],
+     "moneyIn": 7089,
+     "moneyOut": null,
+     "raw": [
+      "18/09/2025",
+      "UBER EATS PAYOUT REF1017",
+      "",
+      "70.89",
+      "1456.85"
+     ]
+    },
+    {
+     "balance": 142619,
+     "confidence": 0.98,
+     "date": "2025-09-19",
+     "description": "TESTTOWN CAFE REF1018",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 3066,
+     "raw": [
+      "19/09/2025",
+      "TESTTOWN CAFE REF1018",
+      "30.66",
+      "",
+      "1426.19"
+     ]
+    },
+    {
+     "balance": 138152,
+     "confidence": 0.98,
+     "date": "2025-09-20",
+     "description": "MOCK MOBILE TOPUP REF1019",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4467,
+     "raw": [
+      "20/09/2025",
+      "MOCK MOBILE TOPUP REF1019",
+      "44.67",
+      "",
+      "1381.52"
+     ]
+    },
+    {
+     "balance": 160502,
+     "confidence": 0.98,
+     "date": "2025-09-21",
+     "description": "DELIVEROO PAYOUT REF1020",
+     "issues": [],
+     "moneyIn": 22350,
+     "moneyOut": null,
+     "raw": [
+      "21/09/2025",
+      "DELIVEROO PAYOUT REF1020",
+      "",
+      "223.50",
+      "1605.02"
+     ]
+    },
+    {
+     "balance": 158939,
+     "confidence": 0.98,
+     "date": "2025-09-22",
+     "description": "PRETEND HARDWARE REF1021",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1563,
+     "raw": [
+      "22/09/2025",
+      "PRETEND HARDWARE REF1021",
+      "15.63",
+      "",
+      "1589.39"
+     ]
+    },
+    {
+     "balance": 158404,
+     "confidence": 0.98,
+     "date": "2025-09-23",
+     "description": "SAMPLE INSURANCE CO REF1022",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 535,
+     "raw": [
+      "23/09/2025",
+      "SAMPLE INSURANCE CO REF1022",
+      "5.35",
+      "",
+      "1584.04"
+     ]
+    },
+    {
+     "balance": 153094,
+     "confidence": 0.98,
+     "date": "2025-09-24",
+     "description": "DEMO PARKING REF1023",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 5310,
+     "raw": [
+      "24/09/2025",
+      "DEMO PARKING REF1023",
+      "53.10",
+      "",
+      "1530.94"
+     ]
+    },
+    {
+     "balance": 147398,
+     "confidence": 0.98,
+     "date": "2025-09-25",
+     "description": "DUMMY FUEL STATION REF1024",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 5696,
+     "raw": [
+      "25/09/2025",
+      "DUMMY FUEL STATION REF1024",
+      "56.96",
+      "",
+      "1473.98"
+     ]
+    },
+    {
+     "balance": 168086,
+     "confidence": 0.98,
+     "date": "2025-09-26",
+     "description": "UBER EATS PAYOUT REF1025",
+     "issues": [],
+     "moneyIn": 20688,
+     "moneyOut": null,
+     "raw": [
+      "26/09/2025",
+      "UBER EATS PAYOUT REF1025",
+      "",
+      "206.88",
+      "1680.86"
+     ]
+    },
+    {
+     "balance": 166810,
+     "confidence": 0.98,
+     "date": "2025-09-27",
+     "description": "TESTTOWN CAFE REF1026",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1276,
+     "raw": [
+      "27/09/2025",
+      "TESTTOWN CAFE REF1026",
+      "12.76",
+      "",
+      "1668.10"
+     ]
+    },
+    {
+     "balance": 162304,
+     "confidence": 0.98,
+     "date": "2025-09-28",
+     "description": "MOCK MOBILE TOPUP REF1027",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4506,
+     "raw": [
+      "28/09/2025",
+      "MOCK MOBILE TOPUP REF1027",
+      "45.06",
+      "",
+      "1623.04"
+     ]
+    },
+    {
+     "balance": 193066,
+     "confidence": 0.98,
+     "date": "2025-09-29",
+     "description": "DELIVEROO PAYOUT REF1028",
+     "issues": [],
+     "moneyIn": 30762,
+     "moneyOut": null,
+     "raw": [
+      "29/09/2025",
+      "DELIVEROO PAYOUT REF1028",
+      "",
+      "307.62",
+      "1930.66"
+     ]
+    },
+    {
+     "balance": 188907,
+     "confidence": 0.98,
+     "date": "2025-09-30",
+     "description": "PRETEND HARDWARE REF1029",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4159,
+     "raw": [
+      "30/09/2025",
+      "PRETEND HARDWARE REF1029",
+      "41.59",
+      "",
+      "1889.07"
+     ]
+    }
+   ],
+   "warnings": []
+  }
+ },
+ "s02-statement.xlsx": {
+  "balanceCheck": {
+   "message": "Every running balance agrees with the amounts read.",
+   "ok": true
+  },
+  "sourceType": "xlsx",
+  "statement": {
+   "closingBalance": null,
+   "openingBalance": null,
+   "rows": [
+    {
+     "balance": 123896,
+     "confidence": 0.98,
+     "date": "2025-09-01",
+     "description": "DUMMY FUEL STATION REF1000",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1104,
+     "raw": [
+      "01/09/2025",
+      "DUMMY FUEL STATION REF1000",
+      11.04,
+      null,
+      1238.96
+     ]
+    },
+    {
+     "balance": 160091,
+     "confidence": 0.98,
+     "date": "2025-09-02",
+     "description": "UBER EATS PAYOUT REF1001",
+     "issues": [],
+     "moneyIn": 36195,
+     "moneyOut": null,
+     "raw": [
+      "02/09/2025",
+      "UBER EATS PAYOUT REF1001",
+      null,
+      361.95,
+      1600.91
+     ]
+    },
+    {
+     "balance": 152872,
+     "confidence": 0.98,
+     "date": "2025-09-03",
+     "description": "TESTTOWN CAFE REF1002",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 7219,
+     "raw": [
+      "03/09/2025",
+      "TESTTOWN CAFE REF1002",
+      72.19,
+      null,
+      1528.72
+     ]
+    },
+    {
+     "balance": 146022,
+     "confidence": 0.98,
+     "date": "2025-09-04",
+     "description": "MOCK MOBILE TOPUP REF1003",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 6850,
+     "raw": [
+      "04/09/2025",
+      "MOCK MOBILE TOPUP REF1003",
+      68.5,
+      null,
+      1460.22
+     ]
+    },
+    {
+     "balance": 167943,
+     "confidence": 0.98,
+     "date": "2025-09-05",
+     "description": "DELIVEROO PAYOUT REF1004",
+     "issues": [],
+     "moneyIn": 21921,
+     "moneyOut": null,
+     "raw": [
+      "05/09/2025",
+      "DELIVEROO PAYOUT REF1004",
+      null,
+      219.21,
+      1679.43
+     ]
+    },
+    {
+     "balance": 163458,
+     "confidence": 0.98,
+     "date": "2025-09-06",
+     "description": "PRETEND HARDWARE REF1005",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4485,
+     "raw": [
+      "06/09/2025",
+      "PRETEND HARDWARE REF1005",
+      44.85,
+      null,
+      1634.58
+     ]
+    },
+    {
+     "balance": 155502,
+     "confidence": 0.98,
+     "date": "2025-09-07",
+     "description": "SAMPLE INSURANCE CO REF1006",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 7956,
+     "raw": [
+      "07/09/2025",
+      "SAMPLE INSURANCE CO REF1006",
+      79.56,
+      null,
+      1555.02
+     ]
+    },
+    {
+     "balance": 148526,
+     "confidence": 0.98,
+     "date": "2025-09-08",
+     "description": "DEMO PARKING REF1007",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 6976,
+     "raw": [
+      "08/09/2025",
+      "DEMO PARKING REF1007",
+      69.76,
+      null,
+      1485.26
+     ]
+    },
+    {
+     "balance": 144094,
+     "confidence": 0.98,
+     "date": "2025-09-09",
+     "description": "DUMMY FUEL STATION REF1008",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4432,
+     "raw": [
+      "09/09/2025",
+      "DUMMY FUEL STATION REF1008",
+      44.32,
+      null,
+      1440.94
+     ]
+    },
+    {
+     "balance": 145695,
+     "confidence": 0.98,
+     "date": "2025-09-10",
+     "description": "UBER EATS PAYOUT REF1009",
+     "issues": [],
+     "moneyIn": 1601,
+     "moneyOut": null,
+     "raw": [
+      "10/09/2025",
+      "UBER EATS PAYOUT REF1009",
+      null,
+      16.01,
+      1456.95
+     ]
+    },
+    {
+     "balance": 144874,
+     "confidence": 0.98,
+     "date": "2025-09-11",
+     "description": "TESTTOWN CAFE REF1010",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 821,
+     "raw": [
+      "11/09/2025",
+      "TESTTOWN CAFE REF1010",
+      8.21,
+      null,
+      1448.74
+     ]
+    },
+    {
+     "balance": 140919,
+     "confidence": 0.98,
+     "date": "2025-09-12",
+     "description": "MOCK MOBILE TOPUP REF1011",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 3955,
+     "raw": [
+      "12/09/2025",
+      "MOCK MOBILE TOPUP REF1011",
+      39.55,
+      null,
+      1409.19
+     ]
+    },
+    {
+     "balance": 153516,
+     "confidence": 0.98,
+     "date": "2025-09-13",
+     "description": "DELIVEROO PAYOUT REF1012",
+     "issues": [],
+     "moneyIn": 12597,
+     "moneyOut": null,
+     "raw": [
+      "13/09/2025",
+      "DELIVEROO PAYOUT REF1012",
+      null,
+      125.97,
+      1535.16
+     ]
+    },
+    {
+     "balance": 149966,
+     "confidence": 0.98,
+     "date": "2025-09-14",
+     "description": "PRETEND HARDWARE REF1013",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 3550,
+     "raw": [
+      "14/09/2025",
+      "PRETEND HARDWARE REF1013",
+      35.5,
+      null,
+      1499.66
+     ]
+    },
+    {
+     "balance": 148711,
+     "confidence": 0.98,
+     "date": "2025-09-15",
+     "description": "SAMPLE INSURANCE CO REF1014",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1255,
+     "raw": [
+      "15/09/2025",
+      "SAMPLE INSURANCE CO REF1014",
+      12.55,
+      null,
+      1487.11
+     ]
+    },
+    {
+     "balance": 140588,
+     "confidence": 0.98,
+     "date": "2025-09-16",
+     "description": "DEMO PARKING REF1015",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 8123,
+     "raw": [
+      "16/09/2025",
+      "DEMO PARKING REF1015",
+      81.23,
+      null,
+      1405.88
+     ]
+    },
+    {
+     "balance": 138596,
+     "confidence": 0.98,
+     "date": "2025-09-17",
+     "description": "DUMMY FUEL STATION REF1016",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1992,
+     "raw": [
+      "17/09/2025",
+      "DUMMY FUEL STATION REF1016",
+      19.92,
+      null,
+      1385.96
+     ]
+    },
+    {
+     "balance": 145685,
+     "confidence": 0.98,
+     "date": "2025-09-18",
+     "description": "UBER EATS PAYOUT REF1017",
+     "issues": [],
+     "moneyIn": 7089,
+     "moneyOut": null,
+     "raw": [
+      "18/09/2025",
+      "UBER EATS PAYOUT REF1017",
+      null,
+      70.89,
+      1456.85
+     ]
+    },
+    {
+     "balance": 142619,
+     "confidence": 0.98,
+     "date": "2025-09-19",
+     "description": "TESTTOWN CAFE REF1018",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 3066,
+     "raw": [
+      "19/09/2025",
+      "TESTTOWN CAFE REF1018",
+      30.66,
+      null,
+      1426.19
+     ]
+    },
+    {
+     "balance": 138152,
+     "confidence": 0.98,
+     "date": "2025-09-20",
+     "description": "MOCK MOBILE TOPUP REF1019",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4467,
+     "raw": [
+      "20/09/2025",
+      "MOCK MOBILE TOPUP REF1019",
+      44.67,
+      null,
+      1381.52
+     ]
+    },
+    {
+     "balance": 160502,
+     "confidence": 0.98,
+     "date": "2025-09-21",
+     "description": "DELIVEROO PAYOUT REF1020",
+     "issues": [],
+     "moneyIn": 22350,
+     "moneyOut": null,
+     "raw": [
+      "21/09/2025",
+      "DELIVEROO PAYOUT REF1020",
+      null,
+      223.5,
+      1605.02
+     ]
+    },
+    {
+     "balance": 158939,
+     "confidence": 0.98,
+     "date": "2025-09-22",
+     "description": "PRETEND HARDWARE REF1021",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1563,
+     "raw": [
+      "22/09/2025",
+      "PRETEND HARDWARE REF1021",
+      15.63,
+      null,
+      1589.39
+     ]
+    },
+    {
+     "balance": 158404,
+     "confidence": 0.98,
+     "date": "2025-09-23",
+     "description": "SAMPLE INSURANCE CO REF1022",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 535,
+     "raw": [
+      "23/09/2025",
+      "SAMPLE INSURANCE CO REF1022",
+      5.35,
+      null,
+      1584.04
+     ]
+    },
+    {
+     "balance": 153094,
+     "confidence": 0.98,
+     "date": "2025-09-24",
+     "description": "DEMO PARKING REF1023",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 5310,
+     "raw": [
+      "24/09/2025",
+      "DEMO PARKING REF1023",
+      53.1,
+      null,
+      1530.94
+     ]
+    },
+    {
+     "balance": 147398,
+     "confidence": 0.98,
+     "date": "2025-09-25",
+     "description": "DUMMY FUEL STATION REF1024",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 5696,
+     "raw": [
+      "25/09/2025",
+      "DUMMY FUEL STATION REF1024",
+      56.96,
+      null,
+      1473.98
+     ]
+    },
+    {
+     "balance": 168086,
+     "confidence": 0.98,
+     "date": "2025-09-26",
+     "description": "UBER EATS PAYOUT REF1025",
+     "issues": [],
+     "moneyIn": 20688,
+     "moneyOut": null,
+     "raw": [
+      "26/09/2025",
+      "UBER EATS PAYOUT REF1025",
+      null,
+      206.88,
+      1680.86
+     ]
+    },
+    {
+     "balance": 166810,
+     "confidence": 0.98,
+     "date": "2025-09-27",
+     "description": "TESTTOWN CAFE REF1026",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1276,
+     "raw": [
+      "27/09/2025",
+      "TESTTOWN CAFE REF1026",
+      12.76,
+      null,
+      1668.1
+     ]
+    },
+    {
+     "balance": 162304,
+     "confidence": 0.98,
+     "date": "2025-09-28",
+     "description": "MOCK MOBILE TOPUP REF1027",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4506,
+     "raw": [
+      "28/09/2025",
+      "MOCK MOBILE TOPUP REF1027",
+      45.06,
+      null,
+      1623.04
+     ]
+    },
+    {
+     "balance": 193066,
+     "confidence": 0.98,
+     "date": "2025-09-29",
+     "description": "DELIVEROO PAYOUT REF1028",
+     "issues": [],
+     "moneyIn": 30762,
+     "moneyOut": null,
+     "raw": [
+      "29/09/2025",
+      "DELIVEROO PAYOUT REF1028",
+      null,
+      307.62,
+      1930.66
+     ]
+    },
+    {
+     "balance": 188907,
+     "confidence": 0.98,
+     "date": "2025-09-30",
+     "description": "PRETEND HARDWARE REF1029",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4159,
+     "raw": [
+      "30/09/2025",
+      "PRETEND HARDWARE REF1029",
+      41.59,
+      null,
+      1889.07
+     ]
+    }
+   ],
+   "warnings": []
+  }
+ },
+ "s03-statement-text.pdf": {
+  "balanceCheck": {
+   "message": "Opening balance plus money in, minus money out, equals the closing balance.",
+   "ok": true
+  },
+  "sourceType": "pdf",
+  "statement": {
+   "closingBalance": 188907,
+   "openingBalance": 125000,
+   "rows": [
+    {
+     "balance": 123896,
+     "confidence": 0.9,
+     "date": "2025-09-01",
+     "description": "DUMMY FUEL STATION REF1000",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1104,
+     "raw": "01/09/2025 DUMMY FUEL STATION REF1000  11.04  1238.96"
+    },
+    {
+     "balance": 160091,
+     "confidence": 0.9,
+     "date": "2025-09-02",
+     "description": "UBER EATS PAYOUT REF1001",
+     "issues": [],
+     "moneyIn": 36195,
+     "moneyOut": null,
+     "raw": "02/09/2025 UBER EATS PAYOUT REF1001  361.95  1600.91"
+    },
+    {
+     "balance": 152872,
+     "confidence": 0.9,
+     "date": "2025-09-03",
+     "description": "TESTTOWN CAFE REF1002",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 7219,
+     "raw": "03/09/2025 TESTTOWN CAFE REF1002  72.19  1528.72"
+    },
+    {
+     "balance": 146022,
+     "confidence": 0.9,
+     "date": "2025-09-04",
+     "description": "MOCK MOBILE TOPUP REF1003",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 6850,
+     "raw": "04/09/2025 MOCK MOBILE TOPUP REF1003  68.50  1460.22"
+    },
+    {
+     "balance": 167943,
+     "confidence": 0.9,
+     "date": "2025-09-05",
+     "description": "DELIVEROO PAYOUT REF1004",
+     "issues": [],
+     "moneyIn": 21921,
+     "moneyOut": null,
+     "raw": "05/09/2025 DELIVEROO PAYOUT REF1004  219.21  1679.43"
+    },
+    {
+     "balance": 163458,
+     "confidence": 0.9,
+     "date": "2025-09-06",
+     "description": "PRETEND HARDWARE REF1005",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4485,
+     "raw": "06/09/2025 PRETEND HARDWARE REF1005  44.85  1634.58"
+    },
+    {
+     "balance": 155502,
+     "confidence": 0.9,
+     "date": "2025-09-07",
+     "description": "SAMPLE INSURANCE CO REF1006",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 7956,
+     "raw": "07/09/2025 SAMPLE INSURANCE CO REF1006  79.56  1555.02"
+    },
+    {
+     "balance": 148526,
+     "confidence": 0.9,
+     "date": "2025-09-08",
+     "description": "DEMO PARKING REF1007",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 6976,
+     "raw": "08/09/2025 DEMO PARKING REF1007  69.76  1485.26"
+    },
+    {
+     "balance": 144094,
+     "confidence": 0.9,
+     "date": "2025-09-09",
+     "description": "DUMMY FUEL STATION REF1008",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4432,
+     "raw": "09/09/2025 DUMMY FUEL STATION REF1008  44.32  1440.94"
+    },
+    {
+     "balance": 145695,
+     "confidence": 0.9,
+     "date": "2025-09-10",
+     "description": "UBER EATS PAYOUT REF1009",
+     "issues": [],
+     "moneyIn": 1601,
+     "moneyOut": null,
+     "raw": "10/09/2025 UBER EATS PAYOUT REF1009  16.01  1456.95"
+    },
+    {
+     "balance": 144874,
+     "confidence": 0.9,
+     "date": "2025-09-11",
+     "description": "TESTTOWN CAFE REF1010",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 821,
+     "raw": "11/09/2025 TESTTOWN CAFE REF1010  8.21  1448.74"
+    },
+    {
+     "balance": 140919,
+     "confidence": 0.9,
+     "date": "2025-09-12",
+     "description": "MOCK MOBILE TOPUP REF1011",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 3955,
+     "raw": "12/09/2025 MOCK MOBILE TOPUP REF1011  39.55  1409.19"
+    },
+    {
+     "balance": 153516,
+     "confidence": 0.9,
+     "date": "2025-09-13",
+     "description": "DELIVEROO PAYOUT REF1012",
+     "issues": [],
+     "moneyIn": 12597,
+     "moneyOut": null,
+     "raw": "13/09/2025 DELIVEROO PAYOUT REF1012  125.97  1535.16"
+    },
+    {
+     "balance": 149966,
+     "confidence": 0.9,
+     "date": "2025-09-14",
+     "description": "PRETEND HARDWARE REF1013",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 3550,
+     "raw": "14/09/2025 PRETEND HARDWARE REF1013  35.50  1499.66"
+    },
+    {
+     "balance": 148711,
+     "confidence": 0.9,
+     "date": "2025-09-15",
+     "description": "SAMPLE INSURANCE CO REF1014",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1255,
+     "raw": "15/09/2025 SAMPLE INSURANCE CO REF1014  12.55  1487.11"
+    },
+    {
+     "balance": 140588,
+     "confidence": 0.9,
+     "date": "2025-09-16",
+     "description": "DEMO PARKING REF1015",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 8123,
+     "raw": "16/09/2025 DEMO PARKING REF1015  81.23  1405.88"
+    },
+    {
+     "balance": 138596,
+     "confidence": 0.9,
+     "date": "2025-09-17",
+     "description": "DUMMY FUEL STATION REF1016",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1992,
+     "raw": "17/09/2025 DUMMY FUEL STATION REF1016  19.92  1385.96"
+    },
+    {
+     "balance": 145685,
+     "confidence": 0.9,
+     "date": "2025-09-18",
+     "description": "UBER EATS PAYOUT REF1017",
+     "issues": [],
+     "moneyIn": 7089,
+     "moneyOut": null,
+     "raw": "18/09/2025 UBER EATS PAYOUT REF1017  70.89  1456.85"
+    },
+    {
+     "balance": 142619,
+     "confidence": 0.9,
+     "date": "2025-09-19",
+     "description": "TESTTOWN CAFE REF1018",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 3066,
+     "raw": "19/09/2025 TESTTOWN CAFE REF1018  30.66  1426.19"
+    },
+    {
+     "balance": 138152,
+     "confidence": 0.9,
+     "date": "2025-09-20",
+     "description": "MOCK MOBILE TOPUP REF1019",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4467,
+     "raw": "20/09/2025 MOCK MOBILE TOPUP REF1019  44.67  1381.52"
+    },
+    {
+     "balance": 160502,
+     "confidence": 0.9,
+     "date": "2025-09-21",
+     "description": "DELIVEROO PAYOUT REF1020",
+     "issues": [],
+     "moneyIn": 22350,
+     "moneyOut": null,
+     "raw": "21/09/2025 DELIVEROO PAYOUT REF1020  223.50  1605.02"
+    },
+    {
+     "balance": 158939,
+     "confidence": 0.9,
+     "date": "2025-09-22",
+     "description": "PRETEND HARDWARE REF1021",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1563,
+     "raw": "22/09/2025 PRETEND HARDWARE REF1021  15.63  1589.39"
+    },
+    {
+     "balance": 158404,
+     "confidence": 0.9,
+     "date": "2025-09-23",
+     "description": "SAMPLE INSURANCE CO REF1022",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 535,
+     "raw": "23/09/2025 SAMPLE INSURANCE CO REF1022  5.35  1584.04"
+    },
+    {
+     "balance": 153094,
+     "confidence": 0.9,
+     "date": "2025-09-24",
+     "description": "DEMO PARKING REF1023",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 5310,
+     "raw": "24/09/2025 DEMO PARKING REF1023  53.10  1530.94"
+    },
+    {
+     "balance": 147398,
+     "confidence": 0.9,
+     "date": "2025-09-25",
+     "description": "DUMMY FUEL STATION REF1024",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 5696,
+     "raw": "25/09/2025 DUMMY FUEL STATION REF1024  56.96  1473.98"
+    },
+    {
+     "balance": 168086,
+     "confidence": 0.9,
+     "date": "2025-09-26",
+     "description": "UBER EATS PAYOUT REF1025",
+     "issues": [],
+     "moneyIn": 20688,
+     "moneyOut": null,
+     "raw": "26/09/2025 UBER EATS PAYOUT REF1025  206.88  1680.86"
+    },
+    {
+     "balance": 166810,
+     "confidence": 0.9,
+     "date": "2025-09-27",
+     "description": "TESTTOWN CAFE REF1026",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1276,
+     "raw": "27/09/2025 TESTTOWN CAFE REF1026  12.76  1668.10"
+    },
+    {
+     "balance": 162304,
+     "confidence": 0.9,
+     "date": "2025-09-28",
+     "description": "MOCK MOBILE TOPUP REF1027",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4506,
+     "raw": "28/09/2025 MOCK MOBILE TOPUP REF1027  45.06  1623.04"
+    },
+    {
+     "balance": 193066,
+     "confidence": 0.9,
+     "date": "2025-09-29",
+     "description": "DELIVEROO PAYOUT REF1028",
+     "issues": [],
+     "moneyIn": 30762,
+     "moneyOut": null,
+     "raw": "29/09/2025 DELIVEROO PAYOUT REF1028  307.62  1930.66"
+    },
+    {
+     "balance": 188907,
+     "confidence": 0.9,
+     "date": "2025-09-30",
+     "description": "PRETEND HARDWARE REF1029",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4159,
+     "raw": "30/09/2025 PRETEND HARDWARE REF1029  41.59  1889.07"
+    }
+   ],
+   "warnings": []
+  }
+ },
+ "s04-statement-scanned.pdf": {
+  "balanceCheck": {
+   "message": "The amounts read differ from the closing balance by \u00a3587.57. Some rows may be missing or misread.",
+   "ok": false
+  },
+  "sourceType": "pdf",
+  "statement": {
+   "closingBalance": 188907,
+   "openingBalance": 125060,
+   "rows": [
+    {
+     "balance": null,
+     "confidence": 0.39999999999999997,
+     "date": "2025-09-01",
+     "description": "DUMMY FUEL STATION REF1000",
+     "issues": [
+      "Could not tell if this is money in or out"
+     ],
+     "moneyIn": null,
+     "moneyOut": null,
+     "raw": "01/9/2025 DUMMY FUEL STATION REF1000 11.04 1238.9"
+    },
+    {
+     "balance": 160091,
+     "confidence": 0.39999999999999997,
+     "date": "2025-09-02",
+     "description": "UBER EATS PAYOUT REF1001",
+     "issues": [
+      "Could not tell if this is money in or out"
+     ],
+     "moneyIn": null,
+     "moneyOut": null,
+     "raw": "02/09/2025 UBER EATS PAYOUT REF1001 361.95 1600.91"
+    },
+    {
+     "balance": 152872,
+     "confidence": 0.7,
+     "date": "2025-09-03",
+     "description": "TESTTOWN CAFE REF1002",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 7219,
+     "raw": "03/09/2025 TESTTOWN CAFE REF1002 72.19 1528.72"
+    },
+    {
+     "balance": 146022,
+     "confidence": 0.39999999999999997,
+     "date": "2025-09-04",
+     "description": "MOCK MOBILE TOPUP REF1003",
+     "issues": [
+      "Could not tell if this is money in or out"
+     ],
+     "moneyIn": null,
+     "moneyOut": null,
+     "raw": "04/09/2025 MOCK MOBILE TOPUP REF1003 65.50 1460.22"
+    },
+    {
+     "balance": 167943,
+     "confidence": 0.7,
+     "date": "2025-09-05",
+     "description": "DELIVEROD PAYOUT REF1004",
+     "issues": [],
+     "moneyIn": 21921,
+     "moneyOut": null,
+     "raw": "05/09/2025 DELIVEROD PAYOUT REF1004 219.21 1679.43"
+    },
+    {
+     "balance": 163458,
+     "confidence": 0.7,
+     "date": "2025-09-06",
+     "description": "PRETEND HARDWARE REF1005",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4485,
+     "raw": "06/09/2025 PRETEND HARDWARE REF1005 44.85 1634.58"
+    },
+    {
+     "balance": 155502,
+     "confidence": 0.7,
+     "date": "2025-09-06",
+     "description": "07/69/2025 SAMPLE INSURANCE CO REF1006",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 7956,
+     "raw": "07/69/2025 SAMPLE INSURANCE CO REF1006 79.56 1555.02"
+    },
+    {
+     "balance": 148526,
+     "confidence": 0.7,
+     "date": "2025-09-08",
+     "description": "DEMO PARKING REF1007",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 6976,
+     "raw": "08/09/2025 DEMO PARKING REF1007 69.76 1485.26"
+    },
+    {
+     "balance": 144094,
+     "confidence": 0.7,
+     "date": "2025-09-09",
+     "description": "DUMMY FUEL STATION REF1008",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4432,
+     "raw": "09/09/2025 DUMMY FUEL STATION REF1008 44.32 1440.94"
+    },
+    {
+     "balance": 145695,
+     "confidence": 0.7,
+     "date": "2025-09-10",
+     "description": "UBER EATS PAYOUT REF1009",
+     "issues": [],
+     "moneyIn": 1601,
+     "moneyOut": null,
+     "raw": "10/09/2025 UBER EATS PAYOUT REF1009 16.01 1456.95"
+    },
+    {
+     "balance": 144874,
+     "confidence": 0.39999999999999997,
+     "date": "2025-09-10",
+     "description": "11/09/2625 TESTTONN CAFE REF1010",
+     "issues": [
+      "Could not tell if this is money in or out"
+     ],
+     "moneyIn": null,
+     "moneyOut": null,
+     "raw": "11/09/2625 TESTTONN CAFE REF1010 5.21 1448.74"
+    },
+    {
+     "balance": 140919,
+     "confidence": 0.7,
+     "date": "2025-09-10",
+     "description": "12/09/2625 HOCK MOBILE TOPUP REF1011",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 3955,
+     "raw": "12/09/2625 HOCK MOBILE TOPUP REF1011 39.55 1409.19"
+    },
+    {
+     "balance": 15316,
+     "confidence": 0.39999999999999997,
+     "date": "2025-09-10",
+     "description": "13/69/2625 DELIVEROD PAYOUT REF1012",
+     "issues": [
+      "Could not tell if this is money in or out"
+     ],
+     "moneyIn": null,
+     "moneyOut": null,
+     "raw": "13/69/2625 DELIVEROD PAYOUT REF1012 15.97 153.16"
+    },
+    {
+     "balance": 149966,
+     "confidence": 0.39999999999999997,
+     "date": "2025-09-14",
+     "description": "PRETEND HARDWARE REF1013",
+     "issues": [
+      "Could not tell if this is money in or out"
+     ],
+     "moneyIn": null,
+     "moneyOut": null,
+     "raw": "14/09/2025 PRETEND HARDWARE REF1013 35.50 1499.66"
+    },
+    {
+     "balance": 148711,
+     "confidence": 0.7,
+     "date": "2025-09-15",
+     "description": "SAMPLE INSURANCE CO REF1014",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1255,
+     "raw": "15/09/2025 SAMPLE INSURANCE CO REF1014 12.55 1487.11"
+    },
+    {
+     "balance": 140588,
+     "confidence": 0.7,
+     "date": "2025-09-16",
+     "description": "DEMO PARKING REF1015",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 8123,
+     "raw": "16/09/2025 DEMO PARKING REF1015 81.23 1405.88"
+    },
+    {
+     "balance": 138596,
+     "confidence": 0.7,
+     "date": "2025-09-16",
+     "description": "17/09/2625 DUMMY FUEL STATION REF1016",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1992,
+     "raw": "17/09/2625 DUMMY FUEL STATION REF1016 19.92 1385.96"
+    },
+    {
+     "balance": 145685,
+     "confidence": 0.7,
+     "date": "2025-09-18",
+     "description": "UBER EATS PAYOUT REF1017",
+     "issues": [],
+     "moneyIn": 7089,
+     "moneyOut": null,
+     "raw": "18/09/2025 UBER EATS PAYOUT REF1017 70.89 1456.85"
+    },
+    {
+     "balance": 142619,
+     "confidence": 0.7,
+     "date": "2025-09-18",
+     "description": "19/09/2625 TESTTONN CAFE REF1018",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 3066,
+     "raw": "19/09/2625 TESTTONN CAFE REF1018 30.66 1426.19"
+    },
+    {
+     "balance": 138152,
+     "confidence": 0.7,
+     "date": "2025-09-18",
+     "description": "20/69/2025 MOCK MOBILE TOPUP REF1019",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4467,
+     "raw": "20/69/2025 MOCK MOBILE TOPUP REF1019 44.67 1381.52"
+    },
+    {
+     "balance": 160502,
+     "confidence": 0.39999999999999997,
+     "date": "2025-09-18",
+     "description": "21/69/2025 DELIVEROD PAYOUT REF1020",
+     "issues": [
+      "Could not tell if this is money in or out"
+     ],
+     "moneyIn": null,
+     "moneyOut": null,
+     "raw": "21/69/2025 DELIVEROD PAYOUT REF1020 23.50 1605.02"
+    },
+    {
+     "balance": 158939,
+     "confidence": 0.7,
+     "date": "2025-09-18",
+     "description": "22/69/2025 PRETEND HARDWARE REF1021",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1563,
+     "raw": "22/69/2025 PRETEND HARDWARE REF1021 15.63 1589.39"
+    },
+    {
+     "balance": 158404,
+     "confidence": 0.7,
+     "date": "2025-09-18",
+     "description": "23/69/2025 SAMPLE INSURANCE CO REF1022",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 535,
+     "raw": "23/69/2025 SAMPLE INSURANCE CO REF1022 5.35 1584.04"
+    },
+    {
+     "balance": 153094,
+     "confidence": 0.7,
+     "date": "2025-09-24",
+     "description": "DEMO PARKING REF1023",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 5310,
+     "raw": "24/09/2025 DEMO PARKING REF1023 53.10 1530.94"
+    },
+    {
+     "balance": 147398,
+     "confidence": 0.7,
+     "date": "2025-09-25",
+     "description": "DUMMY FUEL STATION REF1024",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 5696,
+     "raw": "25/09/2025 DUMMY FUEL STATION REF1024 56.96 1473.98"
+    },
+    {
+     "balance": 168086,
+     "confidence": 0.7,
+     "date": "2025-09-26",
+     "description": "UBER EATS PAYOUT REF1025",
+     "issues": [],
+     "moneyIn": 20688,
+     "moneyOut": null,
+     "raw": "26/09/2025 UBER EATS PAYOUT REF1025 206.88 1680.86"
+    },
+    {
+     "balance": 166810,
+     "confidence": 0.7,
+     "date": "2025-09-26",
+     "description": "27/69/2025 TESTTONN CAFE REF1026",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 1276,
+     "raw": "27/69/2025 TESTTONN CAFE REF1026 12.76 1668.10"
+    },
+    {
+     "balance": 162304,
+     "confidence": 0.7,
+     "date": "2025-09-28",
+     "description": "MOCK MOBILE TOPUP REF1027",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4506,
+     "raw": "28/09/2025 MOCK MOBILE TOPUP REF1027 45.06 1623.04"
+    },
+    {
+     "balance": 193066,
+     "confidence": 0.7,
+     "date": "2025-09-29",
+     "description": "DELIVEROD PAYOUT REF1028",
+     "issues": [],
+     "moneyIn": 30762,
+     "moneyOut": null,
+     "raw": "29/09/2025 DELIVEROD PAYOUT REF1028 307.62 1930.66"
+    },
+    {
+     "balance": 188907,
+     "confidence": 0.7,
+     "date": "2025-09-30",
+     "description": "PRETEND HARDWARE REF1029",
+     "issues": [],
+     "moneyIn": null,
+     "moneyOut": 4159,
+     "raw": "30/09/2025 PRETEND HARDWARE REF1029 41.59 1889.07"
+    }
+   ],
+   "warnings": [
+    "This statement was read with OCR. Check every amount and date before importing."
+   ]
+  }
+ }
+}

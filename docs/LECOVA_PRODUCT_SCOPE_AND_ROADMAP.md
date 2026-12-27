@@ -47,10 +47,9 @@ Invoice management should support creating and editing invoices, customer detail
 
 ### Current architecture and gap
 
-- The web accounting app stores records through the shared API and PostgreSQL/Drizzle layer.
-- The mobile app currently uses Firebase Authentication and Firestore.
-- These stores are separate today; automatic synchronization, shared validation and a common data model are not implemented.
-- The roadmap target is shared web/mobile data and functionality. Stage 2 must audit the current data, choose and document the consolidation approach, and define a reversible migration plan before records are moved. Preserve existing data and avoid claiming parity until it is implemented and tested.
+- Since stage 11 (branch `lecova-supabase`), the web app and the mobile app both use one LECOVA Supabase project: Supabase Auth for sign-in, PostgreSQL with Row Level Security for records, private Storage for documents, and Edge Functions for reports, exports and upload checks. They share the same data and the same server-side rules.
+- The earlier stores (the web app's Replit PostgreSQL database through the Express API, and the mobile app's Firebase Authentication and Firestore) were retired. Firebase held only dummy data, so nothing was migrated (stage 9 decision).
+- Feature status by platform is in `docs/FEATURE_PARITY.md`. Parity is claimed only where it is tested; a test on a real phone in Expo Go is still outstanding.
 
 ## Delivery-worker capabilities
 

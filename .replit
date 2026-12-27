@@ -1,4 +1,4 @@
-modules = ["nodejs-24", "python-base-3.13", "postgresql-16"]
+modules = ["nodejs-24", "python-base-3.13"]
 
 [deployment]
 router = "application"
@@ -25,7 +25,3 @@ channel = "stable-25_05"
 [userenv]
 
 [userenv.shared]
-EXPO_PUBLIC_FIREBASE_APP_ID = "1:754292147203:web:7fcd077f6423bdad19fa36"
-EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN = "lecova-107a2.firebaseapp.com"
-EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID = "754292147203"
-EXPO_PUBLIC_FIREBASE_PROJECT_ID = "lecova-107a2"

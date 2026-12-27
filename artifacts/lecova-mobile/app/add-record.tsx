@@ -23,6 +23,9 @@ import {
   type TransactionKind,
 } from '@/lib/finance';
 import { useAuth } from '@/providers/auth-provider';
+import type { VehicleDto } from '@workspace/contracts';
+import { ApiError, api, newClientRef } from '@/lib/api';
+import { Chips } from '@/components/api-ui';
 import { useColors } from '@/hooks/useColors';
 
 function errorMessage(error: unknown): string {
@@ -50,6 +53,16 @@ export default function AddRecordScreen() {
   const [purpose, setPurpose] = useState('');
   const [miles, setMiles] = useState('');
   const [formError, setFormError] = useState('');
+  // One reference per screen, so a retried save never creates a second record.
+  const [clientRef] = useState(newClientRef);
+  const [duplicateWarning, setDuplicateWarning] = useState(false);
+  const [vehicleId, setVehicleId] = useState<string>('');
+  const vehiclesQuery = useQuery({
+    queryKey: ['api', '/vehicles'],
+    queryFn: () => api<VehicleDto[]>('/vehicles'),
+    enabled: recordType === 'mileage',
+  });
+  const activeVehicles = (vehiclesQuery.data ?? []).filter((v) => v.active);
 
   const mileageQuery = useQuery({
     queryKey: ['mileage', uid],
@@ -58,7 +71,7 @@ export default function AddRecordScreen() {
   });
 
   const transactionMutation = useMutation({
-    mutationFn: () => {
+    mutationFn: (confirmDuplicate: boolean) => {
       if (!user) throw new Error('Sign in to save a transaction.');
       const amountNumber = Number(amount);
       if (!Number.isFinite(amountNumber) || amountNumber <= 0) {
@@ -75,7 +88,7 @@ export default function AddRecordScreen() {
         allowable: transactionKind === 'expense' ? allowable : false,
         source: '',
         taxYear: taxYearForDate(date),
-      });
+      }, { clientRef, confirmDuplicate });
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['transactions', uid] });
@@ -99,9 +112,9 @@ export default function AddRecordScreen() {
         date,
         purpose: purpose.trim(),
         miles: milesNumber,
-        amountPence: calculateMileageClaimPence(milesNumber, priorYearMiles),
+        amountPence: calculateMileageClaimPence(milesNumber, priorYearMiles, taxYear),
         taxYear,
-      });
+      }, { clientRef, vehicleId: vehicleId || null });
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['mileage', uid] });
@@ -112,8 +125,9 @@ export default function AddRecordScreen() {
 
   const isSaving = transactionMutation.isPending || mileageMutation.isPending;
   const mutationError = transactionMutation.error ?? mileageMutation.error;
-  const submit = async () => {
+  const submit = async (confirmDuplicate = false) => {
     setFormError('');
+    setDuplicateWarning(false);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       setFormError('Enter the date in YYYY-MM-DD format.');
       return;
@@ -122,9 +136,13 @@ export default function AddRecordScreen() {
       if (recordType === 'mileage') {
         await mileageMutation.mutateAsync();
       } else {
-        await transactionMutation.mutateAsync();
+        await transactionMutation.mutateAsync(confirmDuplicate);
       }
     } catch (error) {
+      if (error instanceof ApiError && error.code === 'possible_duplicate') {
+        setDuplicateWarning(true);
+        return;
+      }
       setFormError(errorMessage(error));
     }
   };
@@ -132,7 +150,7 @@ export default function AddRecordScreen() {
   const parsedMiles = Number(miles);
   const previewClaim =
     Number.isFinite(parsedMiles) && parsedMiles > 0
-      ? calculateMileageClaimPence(parsedMiles, 0)
+      ? calculateMileageClaimPence(parsedMiles, 0, /^\d{4}-\d{2}-\d{2}$/.test(date) ? taxYearForDate(date) : currentTaxYear())
       : 0;
 
   return (
@@ -257,6 +275,21 @@ export default function AddRecordScreen() {
               autoCapitalize="sentences"
               testID="input-mileage-purpose"
             />
+            {activeVehicles.length ? (
+              <>
+                <Text style={{ color: colors.foreground, fontFamily: 'DMSans_600SemiBold', fontSize: 12 }}>Vehicle</Text>
+                <Chips
+                  options={[{ value: '', label: 'Not set' }, ...activeVehicles.map((v) => ({ value: v.id, label: v.name }))]}
+                  value={vehicleId}
+                  onChange={setVehicleId}
+                />
+                <Text style={{ color: colors.mutedForeground, fontFamily: 'DMSans_400Regular', fontSize: 11, lineHeight: 16 }}>
+                  The claim follows the HMRC rule for the vehicle type. Bicycles get no simplified mileage deduction for the self-employed.
+                </Text>
+              </>
+            ) : (
+              <ActionButton title="Add a vehicle first (optional)" icon="truck" tone="secondary" onPress={() => router.push('/vehicles')} />
+            )}
             <Field
               label="Business miles"
               value={miles}
@@ -304,7 +337,7 @@ export default function AddRecordScreen() {
                   fontSize: 11,
                 }}
               >
-                The final claim uses your other journeys in this tax year.
+                Car and van rate shown. The final claim is worked out from the vehicle type and your other journeys this tax year.
               </Text>
             </Card>
           </>
@@ -323,10 +356,24 @@ export default function AddRecordScreen() {
               errorMessage(mutationError)}
           </Text>
         ) : null}
+        {duplicateWarning ? (
+          <Notice>
+            This looks like a record you already have (same date, amount and description). Save it anyway only if it is a separate payment.
+          </Notice>
+        ) : null}
+        {duplicateWarning ? (
+          <ActionButton
+            title="Save anyway"
+            tone="secondary"
+            icon="copy"
+            onPress={() => void submit(true)}
+            testID="button-save-anyway"
+          />
+        ) : null}
         <ActionButton
           title={isSaving ? 'Saving…' : 'Save record'}
           icon="check"
-          onPress={submit}
+          onPress={() => void submit()}
           disabled={
             isSaving ||
             (recordType === 'mileage' &&

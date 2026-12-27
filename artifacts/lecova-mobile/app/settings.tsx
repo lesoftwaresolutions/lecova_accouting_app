@@ -118,8 +118,7 @@ export default function SettingsScreen() {
             />
           </Card>
           <Notice>
-            Your mobile account uses Firebase. The existing PostgreSQL Rider
-            example in the web app is separate and has not been copied.
+            Your records are stored in the shared LECOVA service, so the web app and this phone show the same books. Sign in to the web app with the same email to use exports, PDFs and settings for recurring items.
           </Notice>
         </>
       )}

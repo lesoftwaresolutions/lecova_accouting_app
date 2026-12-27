@@ -19,19 +19,13 @@ function authErrorMessage(error: unknown): string {
     typeof error === 'object' && error !== null && 'code' in error
       ? String(error.code)
       : '';
-  if (code === 'auth/invalid-credential' || code === 'auth/wrong-password') {
-    return 'That email and password combination was not recognised.';
-  }
-  if (code === 'auth/email-already-in-use') {
-    return 'An account already uses this email. Sign in instead.';
-  }
-  if (code === 'auth/weak-password') {
-    return 'Choose a password with at least six characters.';
-  }
-  if (code === 'auth/invalid-email') {
-    return 'Enter a valid email address.';
-  }
-  if (code === 'auth/network-request-failed') {
+  if (code === 'invalid_credentials') return 'That email and password combination was not recognised.';
+  if (code === 'email_not_confirmed') return 'Confirm your email address using the link we sent you, then sign in.';
+  if (code === 'user_already_exists' || code === 'email_exists') return 'An account already uses this email. Sign in instead.';
+  if (code === 'weak_password') return 'Choose a password with at least eight characters.';
+  if (code === 'email_address_invalid') return 'Enter a valid email address.';
+  if (code === 'over_request_rate_limit' || code === 'over_email_send_rate_limit') return 'Too many attempts. Please wait a few minutes and try again.';
+  if (error instanceof Error && /network request failed|fetch/i.test(error.message)) {
     return 'A network error interrupted sign-in. Check your connection and retry.';
   }
   return error instanceof Error
@@ -41,7 +35,9 @@ function authErrorMessage(error: unknown): string {
 
 export default function AuthenticationScreen() {
   const colors = useColors();
-  const { user, loading, configured, signIn, signUp } = useAuth();
+  const { user, loading, configured, accountStatus, signIn, signUp, resendVerification, sendPasswordReset } = useAuth();
+  const [info, setInfo] = useState('');
+  const [unconfirmed, setUnconfirmed] = useState('');
   const [mode, setMode] = useState<AuthMode>('sign-in');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -51,19 +47,30 @@ export default function AuthenticationScreen() {
   const [busy, setBusy] = useState(false);
 
   if (!configured) return <Redirect href="/" />;
-  if (!loading && user) return <Redirect href="/(tabs)" />;
+  // Straight to the right place (going through "/" first redirects twice, which the web build does not follow).
+  if (!loading && user && accountStatus !== 'loading') {
+    return <Redirect href={accountStatus === 'ready' ? '/(tabs)' : '/account'} />;
+  }
 
   const isSignUp = mode === 'sign-up';
 
   const submit = async () => {
     setError('');
+    setInfo('');
+    setUnconfirmed('');
     const normalizedEmail = email.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
       setError('Enter a valid email address.');
       return;
     }
-    if (password.length < 6) {
-      setError('Your password must contain at least six characters.');
+    // New passwords need 8 characters (as on the website). Sign-in is not
+    // checked here, so an older, shorter password still works.
+    if (isSignUp && password.length < 8) {
+      setError('Your password must contain at least eight characters.');
+      return;
+    }
+    if (!password) {
+      setError('Enter your password.');
       return;
     }
     if (isSignUp && password !== confirmPassword) {
@@ -78,12 +85,19 @@ export default function AuthenticationScreen() {
     setBusy(true);
     try {
       if (isSignUp) {
-        await signUp(normalizedEmail, password, businessName);
+        const result = await signUp(normalizedEmail, password, businessName);
+        if (result === 'check_email') {
+          setInfo(`We sent a link to ${normalizedEmail}. Open it to confirm your email, then sign in here.`);
+          setMode('sign-in');
+          setPassword('');
+          setConfirmPassword('');
+        }
       } else {
         await signIn(normalizedEmail, password);
       }
     } catch (submitError) {
       setError(authErrorMessage(submitError));
+      if ((submitError as { code?: string })?.code === 'email_not_confirmed') setUnconfirmed(normalizedEmail);
     } finally {
       setBusy(false);
     }
@@ -128,7 +142,7 @@ export default function AuthenticationScreen() {
           label="Password"
           value={password}
           onChangeText={setPassword}
-          placeholder="At least six characters"
+          placeholder={isSignUp ? 'At least eight characters' : 'Your password'}
           autoCapitalize="none"
           autoComplete={isSignUp ? 'new-password' : 'current-password'}
           textContentType={isSignUp ? 'newPassword' : 'password'}
@@ -164,6 +178,23 @@ export default function AuthenticationScreen() {
             {error}
           </Text>
         ) : null}
+        {info ? <Notice>{info}</Notice> : null}
+        {unconfirmed ? (
+          <ActionButton
+            title="Send the confirmation link again"
+            tone="secondary"
+            onPress={async () => {
+              try {
+                await resendVerification(unconfirmed);
+                setError('');
+                setInfo('Another link is on its way.');
+              } catch (e) {
+                setError(authErrorMessage(e));
+              }
+            }}
+            testID="button-resend-confirmation"
+          />
+        ) : null}
         <ActionButton
           title={busy ? 'Please wait…' : isSignUp ? 'Create account' : 'Sign in'}
           icon={isSignUp ? 'user-plus' : 'log-in'}
@@ -197,11 +228,33 @@ export default function AuthenticationScreen() {
           >
             {isSignUp ? 'Sign in' : 'Create an account'}
           </Text>
+          {!isSignUp ? (
+            <Text
+              accessibilityRole="button"
+              onPress={async () => {
+                setError('');
+                const normalizedEmail = email.trim();
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+                  setError('Enter your email address above first.');
+                  return;
+                }
+                try {
+                  await sendPasswordReset(normalizedEmail);
+                  setInfo('If an account exists for that email, a reset link is on its way. It opens the LECOVA web app, where you choose a new password.');
+                } catch (e) {
+                  setError(authErrorMessage(e));
+                }
+              }}
+              style={{ color: colors.primary, fontFamily: 'DMSans_600SemiBold', fontSize: 12, paddingVertical: 6 }}
+              testID="button-forgot-password"
+            >
+              Forgot password?
+            </Text>
+          ) : null}
         </View>
       </Card>
       <Notice>
-        Each account can read and change only its own Firestore records. The
-        existing PostgreSQL Rider example is separate and is not imported.
+        LECOVA is an invite-only beta: use the email address your invite was sent to. Each account sees only its own business records. LECOVA never asks for your online banking login.
       </Notice>
     </FormPage>
   );

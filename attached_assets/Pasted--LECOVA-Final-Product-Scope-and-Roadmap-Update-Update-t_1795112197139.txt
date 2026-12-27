@@ -1,0 +1,146 @@
+# LECOVA – Final Product Scope and Roadmap Update
+
+Update the existing LECOVA development specification.
+
+## PRODUCT POSITIONING
+
+LECOVA is a UK-focused accounting platform for:
+
+1. Sole traders.
+2. Freelancers.
+3. Self-employed delivery riders.
+4. Couriers and delivery drivers.
+5. Tradespeople.
+6. Independent contractors.
+7. Small businesses.
+8. Limited companies.
+
+The product must support all these users through one unified accounting platform.
+
+Do not build separate applications for each business type.
+
+## BUSINESS PROFILE SYSTEM
+
+Create configurable business profiles during onboarding.
+
+Users must be able to select their business structure and business activity.
+
+Business structures:
+- Sole trader.
+- Limited company.
+- Other appropriate business structures where supported.
+
+Business activities:
+- Delivery rider.
+- Courier.
+- Tradesperson.
+- Freelancer.
+- Retail.
+- Professional services.
+- Cleaning.
+- Construction.
+- Other.
+
+Show relevant features and dashboard shortcuts according to the user's business activity.
+
+Do not restrict access to common accounting functionality based on the selected activity.
+
+## VEHICLE MANAGEMENT
+
+Support:
+- Bicycle.
+- Electric bicycle.
+- Motorcycle.
+- Scooter.
+- Car.
+- Electric car.
+- Van.
+- Electric van.
+
+Create vehicle profiles and maintain individual mileage, journeys, expenses, maintenance, insurance and supporting documents.
+
+Support actual allowable expenses and applicable mileage methods separately.
+
+Use configurable, tax-year-specific HMRC rules. Never automatically apply a vehicle mileage allowance where the user or vehicle is not eligible.
+
+## SHARED ACCOUNTING PLATFORM
+
+All business types must share the same accounting engine.
+
+Include:
+- Income.
+- Expenses.
+- Invoices.
+- Invoice duplication.
+- Customer and supplier records.
+- VAT.
+- Mileage.
+- Vehicles.
+- Document scanning.
+- Bank statement import.
+- Excel and CSV exports.
+- Google Sheets integration.
+- AI accounting assistant.
+- Financial reporting.
+- Tax preparation.
+
+## WEB AND MOBILE PARITY
+
+The website and mobile app must have the same functional features.
+
+Use one shared backend and database.
+
+Implement automatic synchronisation, consistent validation, permissions and accounting calculations.
+
+Provide mobile camera access and equivalent website webcam or document upload functionality.
+
+Create automated tests to verify that all supported features behave consistently.
+
+## BUSINESS-SPECIFIC DASHBOARDS
+
+Provide tailored dashboards for sole traders, delivery workers and small businesses without creating separate financial systems.
+
+Sole traders need simple income, expenses and tax preparation.
+
+Delivery workers need platform earnings, tips, vehicle costs and mileage.
+
+Small businesses need customers, suppliers, invoices, expenses and financial reporting.
+
+Limited companies must have appropriate company accounting treatment rather than sole trader tax calculations.
+
+## IMPLEMENTATION PRIORITIES
+
+Implement in this order:
+
+1. Existing application audit and architecture.
+2. Shared backend and web/mobile synchronisation.
+3. Core accounting improvements.
+4. Invoice management and duplication.
+5. Camera scanning and OCR.
+6. AI bank statement converter.
+7. Excel, CSV and Google Sheets exports.
+8. Vehicle and mileage management.
+9. Sole trader and small business dashboards.
+10. AI assistant.
+11. Financial reporting.
+12. UK tax preparation and compliance integrations.
+
+Do not start every module simultaneously.
+
+Complete, test and document each stage.
+
+## STRICT ACCEPTANCE REQUIREMENTS
+
+Preserve existing data and functionality.
+
+No dummy buttons or non-functional interfaces.
+
+No false claims about AI, bank integrations, HMRC compatibility or Google connections.
+
+All accounting records must be stored securely and synchronised between platforms.
+
+All financial calculations must be accurate, auditable and appropriately validated.
+
+Provide an implementation report and outstanding-work list after every stage.
+
+The final objective is to make LECOVA a scalable, professional UK accounting platform for sole traders and small businesses.

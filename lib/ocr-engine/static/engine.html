@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <!-- Documents are read here, on the device. connect-src 'self' means this page
+       cannot send anything to another website. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
+  <title>LECOVA document reader</title>
+</head>
+<body style="margin:0;font:14px sans-serif">
+  <noscript>This page is used by the LECOVA app to read documents on your device.</noscript>
+  <script type="module" src="./engine.js"></script>
+</body>
+</html>

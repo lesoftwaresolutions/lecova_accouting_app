@@ -1,0 +1,31 @@
+{
+  "name": "@workspace/ocr-engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "On-device document reading for LECOVA: OCR (Tesseract), PDF text (pdf.js) and spreadsheet statements, packaged as one self-hosted page that the web app loads in a hidden iframe and the Expo Go app loads in a hidden WebView. Documents never leave the device.",
+  "scripts": {
+    "build": "node ./build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@workspace/contracts": "workspace:*",
+    "@workspace/doc-parsing": "workspace:*",
+    "exceljs": "^4.4.0",
+    "papaparse": "^5.7.2",
+    "tesseract.js": "^7.0.0",
+    "unpdf": "^3.1.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/papaparse": "^5.5.3",
+    "esbuild": "^0.28.2",
+    "pdfkit": "^0.21.0",
+    "tsx": "catalog:",
+    "typescript": "~5.9.3"
+  },
+  "exports": {
+    "./client": "./src/client.ts"
+  }
+}

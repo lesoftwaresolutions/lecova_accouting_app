@@ -1,0 +1,23 @@
+[
+  ["GET", "/dashboard"],
+  ["GET", "/legacy/dashboard"],
+  ["GET", "/profit-and-loss"],
+  ["GET", "/profit-and-loss?taxYear=2025-26"],
+  ["GET", "/profit-and-loss?taxYear=2026-27"],
+  ["GET", "/profit-and-loss?from=2025-06-01&to=2026-02-15"],
+  ["GET", "/cash-flow"],
+  ["GET", "/cash-flow?taxYear=2025-26"],
+  ["GET", "/cash-flow?from=2025-03-01&to=2026-12-31"],
+  ["GET", "/tax-summary?taxYear=2025-26"],
+  ["GET", "/tax-summary?taxYear=2026-27"],
+  ["GET", "/mileage-summary?taxYear=2025-26"],
+  ["GET", "/mileage-summary?taxYear=2026-27"],
+  ["GET", "/legacy/self-assessment/2025-26"],
+  ["GET", "/legacy/self-assessment/2026-27"],
+  ["POST", "/assistant", "How much profit have I made this tax year?"],
+  ["POST", "/assistant", "What did I spend last month?"],
+  ["POST", "/assistant", "How much tax should I set aside?"],
+  ["POST", "/assistant", "How many miles have I done this year?"],
+  ["POST", "/assistant", "Which invoices are unpaid?"],
+  ["POST", "/assistant", "What is my income for 2025-26?"]
+]

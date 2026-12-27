@@ -18,13 +18,19 @@ Write a concise baseline audit for significant feature work. Never include API k
 - Preserve existing files, pages, authentication, functionality, accounts and financial records.
 - Do not rebuild the application or reset, delete or replace its database.
 - Do not change authentication or introduce breaking changes without a reviewed migration strategy.
-- Before significant modifications, create and verify a recoverable Replit checkpoint or backup.
+- Before significant modifications, create and verify a recoverable Replit checkpoint for the code, and a database and file backup as in `docs/BACKUP_AND_RESTORE.md` for the Supabase data.
 - Plan validation and rollback before any data migration or destructive change. If a safe recovery point cannot be created, stop before that operation and explain the limitation.
 - Keep credentials out of source code, frontend bundles, logs and documentation.
 
 ## Shared-platform migration
 
-The target is one accounting platform with shared web/mobile data, but the current web PostgreSQL store and mobile Firebase store are separate. Do not merge them immediately. First inventory both schemas and records, map duplicate or conflicting data, select and document a target architecture, and prepare backups, validation and rollback procedures. Do not claim synchronization until cross-platform writes and reads have been tested.
+Done in stages 0–11: web and mobile now share one Supabase backend (see `docs/FEATURE_PARITY.md`). The same rules apply to any future move of data between stores:
+- inventory both sides;
+- map duplicate or conflicting records;
+- prepare backups (`docs/BACKUP_AND_RESTORE.md`), validation and rollback;
+- get approval before moving anything.
+
+Do not claim synchronisation until cross-platform writes and reads have been tested.
 
 ## Financial-record safeguards
 

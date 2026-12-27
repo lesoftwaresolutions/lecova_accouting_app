@@ -1,0 +1,680 @@
+# PROJECT MASTER PROMPT – LECOVA
+## A Professional UK Accounting Platform by LE Software Solutions
+
+Act as a senior software architect, React Native and Expo developer, Firebase specialist, SaaS product designer and UK accounting software engineer.
+
+I want to build a new accounting software product called **LECOVA**, owned and developed by LE Software Solutions.
+
+Company website:
+https://www.lesoftwaresolutions.com/
+
+Existing product website:
+https://www.lehrs.co.uk/
+
+LECOVA must follow the same product-brand strategy as LEHR: a distinctive standalone software product belonging to LE Software Solutions.
+
+Official product branding:
+
+Product name: LECOVA
+
+Parent company: LE Software Solutions
+
+Product category: Accounting & Financial Management Software
+
+Main tagline: Clear accounts. Confident business.
+
+Supporting tagline: Smart accounting for the businesses that keep Britain moving.
+
+Target market: UK sole traders, freelancers, small businesses and growing companies.
+
+IMPORTANT: I have only ONE free Replit project. I already have an older accounting application in this Replit project, which I want to replace with LECOVA.
+
+Do not create another Replit project.
+
+Do not purchase additional subscriptions.
+
+Do not waste development credits.
+
+Use my existing Replit workspace efficiently.
+
+---
+
+# 1. FIRST: INSPECT AND REPLACE MY EXISTING PROJECT
+
+Before making changes:
+
+1. Inspect the existing browser-based accounting application.
+2. Identify its framework and current project structure.
+3. Identify useful invoice calculations, expense logic, database structures and other reusable business functionality.
+4. Back up the existing source code.
+5. Preserve existing database records and Firebase configurations.
+6. Explain which parts will be reused and which will be replaced.
+
+After creating the backup, rebuild the project as LECOVA.
+
+Do not permanently delete the backup.
+
+Do not delete existing customer or financial data.
+
+Do not create a second Replit project.
+
+---
+
+# 2. BRAND IDENTITY – LECOVA
+
+Create a premium software identity.
+
+Use:
+
+- Brand name: LECOVA
+- Parent brand: LE Software Solutions
+- Main colour: Deep emerald green.
+- Secondary colour: Dark navy.
+- Background: White and soft grey.
+- Accent: Muted green.
+- Typography: Modern, clean and professional.
+
+Create:
+
+- LECOVA wordmark.
+- Application icon.
+- Website logo.
+- App splash screen.
+- Favicon.
+- Brand colour system.
+- Reusable design components.
+
+The branding should be minimal, distinctive and professional.
+
+Avoid copying Xero, QuickBooks, FreeAgent or other existing brands.
+
+Use LEHR as a reference for the parent company's short standalone product-brand approach, not as a design to copy.
+
+---
+
+# 3. ONE REPLIT PROJECT – COMPLETE ARCHITECTURE
+
+Keep the website, mobile application and shared business logic inside my existing Replit workspace.
+
+Recommended architecture:
+
+LECOVA/
+  apps/
+    mobile/
+      app/
+      components/
+      screens/
+      services/
+      assets/
+
+    website/
+      src/
+      components/
+      pages/
+      public/
+
+  packages/
+    shared/
+      accounting/
+      calculations/
+      validation/
+      types/
+
+  firebase/
+    firestore.rules
+    firestore.indexes.json
+
+  documentation/
+    setup.md
+    deployment.md
+    database.md
+
+  README.md
+
+Use suitable lightweight frameworks.
+
+Mobile application:
+React Native + Expo + TypeScript + Expo Router.
+
+Marketing website:
+React + TypeScript + a lightweight web framework.
+
+Backend:
+Firebase Authentication and Cloud Firestore.
+
+Do not create separate Replit projects.
+
+Create appropriate root scripts so the website and mobile development workflows can be started independently from the same workspace.
+
+---
+
+# 4. LECOVA MOBILE APPLICATION
+
+Build a genuine native React Native application for:
+
+- Android.
+- iPhone.
+
+Technology:
+
+- React Native.
+- Expo.
+- TypeScript.
+- Expo Router.
+- Firebase Authentication.
+- Cloud Firestore.
+- Expo Camera.
+- Expo Image Picker.
+- React Hook Form.
+- Zod.
+- Lucide React Native.
+
+The app must not simply be a website displayed inside a mobile WebView.
+
+## Main navigation
+
+Create five navigation tabs:
+
+1. Dashboard.
+2. Invoices.
+3. Expenses.
+4. Reports.
+5. More.
+
+More should contain:
+
+- Customers.
+- Suppliers.
+- Products and services.
+- Transactions.
+- VAT settings.
+- Business profile.
+- User management.
+- Settings.
+- Help.
+- Logout.
+
+## Dashboard
+
+Display:
+
+- Total income.
+- Total expenses.
+- Net profit.
+- Outstanding invoices.
+- Overdue invoices.
+- Paid invoices.
+- Monthly revenue.
+- Monthly expenditure.
+- Cash flow.
+- Recent transactions.
+
+Add professional charts and date filters.
+
+Use genuine database information, not permanent sample financial figures.
+
+## Invoice management
+
+Implement:
+
+- Create invoices.
+- Edit invoices.
+- Delete draft invoices.
+- Invoice numbering.
+- Customer selection.
+- Invoice dates.
+- Due dates.
+- Itemised services.
+- Quantity.
+- Unit price.
+- Discounts.
+- VAT.
+- Subtotal.
+- Total.
+- Partial payments.
+- Outstanding balances.
+- Payment tracking.
+- PDF generation.
+- Invoice sharing.
+
+Generate professional invoices containing the LECOVA customer's business branding where appropriate, supplier details, payment information and VAT breakdown.
+
+## Expense management
+
+Implement:
+
+- Add expenses.
+- Edit expenses.
+- Expense categories.
+- Supplier details.
+- Receipt attachments.
+- Payment methods.
+- Notes.
+- Date filters.
+- Expense summaries.
+
+## Receipt scanning
+
+Build mobile camera functionality.
+
+Users must be able to:
+
+1. Photograph receipts.
+2. Select existing images.
+3. Preview documents.
+4. Enter extracted details.
+5. Correct information.
+6. Save confirmed expenses.
+
+Prepare an OCR integration architecture.
+
+Do not claim automatic OCR is working until a real OCR service has been configured and tested.
+
+## Customers and suppliers
+
+Provide complete customer and supplier management.
+
+Include contact details, addresses, invoice history, expense history and balances.
+
+## Reports
+
+Build:
+
+- Profit and loss.
+- Income reports.
+- Expense reports.
+- VAT summaries.
+- Outstanding invoices.
+- Overdue invoices.
+- Customer balances.
+- Monthly reports.
+
+Support PDF and CSV exports where practical.
+
+---
+
+# 5. ACCOUNTING AND UK REQUIREMENTS
+
+Design the accounting foundation for UK small businesses.
+
+Include:
+
+- GBP currency.
+- Configurable VAT rates.
+- VAT-inclusive and VAT-exclusive calculations.
+- Accurate decimal arithmetic.
+- Invoice payment tracking.
+- Audit history.
+- Financial transaction records.
+- Double-entry bookkeeping architecture.
+- Business financial year settings.
+- Future Making Tax Digital integration readiness.
+
+Do not claim HMRC approval or MTD compliance until all applicable requirements have actually been fulfilled.
+
+Keep accounting calculations in reusable shared modules.
+
+---
+
+# 6. FIREBASE BACKEND
+
+Use Firebase, not Supabase.
+
+Implement:
+
+- Firebase Authentication.
+- Email/password registration.
+- Login.
+- Forgot password.
+- Email verification.
+- Cloud Firestore.
+- Business profiles.
+- Customer records.
+- Supplier records.
+- Invoices.
+- Expenses.
+- Transactions.
+- Payment records.
+- Audit logs.
+
+Support multiple businesses with separate financial records.
+
+Implement secure Firestore rules and role-based access.
+
+Never expose private administrator credentials.
+
+Use Firebase Spark wherever possible.
+
+Do not activate paid Firebase services without my permission.
+
+Explain any features that require Blaze billing.
+
+Use private document storage only.
+
+---
+
+# 7. LECOVA MARKETING WEBSITE
+
+Build a separate public-facing website inside the SAME Replit project.
+
+The website must promote LECOVA as a software product developed by LE Software Solutions.
+
+Use the following positioning:
+
+"LECOVA – Clear accounts. Confident business."
+
+Subtitle:
+
+"Simple, smart accounting software that helps UK small businesses manage invoices, expenses and finances from anywhere."
+
+## Homepage
+
+Create:
+
+- Professional hero section.
+- LECOVA logo.
+- Accounting mobile application mockups.
+- Main feature highlights.
+- Benefits for UK businesses.
+- Receipt scanning preview.
+- Invoice management preview.
+- Financial dashboard preview.
+- Customer testimonials section, only when genuine testimonials are available.
+- Call-to-action buttons.
+
+## Features page
+
+Explain:
+
+- Invoice management.
+- Expense management.
+- Receipt scanning.
+- Customer management.
+- Supplier management.
+- Financial reporting.
+- VAT summaries.
+- Business dashboard.
+- Secure accounts.
+- Mobile access.
+
+Clearly distinguish available features from planned features.
+
+## Pricing page
+
+Initially display:
+
+FREE – BETA
+
+- Basic invoicing.
+- Customer management.
+- Expense management.
+- Basic dashboard.
+- Basic reports.
+
+PREMIUM – COMING SOON
+
+- Advanced reporting.
+- Advanced scanning.
+- Additional business features.
+- Future integrations.
+
+Do not implement subscriptions or payments yet.
+
+## Download page
+
+Create a dedicated download page.
+
+Android:
+
+- Google Play badge.
+- Download button.
+- App screenshots.
+- Installation information.
+
+iPhone:
+
+- Apple App Store badge.
+- Download button.
+- App screenshots.
+- Installation information.
+
+I have not yet purchased developer accounts.
+
+Therefore, show:
+
+"Coming Soon – Android"
+
+"Coming Soon – iPhone"
+
+Keep both download links disabled until real store URLs are supplied.
+
+Also include an Expo Go testing section for early beta users.
+
+## About page
+
+Explain that LECOVA is developed by LE Software Solutions for UK small businesses.
+
+Include a link to the parent company:
+
+https://www.lesoftwaresolutions.com/
+
+## Contact page
+
+Create a contact form with:
+
+- Name.
+- Email.
+- Subject.
+- Message.
+
+Do not claim emails have been sent without an actual email service.
+
+## FAQ
+
+Include questions about:
+
+- Features.
+- Pricing.
+- Android.
+- iPhone.
+- Receipt scanning.
+- Invoicing.
+- Data security.
+- Beta access.
+- Future availability.
+
+## Website footer
+
+Display:
+
+LECOVA is a product developed by LE Software Solutions.
+
+Include:
+
+- Home.
+- Features.
+- Pricing.
+- Download.
+- About.
+- Contact.
+- Privacy Policy.
+- Terms and Conditions.
+- Parent company link.
+
+---
+
+# 8. WEBSITE DESIGN REQUIREMENTS
+
+The website should look like an established professional UK SaaS accounting brand.
+
+Use:
+
+- Premium modern design.
+- Emerald green and navy.
+- Responsive layouts.
+- Professional typography.
+- Modern product mockups.
+- Consistent buttons and cards.
+- SEO-friendly metadata.
+- Fast-loading images.
+- Mobile-friendly navigation.
+
+Do not make the website look like a generic AI-generated template.
+
+---
+
+# 9. FREE DEVELOPMENT AND TESTING
+
+I only have the free Replit plan.
+
+My priority is to finish the product without purchasing additional subscriptions.
+
+Use:
+
+- Existing Replit workspace.
+- Expo Go.
+- Firebase Spark.
+- GitHub free account for backups.
+- Free development tools.
+- Local development wherever possible.
+
+Prepare:
+
+- app.json or app.config.ts.
+- eas.json.
+- Android package identifier placeholder.
+- iOS bundle identifier placeholder.
+- App icon.
+- Splash screen.
+- Camera permissions.
+- Image permissions.
+
+Allow testing on Android and iPhone using Expo Go where supported.
+
+Do not start paid cloud builds without asking.
+
+Do not deploy the website publicly until I approve it.
+
+Explain any Replit usage limits or paid requirements before taking actions that could incur charges.
+
+---
+
+# 10. SECURITY AND DATA PROTECTION
+
+This application handles business financial information.
+
+Implement:
+
+- Authentication.
+- Firestore Security Rules.
+- Business data isolation.
+- Protected navigation.
+- Secure document access.
+- Input validation.
+- Audit logs.
+- Appropriate data retention.
+- Account deletion functionality.
+- Backup and export planning.
+
+Do not store real passwords manually.
+
+Do not make financial documents publicly accessible.
+
+---
+
+# 11. DEVELOPMENT PHASES
+
+Build progressively.
+
+PHASE 1 – Existing project inspection and backup.
+
+PHASE 2 – LECOVA branding and website.
+
+PHASE 3 – React Native application foundation.
+
+PHASE 4 – Firebase authentication and business onboarding.
+
+PHASE 5 – Dashboard, invoices, customers and expenses.
+
+PHASE 6 – Receipt scanning and PDF generation.
+
+PHASE 7 – Financial reports and accounting foundations.
+
+PHASE 8 – Security and testing.
+
+PHASE 9 – Android and iOS build preparation.
+
+PHASE 10 – Public website and app-store launch preparation.
+
+Keep the application working after each phase.
+
+Do not generate everything in one massive operation.
+
+---
+
+# 12. STRICT REPLIT INSTRUCTIONS
+
+I am using one free Replit project.
+
+You must:
+
+1. Reuse the current project.
+2. Back up the existing application.
+3. Never create another Replit project.
+4. Avoid unnecessary package installations.
+5. Avoid paid APIs.
+6. Avoid unnecessary AI operations.
+7. Preserve existing useful accounting logic.
+8. Build in small phases.
+9. Fix errors before moving forward.
+10. Never invent working features.
+11. Never use permanent fake financial data.
+12. Never delete existing financial records.
+13. Keep the website and mobile application in the same workspace.
+14. Explain any operation that may cost money.
+
+# 13. FIRST ACTION
+
+Start by inspecting my existing Replit application.
+
+Before modifying it, tell me:
+
+- Its current framework.
+- Its current project structure.
+- What can be reused.
+- How you will back it up.
+- How you will build the new website.
+- How you will build the React Native app.
+- Whether the one-project architecture works within my current Replit environment.
+- Which features require paid services.
+
+After the backup, begin the rebuild.
+
+Start with the LECOVA brand identity and marketing website, followed by the mobile application foundation.
+
+Do not proceed to the next major phase until the current phase is working.
+
+# FINAL OBJECTIVE
+
+Create LECOVA, a professional UK accounting software product by LE Software Solutions.
+
+The finished project must include:
+
+- LECOVA professional brand.
+- Responsive marketing website.
+- React Native Android application.
+- React Native iPhone application.
+- Firebase authentication.
+- Cloud database.
+- Invoice management.
+- Expense management.
+- Receipt scanning.
+- Customer and supplier management.
+- Financial reports.
+- Future-ready app builds.
+- Google Play download section.
+- Apple App Store download section.
+
+I want to complete development and testing first, then purchase the necessary publishing accounts and launch LECOVA publicly.
+
+Make the best possible use of my existing single free Replit project.

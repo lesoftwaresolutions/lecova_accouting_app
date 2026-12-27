@@ -1,0 +1,2697 @@
+{
+ "note": "Answers of the API server's engine for the dummy parity rows, recorded on capturedOn before the API server was removed (stage 11). Cases in dateDependent change with today's date (found by moving the engine's clock from -300 to +1200 days) or list records whose ids are new on every reset, so they are compared by shape (keys and value types) only. All other answers must match exactly.",
+ "capturedOn": "2026-12-27",
+ "dateDependent": [
+  "/assistant How many miles have I done this year?",
+  "/assistant How much profit have I made this tax year?",
+  "/assistant How much tax should I set aside?",
+  "/assistant What did I spend last month?",
+  "/assistant Which invoices are unpaid?",
+  "/cash-flow",
+  "/dashboard",
+  "/legacy/dashboard",
+  "/profit-and-loss"
+ ],
+ "answers": {
+  "aaaaaaaa-0000-4000-8000-000000000001 /dashboard": {
+   "taxYear": "2026-27",
+   "periodStart": "2026-04-06",
+   "periodEnd": "2027-04-05",
+   "income": 62048.39,
+   "expenses": 89672.22,
+   "profit": -28442.51,
+   "mileageMiles": 7145.4,
+   "mileageClaimEstimate": 818.68,
+   "outstandingInvoices": {
+    "count": 0,
+    "total": 0,
+    "overdueCount": 0,
+    "overdueTotal": 0
+   },
+   "platform": {
+    "gross": 11882.87,
+    "tips": 660.84,
+    "fees": 503.86,
+    "payouts": 12326.33
+   },
+   "pendingReview": {
+    "documents": 0,
+    "importRows": 0
+   },
+   "vatThreshold": {
+    "rolling12MonthTurnover": 80164,
+    "threshold": 90000,
+    "percent": 89
+   },
+   "filingDeadline": "2028-01-31",
+   "recent": [
+    {
+     "id": "ef26795c-fe57-470a-9f41-ef57e23d9f9c",
+     "kind": "expense",
+     "date": "2026-12-20",
+     "description": "Dummy item 1",
+     "category": "Vehicle repairs and servicing",
+     "amount": 298.18,
+     "netAmount": null,
+     "vatAmount": null,
+     "vatRate": null,
+     "allowable": true,
+     "businessUsePercent": 100,
+     "paymentMethod": "card",
+     "source": null,
+     "notes": null,
+     "contactId": null,
+     "vehicleId": null,
+     "documentId": null,
+     "invoiceId": null,
+     "taxYear": "2026-27",
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "createdAt": "2026-12-27T10:36:52.095Z"
+    },
+    {
+     "id": "cc63042d-84de-4d87-b208-fcd88a599cc2",
+     "kind": "expense",
+     "date": "2026-12-20",
+     "description": "Dummy item 661",
+     "category": "Vehicle repairs and servicing",
+     "amount": 40.09,
+     "netAmount": null,
+     "vatAmount": null,
+     "vatRate": null,
+     "allowable": true,
+     "businessUsePercent": 100,
+     "paymentMethod": "card",
+     "source": null,
+     "notes": null,
+     "contactId": null,
+     "vehicleId": null,
+     "documentId": null,
+     "invoiceId": null,
+     "taxYear": "2026-27",
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "createdAt": "2026-12-27T10:36:52.095Z"
+    },
+    {
+     "id": "57258c2b-627c-44d2-b873-668a068a8d73",
+     "kind": "expense",
+     "date": "2026-12-20",
+     "description": "Dummy item 1321",
+     "category": "Vehicle repairs and servicing",
+     "amount": 11.88,
+     "netAmount": null,
+     "vatAmount": null,
+     "vatRate": null,
+     "allowable": true,
+     "businessUsePercent": 100,
+     "paymentMethod": "card",
+     "source": null,
+     "notes": null,
+     "contactId": null,
+     "vehicleId": null,
+     "documentId": null,
+     "invoiceId": null,
+     "taxYear": "2026-27",
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "createdAt": "2026-12-27T10:36:52.095Z"
+    },
+    {
+     "id": "f672527b-29e4-46d7-bade-0a292bea5941",
+     "kind": "expense",
+     "date": "2026-12-19",
+     "description": "Dummy item 1322",
+     "category": "Phone, internet & office costs",
+     "amount": 82.56,
+     "netAmount": null,
+     "vatAmount": null,
+     "vatRate": null,
+     "allowable": true,
+     "businessUsePercent": 100,
+     "paymentMethod": "card",
+     "source": null,
+     "notes": null,
+     "contactId": null,
+     "vehicleId": null,
+     "documentId": null,
+     "invoiceId": null,
+     "taxYear": "2026-27",
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "createdAt": "2026-12-27T10:36:52.095Z"
+    },
+    {
+     "id": "b0bcba70-a523-4f91-b1ab-dd2fccfbf9e2",
+     "kind": "expense",
+     "date": "2026-12-19",
+     "description": "Dummy item 662",
+     "category": "Phone, internet & office costs",
+     "amount": 391.84,
+     "netAmount": null,
+     "vatAmount": null,
+     "vatRate": null,
+     "allowable": true,
+     "businessUsePercent": 100,
+     "paymentMethod": "card",
+     "source": null,
+     "notes": null,
+     "contactId": null,
+     "vehicleId": null,
+     "documentId": null,
+     "invoiceId": null,
+     "taxYear": "2026-27",
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "createdAt": "2026-12-27T10:36:52.095Z"
+    },
+    {
+     "id": "3e7c86ab-317c-4259-bc51-82d64fa2fa70",
+     "kind": "expense",
+     "date": "2026-12-19",
+     "description": "Dummy item 2",
+     "category": "Phone, internet & office costs",
+     "amount": 145.99,
+     "netAmount": null,
+     "vatAmount": null,
+     "vatRate": null,
+     "allowable": true,
+     "businessUsePercent": 100,
+     "paymentMethod": "card",
+     "source": null,
+     "notes": null,
+     "contactId": null,
+     "vehicleId": null,
+     "documentId": null,
+     "invoiceId": null,
+     "taxYear": "2026-27",
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "createdAt": "2026-12-27T10:36:52.095Z"
+    }
+   ],
+   "businessType": "sole_trader"
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /legacy/dashboard": {
+   "taxYear": "2026-27",
+   "turnover": 62048.39,
+   "expenses": 90490.9,
+   "profit": -28442.51,
+   "deadlineDays": 400,
+   "mileageMiles": 7145.4,
+   "mileageClaim": 818.68,
+   "vatProgress": 89,
+   "recentActivity": [
+    {
+     "id": "ef26795c-fe57-470a-9f41-ef57e23d9f9c",
+     "label": "Dummy item 1",
+     "detail": "Vehicle repairs and servicing",
+     "date": "2026-12-20",
+     "amount": 298.18,
+     "kind": "expense"
+    },
+    {
+     "id": "cc63042d-84de-4d87-b208-fcd88a599cc2",
+     "label": "Dummy item 661",
+     "detail": "Vehicle repairs and servicing",
+     "date": "2026-12-20",
+     "amount": 40.09,
+     "kind": "expense"
+    },
+    {
+     "id": "57258c2b-627c-44d2-b873-668a068a8d73",
+     "label": "Dummy item 1321",
+     "detail": "Vehicle repairs and servicing",
+     "date": "2026-12-20",
+     "amount": 11.88,
+     "kind": "expense"
+    },
+    {
+     "id": "f672527b-29e4-46d7-bade-0a292bea5941",
+     "label": "Dummy item 1322",
+     "detail": "Phone, internet & office costs",
+     "date": "2026-12-19",
+     "amount": 82.56,
+     "kind": "expense"
+    },
+    {
+     "id": "b0bcba70-a523-4f91-b1ab-dd2fccfbf9e2",
+     "label": "Dummy item 662",
+     "detail": "Phone, internet & office costs",
+     "date": "2026-12-19",
+     "amount": 391.84,
+     "kind": "expense"
+    }
+   ]
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /profit-and-loss": {
+   "from": "2026-04-06",
+   "to": "2027-04-05",
+   "income": [
+    {
+     "label": "Delivery income",
+     "amount": 25041.34
+    },
+    {
+     "label": "Tips",
+     "amount": 24176.86
+    },
+    {
+     "label": "Platform earnings (gross)",
+     "amount": 11882.87
+    },
+    {
+     "label": "Platform tips",
+     "amount": 660.84
+    },
+    {
+     "label": "Platform bonuses",
+     "amount": 285.49
+    },
+    {
+     "label": "Platform adjustments",
+     "amount": 0.99
+    }
+   ],
+   "totalIncome": 62048.39,
+   "expenses": [
+    {
+     "label": "Travel",
+     "amount": 10394.73,
+     "group": "Car, van and travel expenses"
+    },
+    {
+     "label": "Equipment and delivery gear",
+     "amount": 9989.03,
+     "group": "Other allowable business expenses"
+    },
+    {
+     "label": "Platform fees and commissions",
+     "amount": 9432.33,
+     "group": "Bank, credit card and other financial charges"
+    },
+    {
+     "label": "Subscriptions and software",
+     "amount": 9412.99,
+     "group": "Other allowable business expenses"
+    },
+    {
+     "label": "Vehicle repairs and servicing",
+     "amount": 8816.92,
+     "group": "Car, van and travel expenses"
+    },
+    {
+     "label": "Personal / not business",
+     "amount": 8626.85,
+     "group": "Not business"
+    },
+    {
+     "label": "Phone, internet & office costs",
+     "amount": 8428.1,
+     "group": "Phone, fax, stationery and other office costs"
+    },
+    {
+     "label": "Vehicle fuel and charging",
+     "amount": 8336.38,
+     "group": "Car, van and travel expenses"
+    },
+    {
+     "label": "Accountancy and legal fees",
+     "amount": 8141.76,
+     "group": "Accountancy, legal and other professional fees"
+    },
+    {
+     "label": "Business entertainment",
+     "amount": 8093.13,
+     "group": "Advertising and business entertainment costs"
+    }
+   ],
+   "totalAllowableExpenses": 89672.22,
+   "disallowedExpenses": 5630.75,
+   "mileageClaimEstimate": 818.68,
+   "netProfit": -28442.51,
+   "basis": "Cash basis, from confirmed records only",
+   "notes": [
+    "The mileage claim is an estimate using HMRC simplified rates for each vehicle type and tax year. See the mileage report for the calculation."
+   ]
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /profit-and-loss?taxYear=2025-26": {
+   "from": "2025-04-06",
+   "to": "2026-04-05",
+   "income": [
+    {
+     "label": "Tips",
+     "amount": 24598.6
+    },
+    {
+     "label": "Delivery income",
+     "amount": 23748.59
+    },
+    {
+     "label": "Platform earnings (gross)",
+     "amount": 18324.67
+    },
+    {
+     "label": "Platform tips",
+     "amount": 1107.34
+    },
+    {
+     "label": "Platform bonuses",
+     "amount": 549.63
+    },
+    {
+     "label": "Sales",
+     "amount": 412.5
+    },
+    {
+     "label": "Platform adjustments",
+     "amount": -0.01
+    }
+   ],
+   "totalIncome": 68741.32,
+   "expenses": [
+    {
+     "label": "Phone, internet & office costs",
+     "amount": 10284.58,
+     "group": "Phone, fax, stationery and other office costs"
+    },
+    {
+     "label": "Equipment and delivery gear",
+     "amount": 10277.39,
+     "group": "Other allowable business expenses"
+    },
+    {
+     "label": "Business entertainment",
+     "amount": 10224.15,
+     "group": "Advertising and business entertainment costs"
+    },
+    {
+     "label": "Vehicle fuel and charging",
+     "amount": 10107.54,
+     "group": "Car, van and travel expenses"
+    },
+    {
+     "label": "Platform fees and commissions",
+     "amount": 9814.57,
+     "group": "Bank, credit card and other financial charges"
+    },
+    {
+     "label": "Accountancy and legal fees",
+     "amount": 9300.85,
+     "group": "Accountancy, legal and other professional fees"
+    },
+    {
+     "label": "Vehicle repairs and servicing",
+     "amount": 8975.06,
+     "group": "Car, van and travel expenses"
+    },
+    {
+     "label": "Personal / not business",
+     "amount": 8645.92,
+     "group": "Not business"
+    },
+    {
+     "label": "Travel",
+     "amount": 8058.46,
+     "group": "Car, van and travel expenses"
+    },
+    {
+     "label": "Subscriptions and software",
+     "amount": 6995.16,
+     "group": "Other allowable business expenses"
+    },
+    {
+     "label": "Equipment",
+     "amount": 19.99,
+     "group": "Other allowable business expenses"
+    }
+   ],
+   "totalAllowableExpenses": 92703.67,
+   "disallowedExpenses": 5733.54,
+   "mileageClaimEstimate": 1228.64,
+   "netProfit": -25190.99,
+   "basis": "Cash basis, from confirmed records only",
+   "notes": [
+    "The mileage claim is an estimate using HMRC simplified rates for each vehicle type and tax year. See the mileage report for the calculation."
+   ]
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /profit-and-loss?taxYear=2026-27": {
+   "from": "2026-04-06",
+   "to": "2027-04-05",
+   "income": [
+    {
+     "label": "Delivery income",
+     "amount": 25041.34
+    },
+    {
+     "label": "Tips",
+     "amount": 24176.86
+    },
+    {
+     "label": "Platform earnings (gross)",
+     "amount": 11882.87
+    },
+    {
+     "label": "Platform tips",
+     "amount": 660.84
+    },
+    {
+     "label": "Platform bonuses",
+     "amount": 285.49
+    },
+    {
+     "label": "Platform adjustments",
+     "amount": 0.99
+    }
+   ],
+   "totalIncome": 62048.39,
+   "expenses": [
+    {
+     "label": "Travel",
+     "amount": 10394.73,
+     "group": "Car, van and travel expenses"
+    },
+    {
+     "label": "Equipment and delivery gear",
+     "amount": 9989.03,
+     "group": "Other allowable business expenses"
+    },
+    {
+     "label": "Platform fees and commissions",
+     "amount": 9432.33,
+     "group": "Bank, credit card and other financial charges"
+    },
+    {
+     "label": "Subscriptions and software",
+     "amount": 9412.99,
+     "group": "Other allowable business expenses"
+    },
+    {
+     "label": "Vehicle repairs and servicing",
+     "amount": 8816.92,
+     "group": "Car, van and travel expenses"
+    },
+    {
+     "label": "Personal / not business",
+     "amount": 8626.85,
+     "group": "Not business"
+    },
+    {
+     "label": "Phone, internet & office costs",
+     "amount": 8428.1,
+     "group": "Phone, fax, stationery and other office costs"
+    },
+    {
+     "label": "Vehicle fuel and charging",
+     "amount": 8336.38,
+     "group": "Car, van and travel expenses"
+    },
+    {
+     "label": "Accountancy and legal fees",
+     "amount": 8141.76,
+     "group": "Accountancy, legal and other professional fees"
+    },
+    {
+     "label": "Business entertainment",
+     "amount": 8093.13,
+     "group": "Advertising and business entertainment costs"
+    }
+   ],
+   "totalAllowableExpenses": 89672.22,
+   "disallowedExpenses": 5630.75,
+   "mileageClaimEstimate": 818.68,
+   "netProfit": -28442.51,
+   "basis": "Cash basis, from confirmed records only",
+   "notes": [
+    "The mileage claim is an estimate using HMRC simplified rates for each vehicle type and tax year. See the mileage report for the calculation."
+   ]
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /profit-and-loss?from=2025-06-01&to=2026-02-15": {
+   "from": "2025-06-01",
+   "to": "2026-02-15",
+   "income": [
+    {
+     "label": "Tips",
+     "amount": 18103.42
+    },
+    {
+     "label": "Delivery income",
+     "amount": 17274.59
+    },
+    {
+     "label": "Platform earnings (gross)",
+     "amount": 13217.65
+    },
+    {
+     "label": "Platform tips",
+     "amount": 837.56
+    },
+    {
+     "label": "Sales",
+     "amount": 412.5
+    },
+    {
+     "label": "Platform bonuses",
+     "amount": 384.87
+    },
+    {
+     "label": "Platform adjustments",
+     "amount": -1.06
+    }
+   ],
+   "totalIncome": 50229.53,
+   "expenses": [
+    {
+     "label": "Equipment and delivery gear",
+     "amount": 7588.15,
+     "group": "Other allowable business expenses"
+    },
+    {
+     "label": "Business entertainment",
+     "amount": 7394.06,
+     "group": "Advertising and business entertainment costs"
+    },
+    {
+     "label": "Phone, internet & office costs",
+     "amount": 7291.41,
+     "group": "Phone, fax, stationery and other office costs"
+    },
+    {
+     "label": "Vehicle fuel and charging",
+     "amount": 7057.06,
+     "group": "Car, van and travel expenses"
+    },
+    {
+     "label": "Accountancy and legal fees",
+     "amount": 6925.37,
+     "group": "Accountancy, legal and other professional fees"
+    },
+    {
+     "label": "Platform fees and commissions",
+     "amount": 6532.76,
+     "group": "Bank, credit card and other financial charges"
+    },
+    {
+     "label": "Vehicle repairs and servicing",
+     "amount": 6319.12,
+     "group": "Car, van and travel expenses"
+    },
+    {
+     "label": "Travel",
+     "amount": 5921.06,
+     "group": "Car, van and travel expenses"
+    },
+    {
+     "label": "Personal / not business",
+     "amount": 5596.19,
+     "group": "Not business"
+    },
+    {
+     "label": "Subscriptions and software",
+     "amount": 4686.17,
+     "group": "Other allowable business expenses"
+    },
+    {
+     "label": "Equipment",
+     "amount": 19.99,
+     "group": "Other allowable business expenses"
+    }
+   ],
+   "totalAllowableExpenses": 65331.34,
+   "disallowedExpenses": 3872.29,
+   "mileageClaimEstimate": 871.97,
+   "netProfit": -15973.78,
+   "basis": "Cash basis, from confirmed records only",
+   "notes": [
+    "The mileage claim is an estimate using HMRC simplified rates for each vehicle type and tax year. See the mileage report for the calculation."
+   ]
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /cash-flow": {
+   "from": "2026-04-06",
+   "to": "2027-04-05",
+   "months": [
+    {
+     "month": "2026-04",
+     "moneyIn": 4495.14,
+     "moneyOut": 7270.42,
+     "net": -2775.28
+    },
+    {
+     "month": "2026-05",
+     "moneyIn": 6261.79,
+     "moneyOut": 7912.07,
+     "net": -1650.28
+    },
+    {
+     "month": "2026-06",
+     "moneyIn": 5903.68,
+     "moneyOut": 8055.63,
+     "net": -2151.95
+    },
+    {
+     "month": "2026-07",
+     "moneyIn": 8294.26,
+     "moneyOut": 13753,
+     "net": -5458.74
+    },
+    {
+     "month": "2026-08",
+     "moneyIn": 7487.02,
+     "moneyOut": 13175.69,
+     "net": -5688.67
+    },
+    {
+     "month": "2026-09",
+     "moneyIn": 9391.03,
+     "moneyOut": 12694.65,
+     "net": -3303.62
+    },
+    {
+     "month": "2026-10",
+     "moneyIn": 6849.3,
+     "moneyOut": 12520.64,
+     "net": -5671.34
+    },
+    {
+     "month": "2026-11",
+     "moneyIn": 8002.6,
+     "moneyOut": 12180.02,
+     "net": -4177.42
+    },
+    {
+     "month": "2026-12",
+     "moneyIn": 4859.71,
+     "moneyOut": 7236.99,
+     "net": -2377.28
+    },
+    {
+     "month": "2027-01",
+     "moneyIn": 0,
+     "moneyOut": 0,
+     "net": 0
+    },
+    {
+     "month": "2027-02",
+     "moneyIn": 0,
+     "moneyOut": 0,
+     "net": 0
+    },
+    {
+     "month": "2027-03",
+     "moneyIn": 0,
+     "moneyOut": 0,
+     "net": 0
+    },
+    {
+     "month": "2027-04",
+     "moneyIn": 0,
+     "moneyOut": 0,
+     "net": 0
+    }
+   ],
+   "totalIn": 61544.53,
+   "totalOut": 94799.11,
+   "net": -33254.58,
+   "notes": [
+    "Cash flow shows money actually moving in and out on the dates recorded, including private or non-business items.",
+    "34 platform payout(s) are not matched to a bank deposit and are counted on their payout date."
+   ]
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /cash-flow?taxYear=2025-26": {
+   "from": "2025-04-06",
+   "to": "2026-04-05",
+   "months": [
+    {
+     "month": "2025-04",
+     "moneyIn": 5375.76,
+     "moneyOut": 5731.69,
+     "net": -355.93
+    },
+    {
+     "month": "2025-05",
+     "moneyIn": 4997.25,
+     "moneyOut": 9040.96,
+     "net": -4043.71
+    },
+    {
+     "month": "2025-06",
+     "moneyIn": 6070.15,
+     "moneyOut": 7452.65,
+     "net": -1382.5
+    },
+    {
+     "month": "2025-07",
+     "moneyIn": 5457.54,
+     "moneyOut": 9155.55,
+     "net": -3698.01
+    },
+    {
+     "month": "2025-08",
+     "moneyIn": 6023.52,
+     "moneyOut": 7559.95,
+     "net": -1536.43
+    },
+    {
+     "month": "2025-09",
+     "moneyIn": 6137.18,
+     "moneyOut": 8440.64,
+     "net": -2303.46
+    },
+    {
+     "month": "2025-10",
+     "moneyIn": 6287.68,
+     "moneyOut": 8209.46,
+     "net": -1921.78
+    },
+    {
+     "month": "2025-11",
+     "moneyIn": 4877.27,
+     "moneyOut": 7707.21,
+     "net": -2829.94
+    },
+    {
+     "month": "2025-12",
+     "moneyIn": 5552.47,
+     "moneyOut": 8029.41,
+     "net": -2476.94
+    },
+    {
+     "month": "2026-01",
+     "moneyIn": 5912.68,
+     "moneyOut": 8700.83,
+     "net": -2788.15
+    },
+    {
+     "month": "2026-02",
+     "moneyIn": 5393.17,
+     "moneyOut": 7500.58,
+     "net": -2107.41
+    },
+    {
+     "month": "2026-03",
+     "moneyIn": 4687.55,
+     "moneyOut": 8442.2,
+     "net": -3754.65
+    },
+    {
+     "month": "2026-04",
+     "moneyIn": 1183.79,
+     "moneyOut": 1680.77,
+     "net": -496.98
+    }
+   ],
+   "totalIn": 67956.01,
+   "totalOut": 97651.9,
+   "net": -29695.89,
+   "notes": [
+    "Cash flow shows money actually moving in and out on the dates recorded, including private or non-business items.",
+    "53 platform payout(s) are not matched to a bank deposit and are counted on their payout date."
+   ]
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /cash-flow?from=2025-03-01&to=2026-12-31": {
+   "from": "2025-03-01",
+   "to": "2026-12-31",
+   "months": [
+    {
+     "month": "2025-03",
+     "moneyIn": 5213.35,
+     "moneyOut": 8287.67,
+     "net": -3074.32
+    },
+    {
+     "month": "2025-04",
+     "moneyIn": 6081.05,
+     "moneyOut": 6871.76,
+     "net": -790.71
+    },
+    {
+     "month": "2025-05",
+     "moneyIn": 4997.25,
+     "moneyOut": 9040.96,
+     "net": -4043.71
+    },
+    {
+     "month": "2025-06",
+     "moneyIn": 6070.15,
+     "moneyOut": 7452.65,
+     "net": -1382.5
+    },
+    {
+     "month": "2025-07",
+     "moneyIn": 5457.54,
+     "moneyOut": 9155.55,
+     "net": -3698.01
+    },
+    {
+     "month": "2025-08",
+     "moneyIn": 6023.52,
+     "moneyOut": 7559.95,
+     "net": -1536.43
+    },
+    {
+     "month": "2025-09",
+     "moneyIn": 6137.18,
+     "moneyOut": 8440.64,
+     "net": -2303.46
+    },
+    {
+     "month": "2025-10",
+     "moneyIn": 6287.68,
+     "moneyOut": 8209.46,
+     "net": -1921.78
+    },
+    {
+     "month": "2025-11",
+     "moneyIn": 4877.27,
+     "moneyOut": 7707.21,
+     "net": -2829.94
+    },
+    {
+     "month": "2025-12",
+     "moneyIn": 5552.47,
+     "moneyOut": 8029.41,
+     "net": -2476.94
+    },
+    {
+     "month": "2026-01",
+     "moneyIn": 5912.68,
+     "moneyOut": 8700.83,
+     "net": -2788.15
+    },
+    {
+     "month": "2026-02",
+     "moneyIn": 5393.17,
+     "moneyOut": 7500.58,
+     "net": -2107.41
+    },
+    {
+     "month": "2026-03",
+     "moneyIn": 4687.55,
+     "moneyOut": 8442.2,
+     "net": -3754.65
+    },
+    {
+     "month": "2026-04",
+     "moneyIn": 5678.93,
+     "moneyOut": 8951.19,
+     "net": -3272.26
+    },
+    {
+     "month": "2026-05",
+     "moneyIn": 6261.79,
+     "moneyOut": 7912.07,
+     "net": -1650.28
+    },
+    {
+     "month": "2026-06",
+     "moneyIn": 5903.68,
+     "moneyOut": 8055.63,
+     "net": -2151.95
+    },
+    {
+     "month": "2026-07",
+     "moneyIn": 8294.26,
+     "moneyOut": 13753,
+     "net": -5458.74
+    },
+    {
+     "month": "2026-08",
+     "moneyIn": 7487.02,
+     "moneyOut": 13175.69,
+     "net": -5688.67
+    },
+    {
+     "month": "2026-09",
+     "moneyIn": 9391.03,
+     "moneyOut": 12694.65,
+     "net": -3303.62
+    },
+    {
+     "month": "2026-10",
+     "moneyIn": 6849.3,
+     "moneyOut": 12520.64,
+     "net": -5671.34
+    },
+    {
+     "month": "2026-11",
+     "moneyIn": 8002.6,
+     "moneyOut": 12180.02,
+     "net": -4177.42
+    },
+    {
+     "month": "2026-12",
+     "moneyIn": 4859.71,
+     "moneyOut": 7236.99,
+     "net": -2377.28
+    }
+   ],
+   "totalIn": 135419.18,
+   "totalOut": 201878.75,
+   "net": -66459.57,
+   "notes": [
+    "Cash flow shows money actually moving in and out on the dates recorded, including private or non-business items.",
+    "91 platform payout(s) are not matched to a bank deposit and are counted on their payout date."
+   ]
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /tax-summary?taxYear=2025-26": {
+   "taxYear": "2025-26",
+   "periodStart": "2025-04-06",
+   "periodEnd": "2026-04-05",
+   "businessType": "sole_trader",
+   "turnover": 68741.32,
+   "allowableExpenses": 92703.67,
+   "expensesByGroup": [
+    {
+     "label": "Car, van and travel expenses",
+     "amount": 27141.06
+    },
+    {
+     "label": "Other allowable business expenses",
+     "amount": 17292.54
+    },
+    {
+     "label": "Phone, fax, stationery and other office costs",
+     "amount": 10284.58
+    },
+    {
+     "label": "Advertising and business entertainment costs",
+     "amount": 10224.15
+    },
+    {
+     "label": "Bank, credit card and other financial charges",
+     "amount": 9814.57
+    },
+    {
+     "label": "Accountancy, legal and other professional fees",
+     "amount": 9300.85
+    },
+    {
+     "label": "Not business",
+     "amount": 8645.92
+    }
+   ],
+   "mileage": {
+    "taxYear": "2025-26",
+    "businessMiles": 10785,
+    "privateMiles": 1418.4,
+    "estimatedClaim": 1228.64,
+    "lines": [
+     {
+      "vehicleId": "aaaaaaaa-1111-4000-8000-000000000002",
+      "vehicleName": "Dummy car",
+      "vehicleType": "car",
+      "businessMiles": 2730.3,
+      "claimable": true,
+      "method": "simplified_mileage",
+      "explanation": "2,730.3 miles at 45p (2025-26 rates; the 10,000-mile band is shared across all cars and vans).",
+      "estimatedClaim": 1228.64
+     },
+     {
+      "vehicleId": "aaaaaaaa-1111-4000-8000-000000000001",
+      "vehicleName": "Dummy e-bike",
+      "vehicleType": "e_bicycle",
+      "businessMiles": 2811.6,
+      "claimable": false,
+      "method": "not_available",
+      "explanation": "Simplified mileage rates for the self-employed cover cars, goods vehicles and motorcycles only, not bicycles or e-bikes. You may be able to claim the actual business costs of the bike instead. Check with HMRC guidance or an accountant.",
+      "estimatedClaim": 0
+     },
+     {
+      "vehicleId": null,
+      "vehicleName": "No vehicle linked",
+      "vehicleType": "unspecified",
+      "businessMiles": 5243.2,
+      "claimable": false,
+      "method": "none",
+      "explanation": "No vehicle is linked to these journeys, so no rate can be applied. Link journeys to a vehicle to see an estimate.",
+      "estimatedClaim": 0
+     }
+    ],
+    "notes": [
+     "When you use simplified mileage for a vehicle you cannot also claim its fuel, repairs, insurance or road tax. LECOVA treats those costs as not allowable for that vehicle. Parking and tolls can still be claimed.",
+     "Once you use simplified mileage or capital allowances for a vehicle, HMRC expects you to keep the same method while you use that vehicle in the business.",
+     "Some vehicles have no mileage-rate estimate. See the explanation on each line."
+    ],
+    "rulesVerifiedAt": "2026-12-21"
+   },
+   "netProfit": -25190.99,
+   "estimate": {
+    "available": true,
+    "label": "Estimated income tax and Class 4 National Insurance",
+    "lines": [
+     {
+      "label": "Personal allowance used",
+      "amount": 0
+     },
+     {
+      "label": "Income tax (estimate)",
+      "amount": 0
+     },
+     {
+      "label": "Class 4 National Insurance (estimate)",
+      "amount": 0
+     }
+    ],
+    "total": 0,
+    "assumptions": [
+     "Assumes this business profit is your only income, with no other income, pension contributions, Gift Aid, student loan, Marriage Allowance or losses brought forward.",
+     "Payments on account, Class 2 voluntary contributions and any High Income Child Benefit Charge are not included.",
+     "Rates last checked 2026-12-21. This is an estimate to help you plan, not your actual tax bill."
+    ]
+   },
+   "filingDeadline": "2027-01-31",
+   "disclaimer": "These figures are calculated from the confirmed records in LECOVA and are estimates to help you prepare. LECOVA does not submit anything to HMRC, is not HMRC-recognised MTD software, and this is not tax advice. Check the figures, then enter them yourself or give them to your accountant."
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /tax-summary?taxYear=2026-27": {
+   "taxYear": "2026-27",
+   "periodStart": "2026-04-06",
+   "periodEnd": "2027-04-05",
+   "businessType": "sole_trader",
+   "turnover": 62048.39,
+   "allowableExpenses": 89672.22,
+   "expensesByGroup": [
+    {
+     "label": "Car, van and travel expenses",
+     "amount": 27548.03
+    },
+    {
+     "label": "Other allowable business expenses",
+     "amount": 19402.02
+    },
+    {
+     "label": "Bank, credit card and other financial charges",
+     "amount": 9432.33
+    },
+    {
+     "label": "Not business",
+     "amount": 8626.85
+    },
+    {
+     "label": "Phone, fax, stationery and other office costs",
+     "amount": 8428.1
+    },
+    {
+     "label": "Accountancy, legal and other professional fees",
+     "amount": 8141.76
+    },
+    {
+     "label": "Advertising and business entertainment costs",
+     "amount": 8093.13
+    }
+   ],
+   "mileage": {
+    "taxYear": "2026-27",
+    "businessMiles": 7145.4,
+    "privateMiles": 999.3,
+    "estimatedClaim": 818.68,
+    "lines": [
+     {
+      "vehicleId": "aaaaaaaa-1111-4000-8000-000000000002",
+      "vehicleName": "Dummy car",
+      "vehicleType": "car",
+      "businessMiles": 1488.5,
+      "claimable": true,
+      "method": "simplified_mileage",
+      "explanation": "1,488.5 miles at 55p (2026-27 rates; the 10,000-mile band is shared across all cars and vans).",
+      "estimatedClaim": 818.68
+     },
+     {
+      "vehicleId": "aaaaaaaa-1111-4000-8000-000000000001",
+      "vehicleName": "Dummy e-bike",
+      "vehicleType": "e_bicycle",
+      "businessMiles": 1914,
+      "claimable": false,
+      "method": "not_available",
+      "explanation": "Simplified mileage rates for the self-employed cover cars, goods vehicles and motorcycles only, not bicycles or e-bikes. You may be able to claim the actual business costs of the bike instead. Check with HMRC guidance or an accountant.",
+      "estimatedClaim": 0
+     },
+     {
+      "vehicleId": null,
+      "vehicleName": "No vehicle linked",
+      "vehicleType": "unspecified",
+      "businessMiles": 3742.8,
+      "claimable": false,
+      "method": "none",
+      "explanation": "No vehicle is linked to these journeys, so no rate can be applied. Link journeys to a vehicle to see an estimate.",
+      "estimatedClaim": 0
+     }
+    ],
+    "notes": [
+     "When you use simplified mileage for a vehicle you cannot also claim its fuel, repairs, insurance or road tax. LECOVA treats those costs as not allowable for that vehicle. Parking and tolls can still be claimed.",
+     "Once you use simplified mileage or capital allowances for a vehicle, HMRC expects you to keep the same method while you use that vehicle in the business.",
+     "Some vehicles have no mileage-rate estimate. See the explanation on each line."
+    ],
+    "rulesVerifiedAt": "2026-12-21"
+   },
+   "netProfit": -28442.51,
+   "estimate": {
+    "available": true,
+    "label": "Estimated income tax and Class 4 National Insurance",
+    "lines": [
+     {
+      "label": "Personal allowance used",
+      "amount": 0
+     },
+     {
+      "label": "Income tax (estimate)",
+      "amount": 0
+     },
+     {
+      "label": "Class 4 National Insurance (estimate)",
+      "amount": 0
+     }
+    ],
+    "total": 0,
+    "assumptions": [
+     "Assumes this business profit is your only income, with no other income, pension contributions, Gift Aid, student loan, Marriage Allowance or losses brought forward.",
+     "Payments on account, Class 2 voluntary contributions and any High Income Child Benefit Charge are not included.",
+     "Rates last checked 2026-12-21. This is an estimate to help you plan, not your actual tax bill."
+    ]
+   },
+   "filingDeadline": "2028-01-31",
+   "disclaimer": "These figures are calculated from the confirmed records in LECOVA and are estimates to help you prepare. LECOVA does not submit anything to HMRC, is not HMRC-recognised MTD software, and this is not tax advice. Check the figures, then enter them yourself or give them to your accountant."
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /mileage-summary?taxYear=2025-26": {
+   "taxYear": "2025-26",
+   "businessMiles": 10785,
+   "privateMiles": 1418.4,
+   "estimatedClaim": 1228.64,
+   "lines": [
+    {
+     "vehicleId": "aaaaaaaa-1111-4000-8000-000000000002",
+     "vehicleName": "Dummy car",
+     "vehicleType": "car",
+     "businessMiles": 2730.3,
+     "claimable": true,
+     "method": "simplified_mileage",
+     "explanation": "2,730.3 miles at 45p (2025-26 rates; the 10,000-mile band is shared across all cars and vans).",
+     "estimatedClaim": 1228.64
+    },
+    {
+     "vehicleId": "aaaaaaaa-1111-4000-8000-000000000001",
+     "vehicleName": "Dummy e-bike",
+     "vehicleType": "e_bicycle",
+     "businessMiles": 2811.6,
+     "claimable": false,
+     "method": "not_available",
+     "explanation": "Simplified mileage rates for the self-employed cover cars, goods vehicles and motorcycles only, not bicycles or e-bikes. You may be able to claim the actual business costs of the bike instead. Check with HMRC guidance or an accountant.",
+     "estimatedClaim": 0
+    },
+    {
+     "vehicleId": null,
+     "vehicleName": "No vehicle linked",
+     "vehicleType": "unspecified",
+     "businessMiles": 5243.2,
+     "claimable": false,
+     "method": "none",
+     "explanation": "No vehicle is linked to these journeys, so no rate can be applied. Link journeys to a vehicle to see an estimate.",
+     "estimatedClaim": 0
+    }
+   ],
+   "notes": [
+    "When you use simplified mileage for a vehicle you cannot also claim its fuel, repairs, insurance or road tax. LECOVA treats those costs as not allowable for that vehicle. Parking and tolls can still be claimed.",
+    "Once you use simplified mileage or capital allowances for a vehicle, HMRC expects you to keep the same method while you use that vehicle in the business.",
+    "Some vehicles have no mileage-rate estimate. See the explanation on each line."
+   ],
+   "rulesVerifiedAt": "2026-12-21"
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /mileage-summary?taxYear=2026-27": {
+   "taxYear": "2026-27",
+   "businessMiles": 7145.4,
+   "privateMiles": 999.3,
+   "estimatedClaim": 818.68,
+   "lines": [
+    {
+     "vehicleId": "aaaaaaaa-1111-4000-8000-000000000002",
+     "vehicleName": "Dummy car",
+     "vehicleType": "car",
+     "businessMiles": 1488.5,
+     "claimable": true,
+     "method": "simplified_mileage",
+     "explanation": "1,488.5 miles at 55p (2026-27 rates; the 10,000-mile band is shared across all cars and vans).",
+     "estimatedClaim": 818.68
+    },
+    {
+     "vehicleId": "aaaaaaaa-1111-4000-8000-000000000001",
+     "vehicleName": "Dummy e-bike",
+     "vehicleType": "e_bicycle",
+     "businessMiles": 1914,
+     "claimable": false,
+     "method": "not_available",
+     "explanation": "Simplified mileage rates for the self-employed cover cars, goods vehicles and motorcycles only, not bicycles or e-bikes. You may be able to claim the actual business costs of the bike instead. Check with HMRC guidance or an accountant.",
+     "estimatedClaim": 0
+    },
+    {
+     "vehicleId": null,
+     "vehicleName": "No vehicle linked",
+     "vehicleType": "unspecified",
+     "businessMiles": 3742.8,
+     "claimable": false,
+     "method": "none",
+     "explanation": "No vehicle is linked to these journeys, so no rate can be applied. Link journeys to a vehicle to see an estimate.",
+     "estimatedClaim": 0
+    }
+   ],
+   "notes": [
+    "When you use simplified mileage for a vehicle you cannot also claim its fuel, repairs, insurance or road tax. LECOVA treats those costs as not allowable for that vehicle. Parking and tolls can still be claimed.",
+    "Once you use simplified mileage or capital allowances for a vehicle, HMRC expects you to keep the same method while you use that vehicle in the business.",
+    "Some vehicles have no mileage-rate estimate. See the explanation on each line."
+   ],
+   "rulesVerifiedAt": "2026-12-21"
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /legacy/self-assessment/2025-26": {
+   "taxYear": "2025-26",
+   "periodStart": "06/04/2025",
+   "periodEnd": "05/04/2026",
+   "turnover": 68741.32,
+   "totalExpenses": 93932.31,
+   "profit": -25190.99,
+   "expenseBreakdown": [
+    {
+     "category": "Car, van and travel expenses",
+     "amount": 27141.06
+    },
+    {
+     "category": "Other allowable business expenses",
+     "amount": 17292.54
+    },
+    {
+     "category": "Phone, fax, stationery and other office costs",
+     "amount": 10284.58
+    },
+    {
+     "category": "Advertising and business entertainment costs",
+     "amount": 10224.15
+    },
+    {
+     "category": "Bank, credit card and other financial charges",
+     "amount": 9814.57
+    },
+    {
+     "category": "Accountancy, legal and other professional fees",
+     "amount": 9300.85
+    },
+    {
+     "category": "Not business",
+     "amount": 8645.92
+    },
+    {
+     "category": "Car, van and travel expenses (simplified mileage, estimate)",
+     "amount": 1228.64
+    }
+   ],
+   "boxMappings": [
+    {
+     "box": "Turnover",
+     "label": "Your turnover (SA103)",
+     "amount": 68741.32
+    },
+    {
+     "box": "Expenses",
+     "label": "Total allowable expenses (SA103)",
+     "amount": 93932.31
+    },
+    {
+     "box": "Profit",
+     "label": "Net profit (SA103)",
+     "amount": -25190.99
+    }
+   ],
+   "disclaimer": "These figures are calculated from the confirmed records in LECOVA and are estimates to help you prepare. LECOVA does not submit anything to HMRC, is not HMRC-recognised MTD software, and this is not tax advice. Check the figures, then enter them yourself or give them to your accountant."
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /legacy/self-assessment/2026-27": {
+   "taxYear": "2026-27",
+   "periodStart": "06/04/2026",
+   "periodEnd": "05/04/2027",
+   "turnover": 62048.39,
+   "totalExpenses": 90490.9,
+   "profit": -28442.51,
+   "expenseBreakdown": [
+    {
+     "category": "Car, van and travel expenses",
+     "amount": 27548.03
+    },
+    {
+     "category": "Other allowable business expenses",
+     "amount": 19402.02
+    },
+    {
+     "category": "Bank, credit card and other financial charges",
+     "amount": 9432.33
+    },
+    {
+     "category": "Not business",
+     "amount": 8626.85
+    },
+    {
+     "category": "Phone, fax, stationery and other office costs",
+     "amount": 8428.1
+    },
+    {
+     "category": "Accountancy, legal and other professional fees",
+     "amount": 8141.76
+    },
+    {
+     "category": "Advertising and business entertainment costs",
+     "amount": 8093.13
+    },
+    {
+     "category": "Car, van and travel expenses (simplified mileage, estimate)",
+     "amount": 818.68
+    }
+   ],
+   "boxMappings": [
+    {
+     "box": "Turnover",
+     "label": "Your turnover (SA103)",
+     "amount": 62048.39
+    },
+    {
+     "box": "Expenses",
+     "label": "Total allowable expenses (SA103)",
+     "amount": 90490.9
+    },
+    {
+     "box": "Profit",
+     "label": "Net profit (SA103)",
+     "amount": -28442.51
+    }
+   ],
+   "disclaimer": "These figures are calculated from the confirmed records in LECOVA and are estimates to help you prepare. LECOVA does not submit anything to HMRC, is not HMRC-recognised MTD software, and this is not tax advice. Check the figures, then enter them yourself or give them to your accountant."
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /assistant How much profit have I made this tax year?": {
+   "intent": "summary",
+   "supported": true,
+   "period": {
+    "from": "2026-04-06",
+    "to": "2026-12-27",
+    "label": "the 2026-27 tax year to date"
+   },
+   "figures": [
+    {
+     "label": "Income recorded",
+     "amount": 62048.39,
+     "status": "confirmed"
+    },
+    {
+     "label": "Allowable expenses recorded",
+     "amount": 89672.22,
+     "status": "confirmed"
+    },
+    {
+     "label": "Mileage claim",
+     "amount": 818.68,
+     "status": "estimate"
+    },
+    {
+     "label": "Profit",
+     "amount": -28442.51,
+     "status": "estimate"
+    }
+   ],
+   "answer": "For the 2026-27 tax year to date: income \u00a362,048.39, allowable expenses \u00a389,672.22, estimated mileage claim \u00a3818.68, giving an estimated profit of -\u00a328,442.51. Your largest cost category is Travel (\u00a310,394.73).",
+   "dataNotes": [
+    "The mileage claim is an estimate using HMRC simplified rates for each vehicle type and tax year. See the mileage report for the calculation."
+   ],
+   "suggestions": [
+    "How much income did I record this month?",
+    "What were my biggest expenses this tax year?",
+    "Which invoices are overdue?",
+    "What were my delivery earnings last month?"
+   ]
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /assistant What did I spend last month?": {
+   "intent": "expenses",
+   "supported": true,
+   "period": {
+    "from": "2026-11-01",
+    "to": "2026-11-30",
+    "label": "last month (November 2026)"
+   },
+   "figures": [
+    {
+     "label": "Allowable expenses recorded",
+     "amount": 11470.61,
+     "status": "confirmed"
+    }
+   ],
+   "answer": "You recorded \u00a311,470.61 of allowable expenses for last month (November 2026), plus \u00a3771.67 that is not allowable for tax.",
+   "dataNotes": [
+    "The mileage claim is an estimate using HMRC simplified rates for each vehicle type and tax year. See the mileage report for the calculation."
+   ],
+   "suggestions": [
+    "How much income did I record this month?",
+    "What were my biggest expenses this tax year?",
+    "Which invoices are overdue?",
+    "What were my delivery earnings last month?"
+   ]
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /assistant How much tax should I set aside?": {
+   "intent": "tax_estimate",
+   "supported": true,
+   "period": {
+    "from": "2026-04-06",
+    "to": "2027-04-05",
+    "label": "the 2026-27 tax year"
+   },
+   "figures": [
+    {
+     "label": "Profit so far (from records)",
+     "amount": -28442.51,
+     "status": "estimate"
+    },
+    {
+     "label": "Estimated income tax and Class 4 National Insurance",
+     "amount": 0,
+     "status": "estimate"
+    }
+   ],
+   "answer": "Based on the records entered so far, estimated income tax and class 4 national insurance is about \u00a30.00 on a profit of -\u00a328,442.51. This is a rough estimate, not tax advice or your actual bill.",
+   "dataNotes": [
+    "Assumes this business profit is your only income, with no other income, pension contributions, Gift Aid, student loan, Marriage Allowance or losses brought forward.",
+    "Payments on account, Class 2 voluntary contributions and any High Income Child Benefit Charge are not included.",
+    "Rates last checked 2026-12-21. This is an estimate to help you plan, not your actual tax bill.",
+    "Tax rules last checked 2026-12-21."
+   ],
+   "suggestions": [
+    "How much income did I record this month?",
+    "What were my biggest expenses this tax year?",
+    "Which invoices are overdue?",
+    "What were my delivery earnings last month?"
+   ]
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /assistant How many miles have I done this year?": {
+   "intent": "mileage",
+   "supported": true,
+   "period": {
+    "from": "2026-04-06",
+    "to": "2026-12-27",
+    "label": "the 2026-27 tax year to date"
+   },
+   "figures": [
+    {
+     "label": "Business miles",
+     "amount": 7145.4,
+     "status": "confirmed"
+    },
+    {
+     "label": "Mileage claim estimate (2026-27)",
+     "amount": 818.68,
+     "status": "estimate"
+    }
+   ],
+   "answer": "You logged 7145.4 business miles for the 2026-27 tax year to date. Using HMRC simplified rates for each vehicle, the 2026-27 claim estimate is \u00a3818.68.",
+   "dataNotes": [
+    "When you use simplified mileage for a vehicle you cannot also claim its fuel, repairs, insurance or road tax. LECOVA treats those costs as not allowable for that vehicle. Parking and tolls can still be claimed.",
+    "Once you use simplified mileage or capital allowances for a vehicle, HMRC expects you to keep the same method while you use that vehicle in the business.",
+    "Some vehicles have no mileage-rate estimate. See the explanation on each line."
+   ],
+   "suggestions": [
+    "How much income did I record this month?",
+    "What were my biggest expenses this tax year?",
+    "Which invoices are overdue?",
+    "What were my delivery earnings last month?"
+   ]
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /assistant Which invoices are unpaid?": {
+   "intent": "overdue_invoices",
+   "supported": true,
+   "period": {
+    "from": "2026-12-27",
+    "to": "2026-12-27",
+    "label": "as of 2026-12-27"
+   },
+   "figures": [
+    {
+     "label": "Overdue invoices",
+     "amount": 0,
+     "status": "confirmed"
+    },
+    {
+     "label": "All unpaid sent invoices",
+     "amount": 0,
+     "status": "confirmed"
+    }
+   ],
+   "answer": "You have no unpaid invoices marked as sent. (Draft invoices are not counted.)",
+   "dataNotes": [
+    "Only invoices marked as sent are counted. Payments are only known if you recorded them in LECOVA."
+   ],
+   "suggestions": [
+    "How much income did I record this month?",
+    "What were my biggest expenses this tax year?",
+    "Which invoices are overdue?",
+    "What were my delivery earnings last month?"
+   ]
+  },
+  "aaaaaaaa-0000-4000-8000-000000000001 /assistant What is my income for 2025-26?": {
+   "intent": "income",
+   "supported": true,
+   "period": {
+    "from": "2025-04-06",
+    "to": "2026-04-05",
+    "label": "the 2025-26 tax year"
+   },
+   "figures": [
+    {
+     "label": "Income recorded",
+     "amount": 68741.32,
+     "status": "confirmed"
+    }
+   ],
+   "answer": "You recorded \u00a368,741.32 of business income for the 2025-26 tax year.",
+   "dataNotes": [
+    "The mileage claim is an estimate using HMRC simplified rates for each vehicle type and tax year. See the mileage report for the calculation."
+   ],
+   "suggestions": [
+    "How much income did I record this month?",
+    "What were my biggest expenses this tax year?",
+    "Which invoices are overdue?",
+    "What were my delivery earnings last month?"
+   ]
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /dashboard": {
+   "taxYear": "Financial year 2026-04-06 to 2027-04-05",
+   "periodStart": "2026-04-06",
+   "periodEnd": "2027-04-05",
+   "income": 60592.87,
+   "expenses": 51184.85,
+   "profit": 9408.02,
+   "mileageMiles": 1258.2,
+   "mileageClaimEstimate": 0,
+   "outstandingInvoices": {
+    "count": 4,
+    "total": 2000,
+    "overdueCount": 4,
+    "overdueTotal": 2000
+   },
+   "platform": null,
+   "pendingReview": {
+    "documents": 0,
+    "importRows": 0
+   },
+   "vatThreshold": {
+    "rolling12MonthTurnover": 83734.74,
+    "threshold": 90000,
+    "percent": 93
+   },
+   "filingDeadline": null,
+   "recent": [
+    {
+     "id": "2723e162-d401-44cc-a3a0-b8d76b384b53",
+     "kind": "expense",
+     "date": "2026-11-24",
+     "description": "Dummy trade 293",
+     "category": "Rent, rates, power and insurance",
+     "amount": 1602.14,
+     "netAmount": null,
+     "vatAmount": null,
+     "vatRate": null,
+     "allowable": true,
+     "businessUsePercent": 100,
+     "paymentMethod": null,
+     "source": null,
+     "notes": null,
+     "contactId": null,
+     "vehicleId": null,
+     "documentId": null,
+     "invoiceId": null,
+     "taxYear": "2026-27",
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "createdAt": "2026-12-27T10:36:52.225Z"
+    },
+    {
+     "id": "0b8ab57e-0549-49a6-96d2-9c95a2dc0fb1",
+     "kind": "income",
+     "date": "2026-11-23",
+     "description": "Dummy trade 272",
+     "category": "Sales",
+     "amount": 1132.8,
+     "netAmount": 1131.53,
+     "vatAmount": 1.27,
+     "vatRate": null,
+     "allowable": false,
+     "businessUsePercent": 100,
+     "paymentMethod": null,
+     "source": null,
+     "notes": null,
+     "contactId": null,
+     "vehicleId": null,
+     "documentId": null,
+     "invoiceId": null,
+     "taxYear": "2026-27",
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "createdAt": "2026-12-27T10:36:52.225Z"
+    },
+    {
+     "id": "366257cf-0278-465b-982f-0aa79a3928bb",
+     "kind": "expense",
+     "date": "2026-11-22",
+     "description": "Dummy trade 251",
+     "category": "Bank and finance charges",
+     "amount": 223.27,
+     "netAmount": null,
+     "vatAmount": null,
+     "vatRate": null,
+     "allowable": true,
+     "businessUsePercent": 100,
+     "paymentMethod": null,
+     "source": null,
+     "notes": null,
+     "contactId": null,
+     "vehicleId": null,
+     "documentId": null,
+     "invoiceId": null,
+     "taxYear": "2026-27",
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "createdAt": "2026-12-27T10:36:52.225Z"
+    },
+    {
+     "id": "691e7a24-04dc-4e1f-818a-b2e55394952c",
+     "kind": "income",
+     "date": "2026-11-21",
+     "description": "Dummy trade 230",
+     "category": "Sales",
+     "amount": 1134.29,
+     "netAmount": null,
+     "vatAmount": null,
+     "vatRate": null,
+     "allowable": false,
+     "businessUsePercent": 100,
+     "paymentMethod": null,
+     "source": null,
+     "notes": null,
+     "contactId": null,
+     "vehicleId": null,
+     "documentId": null,
+     "invoiceId": null,
+     "taxYear": "2026-27",
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "createdAt": "2026-12-27T10:36:52.225Z"
+    },
+    {
+     "id": "46c948df-5f23-426c-9879-df7c2dbc4a12",
+     "kind": "expense",
+     "date": "2026-11-20",
+     "description": "Dummy trade 209",
+     "category": "Rent, rates, power and insurance",
+     "amount": 1841.44,
+     "netAmount": null,
+     "vatAmount": null,
+     "vatRate": null,
+     "allowable": true,
+     "businessUsePercent": 100,
+     "paymentMethod": null,
+     "source": null,
+     "notes": null,
+     "contactId": null,
+     "vehicleId": null,
+     "documentId": null,
+     "invoiceId": null,
+     "taxYear": "2026-27",
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "createdAt": "2026-12-27T10:36:52.225Z"
+    },
+    {
+     "id": "e192fabd-48e3-4d24-98ae-f19c89ca37cb",
+     "kind": "income",
+     "date": "2026-11-19",
+     "description": "Dummy trade 188",
+     "category": "Sales",
+     "amount": 1358.49,
+     "netAmount": 1358.38,
+     "vatAmount": 0.11,
+     "vatRate": null,
+     "allowable": false,
+     "businessUsePercent": 100,
+     "paymentMethod": null,
+     "source": null,
+     "notes": null,
+     "contactId": null,
+     "vehicleId": null,
+     "documentId": null,
+     "invoiceId": null,
+     "taxYear": "2026-27",
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "createdAt": "2026-12-27T10:36:52.225Z"
+    }
+   ],
+   "businessType": "limited_company"
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /legacy/dashboard": {
+   "taxYear": "Financial year 2026-04-06 to 2027-04-05",
+   "turnover": 60592.87,
+   "expenses": 51184.85,
+   "profit": 9408.02,
+   "deadlineDays": 0,
+   "mileageMiles": 1258.2,
+   "mileageClaim": 0,
+   "vatProgress": 93,
+   "recentActivity": [
+    {
+     "id": "2723e162-d401-44cc-a3a0-b8d76b384b53",
+     "label": "Dummy trade 293",
+     "detail": "Rent, rates, power and insurance",
+     "date": "2026-11-24",
+     "amount": 1602.14,
+     "kind": "expense"
+    },
+    {
+     "id": "0b8ab57e-0549-49a6-96d2-9c95a2dc0fb1",
+     "label": "Dummy trade 272",
+     "detail": "Sales",
+     "date": "2026-11-23",
+     "amount": 1132.8,
+     "kind": "income"
+    },
+    {
+     "id": "366257cf-0278-465b-982f-0aa79a3928bb",
+     "label": "Dummy trade 251",
+     "detail": "Bank and finance charges",
+     "date": "2026-11-22",
+     "amount": 223.27,
+     "kind": "expense"
+    },
+    {
+     "id": "691e7a24-04dc-4e1f-818a-b2e55394952c",
+     "label": "Dummy trade 230",
+     "detail": "Sales",
+     "date": "2026-11-21",
+     "amount": 1134.29,
+     "kind": "income"
+    },
+    {
+     "id": "46c948df-5f23-426c-9879-df7c2dbc4a12",
+     "label": "Dummy trade 209",
+     "detail": "Rent, rates, power and insurance",
+     "date": "2026-11-20",
+     "amount": 1841.44,
+     "kind": "expense"
+    }
+   ]
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /profit-and-loss": {
+   "from": "2026-04-06",
+   "to": "2027-04-05",
+   "income": [
+    {
+     "label": "Sales",
+     "amount": 60592.87
+    }
+   ],
+   "totalIncome": 60592.87,
+   "expenses": [
+    {
+     "label": "Rent, rates, power and insurance",
+     "amount": 27168.78,
+     "group": "Rent, rates, power and insurance costs"
+    },
+    {
+     "label": "Bank and finance charges",
+     "amount": 24016.07,
+     "group": "Bank, credit card and other financial charges"
+    }
+   ],
+   "totalAllowableExpenses": 51184.85,
+   "disallowedExpenses": 0,
+   "mileageClaimEstimate": 0,
+   "netProfit": 9408.02,
+   "basis": "Cash basis, from confirmed records only",
+   "notes": [
+    "Limited companies cannot use simplified mileage. Record mileage reimbursements paid to directors as expenses to include them."
+   ]
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /profit-and-loss?taxYear=2025-26": {
+   "from": "2025-04-06",
+   "to": "2026-04-05",
+   "income": [
+    {
+     "label": "Sales",
+     "amount": 96074.39
+    }
+   ],
+   "totalIncome": 96074.39,
+   "expenses": [
+    {
+     "label": "Bank and finance charges",
+     "amount": 43353.66,
+     "group": "Bank, credit card and other financial charges"
+    },
+    {
+     "label": "Rent, rates, power and insurance",
+     "amount": 43088.12,
+     "group": "Rent, rates, power and insurance costs"
+    },
+    {
+     "label": "Travel",
+     "amount": 42.5,
+     "group": "Car, van and travel expenses"
+    }
+   ],
+   "totalAllowableExpenses": 86484.28,
+   "disallowedExpenses": 0,
+   "mileageClaimEstimate": 0,
+   "netProfit": 9590.11,
+   "basis": "Cash basis, from confirmed records only",
+   "notes": [
+    "Limited companies cannot use simplified mileage. Record mileage reimbursements paid to directors as expenses to include them."
+   ]
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /profit-and-loss?taxYear=2026-27": {
+   "from": "2026-04-06",
+   "to": "2027-04-05",
+   "income": [
+    {
+     "label": "Sales",
+     "amount": 60592.87
+    }
+   ],
+   "totalIncome": 60592.87,
+   "expenses": [
+    {
+     "label": "Rent, rates, power and insurance",
+     "amount": 27168.78,
+     "group": "Rent, rates, power and insurance costs"
+    },
+    {
+     "label": "Bank and finance charges",
+     "amount": 24016.07,
+     "group": "Bank, credit card and other financial charges"
+    }
+   ],
+   "totalAllowableExpenses": 51184.85,
+   "disallowedExpenses": 0,
+   "mileageClaimEstimate": 0,
+   "netProfit": 9408.02,
+   "basis": "Cash basis, from confirmed records only",
+   "notes": [
+    "Limited companies cannot use simplified mileage. Record mileage reimbursements paid to directors as expenses to include them."
+   ]
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /profit-and-loss?from=2025-06-01&to=2026-02-15": {
+   "from": "2025-06-01",
+   "to": "2026-02-15",
+   "income": [
+    {
+     "label": "Sales",
+     "amount": 73173.63
+    }
+   ],
+   "totalIncome": 73173.63,
+   "expenses": [
+    {
+     "label": "Rent, rates, power and insurance",
+     "amount": 34702.13,
+     "group": "Rent, rates, power and insurance costs"
+    },
+    {
+     "label": "Bank and finance charges",
+     "amount": 31171.83,
+     "group": "Bank, credit card and other financial charges"
+    },
+    {
+     "label": "Travel",
+     "amount": 42.5,
+     "group": "Car, van and travel expenses"
+    }
+   ],
+   "totalAllowableExpenses": 65916.46,
+   "disallowedExpenses": 0,
+   "mileageClaimEstimate": 0,
+   "netProfit": 7257.17,
+   "basis": "Cash basis, from confirmed records only",
+   "notes": [
+    "Limited companies cannot use simplified mileage. Record mileage reimbursements paid to directors as expenses to include them."
+   ]
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /cash-flow": {
+   "from": "2026-04-06",
+   "to": "2027-04-05",
+   "months": [
+    {
+     "month": "2026-04",
+     "moneyIn": 6796.4,
+     "moneyOut": 6875.96,
+     "net": -79.56
+    },
+    {
+     "month": "2026-05",
+     "moneyIn": 5959.47,
+     "moneyOut": 5062.49,
+     "net": 896.98
+    },
+    {
+     "month": "2026-06",
+     "moneyIn": 8327.58,
+     "moneyOut": 7685.29,
+     "net": 642.29
+    },
+    {
+     "month": "2026-07",
+     "moneyIn": 10468.11,
+     "moneyOut": 4081.45,
+     "net": 6386.66
+    },
+    {
+     "month": "2026-08",
+     "moneyIn": 7213.45,
+     "moneyOut": 9133.77,
+     "net": -1920.32
+    },
+    {
+     "month": "2026-09",
+     "moneyIn": 7997.63,
+     "moneyOut": 5894.75,
+     "net": 2102.88
+    },
+    {
+     "month": "2026-10",
+     "moneyIn": 6744.36,
+     "moneyOut": 4985.02,
+     "net": 1759.34
+    },
+    {
+     "month": "2026-11",
+     "moneyIn": 7085.87,
+     "moneyOut": 7466.12,
+     "net": -380.25
+    },
+    {
+     "month": "2026-12",
+     "moneyIn": 0,
+     "moneyOut": 0,
+     "net": 0
+    },
+    {
+     "month": "2027-01",
+     "moneyIn": 0,
+     "moneyOut": 0,
+     "net": 0
+    },
+    {
+     "month": "2027-02",
+     "moneyIn": 0,
+     "moneyOut": 0,
+     "net": 0
+    },
+    {
+     "month": "2027-03",
+     "moneyIn": 0,
+     "moneyOut": 0,
+     "net": 0
+    },
+    {
+     "month": "2027-04",
+     "moneyIn": 0,
+     "moneyOut": 0,
+     "net": 0
+    }
+   ],
+   "totalIn": 60592.87,
+   "totalOut": 51184.85,
+   "net": 9408.02,
+   "notes": [
+    "Cash flow shows money actually moving in and out on the dates recorded, including private or non-business items."
+   ]
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /cash-flow?taxYear=2025-26": {
+   "from": "2025-04-06",
+   "to": "2026-04-05",
+   "months": [
+    {
+     "month": "2025-04",
+     "moneyIn": 6732.89,
+     "moneyOut": 5108.72,
+     "net": 1624.17
+    },
+    {
+     "month": "2025-05",
+     "moneyIn": 7273.96,
+     "moneyOut": 5666.49,
+     "net": 1607.47
+    },
+    {
+     "month": "2025-06",
+     "moneyIn": 9185.35,
+     "moneyOut": 8498.42,
+     "net": 686.93
+    },
+    {
+     "month": "2025-07",
+     "moneyIn": 7609.64,
+     "moneyOut": 5695.26,
+     "net": 1914.38
+    },
+    {
+     "month": "2025-08",
+     "moneyIn": 11757.43,
+     "moneyOut": 9265.25,
+     "net": 2492.18
+    },
+    {
+     "month": "2025-09",
+     "moneyIn": 8548.1,
+     "moneyOut": 5431.77,
+     "net": 3116.33
+    },
+    {
+     "month": "2025-10",
+     "moneyIn": 9126.02,
+     "moneyOut": 7657.84,
+     "net": 1468.18
+    },
+    {
+     "month": "2025-11",
+     "moneyIn": 8385.21,
+     "moneyOut": 9970.21,
+     "net": -1585
+    },
+    {
+     "month": "2025-12",
+     "moneyIn": 4313.92,
+     "moneyOut": 7352.17,
+     "net": -3038.25
+    },
+    {
+     "month": "2026-01",
+     "moneyIn": 7160.5,
+     "moneyOut": 6174.89,
+     "net": 985.61
+    },
+    {
+     "month": "2026-02",
+     "moneyIn": 9098.21,
+     "moneyOut": 6983.32,
+     "net": 2114.89
+    },
+    {
+     "month": "2026-03",
+     "moneyIn": 6883.16,
+     "moneyOut": 8679.94,
+     "net": -1796.78
+    },
+    {
+     "month": "2026-04",
+     "moneyIn": 0,
+     "moneyOut": 0,
+     "net": 0
+    }
+   ],
+   "totalIn": 96074.39,
+   "totalOut": 86484.28,
+   "net": 9590.11,
+   "notes": [
+    "Cash flow shows money actually moving in and out on the dates recorded, including private or non-business items."
+   ]
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /cash-flow?from=2025-03-01&to=2026-12-31": {
+   "from": "2025-03-01",
+   "to": "2026-12-31",
+   "months": [
+    {
+     "month": "2025-03",
+     "moneyIn": 6518.01,
+     "moneyOut": 8419.9,
+     "net": -1901.89
+    },
+    {
+     "month": "2025-04",
+     "moneyIn": 8829.52,
+     "moneyOut": 7769.93,
+     "net": 1059.59
+    },
+    {
+     "month": "2025-05",
+     "moneyIn": 7273.96,
+     "moneyOut": 5666.49,
+     "net": 1607.47
+    },
+    {
+     "month": "2025-06",
+     "moneyIn": 9185.35,
+     "moneyOut": 8498.42,
+     "net": 686.93
+    },
+    {
+     "month": "2025-07",
+     "moneyIn": 7609.64,
+     "moneyOut": 5695.26,
+     "net": 1914.38
+    },
+    {
+     "month": "2025-08",
+     "moneyIn": 11757.43,
+     "moneyOut": 9265.25,
+     "net": 2492.18
+    },
+    {
+     "month": "2025-09",
+     "moneyIn": 8548.1,
+     "moneyOut": 5431.77,
+     "net": 3116.33
+    },
+    {
+     "month": "2025-10",
+     "moneyIn": 9126.02,
+     "moneyOut": 7657.84,
+     "net": 1468.18
+    },
+    {
+     "month": "2025-11",
+     "moneyIn": 8385.21,
+     "moneyOut": 9970.21,
+     "net": -1585
+    },
+    {
+     "month": "2025-12",
+     "moneyIn": 4313.92,
+     "moneyOut": 7352.17,
+     "net": -3038.25
+    },
+    {
+     "month": "2026-01",
+     "moneyIn": 7160.5,
+     "moneyOut": 6174.89,
+     "net": 985.61
+    },
+    {
+     "month": "2026-02",
+     "moneyIn": 9098.21,
+     "moneyOut": 6983.32,
+     "net": 2114.89
+    },
+    {
+     "month": "2026-03",
+     "moneyIn": 6883.16,
+     "moneyOut": 8679.94,
+     "net": -1796.78
+    },
+    {
+     "month": "2026-04",
+     "moneyIn": 6796.4,
+     "moneyOut": 6875.96,
+     "net": -79.56
+    },
+    {
+     "month": "2026-05",
+     "moneyIn": 5959.47,
+     "moneyOut": 5062.49,
+     "net": 896.98
+    },
+    {
+     "month": "2026-06",
+     "moneyIn": 8327.58,
+     "moneyOut": 7685.29,
+     "net": 642.29
+    },
+    {
+     "month": "2026-07",
+     "moneyIn": 10468.11,
+     "moneyOut": 4081.45,
+     "net": 6386.66
+    },
+    {
+     "month": "2026-08",
+     "moneyIn": 7213.45,
+     "moneyOut": 9133.77,
+     "net": -1920.32
+    },
+    {
+     "month": "2026-09",
+     "moneyIn": 7997.63,
+     "moneyOut": 5894.75,
+     "net": 2102.88
+    },
+    {
+     "month": "2026-10",
+     "moneyIn": 6744.36,
+     "moneyOut": 4985.02,
+     "net": 1759.34
+    },
+    {
+     "month": "2026-11",
+     "moneyIn": 7085.87,
+     "moneyOut": 7466.12,
+     "net": -380.25
+    },
+    {
+     "month": "2026-12",
+     "moneyIn": 0,
+     "moneyOut": 0,
+     "net": 0
+    }
+   ],
+   "totalIn": 165281.9,
+   "totalOut": 148750.24,
+   "net": 16531.66,
+   "notes": [
+    "Cash flow shows money actually moving in and out on the dates recorded, including private or non-business items."
+   ]
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /tax-summary?taxYear=2025-26": {
+   "taxYear": "2025-26",
+   "periodStart": "2025-04-06",
+   "periodEnd": "2026-04-05",
+   "businessType": "limited_company",
+   "turnover": 96074.39,
+   "allowableExpenses": 86484.28,
+   "expensesByGroup": [
+    {
+     "label": "Bank, credit card and other financial charges",
+     "amount": 43353.66
+    },
+    {
+     "label": "Rent, rates, power and insurance costs",
+     "amount": 43088.12
+    },
+    {
+     "label": "Car, van and travel expenses",
+     "amount": 42.5
+    }
+   ],
+   "mileage": {
+    "taxYear": "2025-26",
+    "businessMiles": 5377.2,
+    "privateMiles": 0,
+    "estimatedClaim": 2419.74,
+    "lines": [
+     {
+      "vehicleId": "bbbbbbbb-0000-4000-8000-0000000000a1",
+      "vehicleName": "Dummy van",
+      "vehicleType": "van",
+      "businessMiles": 100,
+      "claimable": true,
+      "method": "amap",
+      "explanation": "100 miles at 45p (2025-26 rates; the 10,000-mile band is shared across all cars and vans). AMAP amount if privately owned and reimbursed by the company.",
+      "estimatedClaim": 45
+     },
+     {
+      "vehicleId": "bbbbbbbb-1111-4000-8000-000000000001",
+      "vehicleName": "Dummy van",
+      "vehicleType": "van",
+      "businessMiles": 5277.2,
+      "claimable": true,
+      "method": "amap",
+      "explanation": "5,277.2 miles at 45p (2025-26 rates; the 10,000-mile band is shared across all cars and vans). AMAP amount if privately owned and reimbursed by the company.",
+      "estimatedClaim": 2374.74
+     }
+    ],
+    "notes": [
+     "Limited companies cannot use simplified expenses. Mileage figures show the tax-free amount the company could reimburse a director or employee for their own vehicle, and are not deducted automatically."
+    ],
+    "rulesVerifiedAt": "2026-12-21"
+   },
+   "netProfit": 9590.11,
+   "estimate": {
+    "available": true,
+    "label": "Estimated corporation tax",
+    "lines": [
+     {
+      "label": "Corporation tax (estimate)",
+      "amount": 1822.12
+     }
+    ],
+    "total": 1822.12,
+    "assumptions": [
+     "Assumes a 12-month accounting period starting on or after 1 April 2023, no associated companies, and that recorded profit equals taxable profit (no capital allowances, disallowable items or losses adjusted).",
+     "Directors' salaries and dividends are not modelled. Corporation tax is due 9 months and 1 day after the period end.",
+     "Rates last checked 2026-12-21. This is an estimate, not a CT600 computation."
+    ]
+   },
+   "filingDeadline": null,
+   "disclaimer": "These figures are calculated from the confirmed records in LECOVA and are estimates to help you prepare. LECOVA does not submit anything to HMRC, is not HMRC-recognised MTD software, and this is not tax advice. Check the figures, then enter them yourself or give them to your accountant."
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /tax-summary?taxYear=2026-27": {
+   "taxYear": "2026-27",
+   "periodStart": "2026-04-06",
+   "periodEnd": "2027-04-05",
+   "businessType": "limited_company",
+   "turnover": 60592.87,
+   "allowableExpenses": 51184.85,
+   "expensesByGroup": [
+    {
+     "label": "Rent, rates, power and insurance costs",
+     "amount": 27168.78
+    },
+    {
+     "label": "Bank, credit card and other financial charges",
+     "amount": 24016.07
+    }
+   ],
+   "mileage": {
+    "taxYear": "2026-27",
+    "businessMiles": 1258.2,
+    "privateMiles": 0,
+    "estimatedClaim": 692.01,
+    "lines": [
+     {
+      "vehicleId": "bbbbbbbb-1111-4000-8000-000000000001",
+      "vehicleName": "Dummy van",
+      "vehicleType": "van",
+      "businessMiles": 1258.2,
+      "claimable": true,
+      "method": "amap",
+      "explanation": "1,258.2 miles at 55p (2026-27 rates; the 10,000-mile band is shared across all cars and vans). AMAP amount if privately owned and reimbursed by the company.",
+      "estimatedClaim": 692.01
+     }
+    ],
+    "notes": [
+     "Limited companies cannot use simplified expenses. Mileage figures show the tax-free amount the company could reimburse a director or employee for their own vehicle, and are not deducted automatically."
+    ],
+    "rulesVerifiedAt": "2026-12-21"
+   },
+   "netProfit": 9408.02,
+   "estimate": {
+    "available": true,
+    "label": "Estimated corporation tax",
+    "lines": [
+     {
+      "label": "Corporation tax (estimate)",
+      "amount": 1787.52
+     }
+    ],
+    "total": 1787.52,
+    "assumptions": [
+     "Assumes a 12-month accounting period starting on or after 1 April 2023, no associated companies, and that recorded profit equals taxable profit (no capital allowances, disallowable items or losses adjusted).",
+     "Directors' salaries and dividends are not modelled. Corporation tax is due 9 months and 1 day after the period end.",
+     "Rates last checked 2026-12-21. This is an estimate, not a CT600 computation."
+    ]
+   },
+   "filingDeadline": null,
+   "disclaimer": "These figures are calculated from the confirmed records in LECOVA and are estimates to help you prepare. LECOVA does not submit anything to HMRC, is not HMRC-recognised MTD software, and this is not tax advice. Check the figures, then enter them yourself or give them to your accountant."
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /mileage-summary?taxYear=2025-26": {
+   "taxYear": "2025-26",
+   "businessMiles": 5377.2,
+   "privateMiles": 0,
+   "estimatedClaim": 2419.74,
+   "lines": [
+    {
+     "vehicleId": "bbbbbbbb-0000-4000-8000-0000000000a1",
+     "vehicleName": "Dummy van",
+     "vehicleType": "van",
+     "businessMiles": 100,
+     "claimable": true,
+     "method": "amap",
+     "explanation": "100 miles at 45p (2025-26 rates; the 10,000-mile band is shared across all cars and vans). AMAP amount if privately owned and reimbursed by the company.",
+     "estimatedClaim": 45
+    },
+    {
+     "vehicleId": "bbbbbbbb-1111-4000-8000-000000000001",
+     "vehicleName": "Dummy van",
+     "vehicleType": "van",
+     "businessMiles": 5277.2,
+     "claimable": true,
+     "method": "amap",
+     "explanation": "5,277.2 miles at 45p (2025-26 rates; the 10,000-mile band is shared across all cars and vans). AMAP amount if privately owned and reimbursed by the company.",
+     "estimatedClaim": 2374.74
+    }
+   ],
+   "notes": [
+    "Limited companies cannot use simplified expenses. Mileage figures show the tax-free amount the company could reimburse a director or employee for their own vehicle, and are not deducted automatically."
+   ],
+   "rulesVerifiedAt": "2026-12-21"
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /mileage-summary?taxYear=2026-27": {
+   "taxYear": "2026-27",
+   "businessMiles": 1258.2,
+   "privateMiles": 0,
+   "estimatedClaim": 692.01,
+   "lines": [
+    {
+     "vehicleId": "bbbbbbbb-1111-4000-8000-000000000001",
+     "vehicleName": "Dummy van",
+     "vehicleType": "van",
+     "businessMiles": 1258.2,
+     "claimable": true,
+     "method": "amap",
+     "explanation": "1,258.2 miles at 55p (2026-27 rates; the 10,000-mile band is shared across all cars and vans). AMAP amount if privately owned and reimbursed by the company.",
+     "estimatedClaim": 692.01
+    }
+   ],
+   "notes": [
+    "Limited companies cannot use simplified expenses. Mileage figures show the tax-free amount the company could reimburse a director or employee for their own vehicle, and are not deducted automatically."
+   ],
+   "rulesVerifiedAt": "2026-12-21"
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /legacy/self-assessment/2025-26": {
+   "taxYear": "2025-26",
+   "periodStart": "06/04/2025",
+   "periodEnd": "05/04/2026",
+   "turnover": 96074.39,
+   "totalExpenses": 86484.28,
+   "profit": 9590.11,
+   "expenseBreakdown": [
+    {
+     "category": "Bank, credit card and other financial charges",
+     "amount": 43353.66
+    },
+    {
+     "category": "Rent, rates, power and insurance costs",
+     "amount": 43088.12
+    },
+    {
+     "category": "Car, van and travel expenses",
+     "amount": 42.5
+    }
+   ],
+   "boxMappings": [
+    {
+     "box": "Turnover",
+     "label": "Your turnover (SA103)",
+     "amount": 96074.39
+    },
+    {
+     "box": "Expenses",
+     "label": "Total allowable expenses (SA103)",
+     "amount": 86484.28
+    },
+    {
+     "box": "Profit",
+     "label": "Net profit (SA103)",
+     "amount": 9590.11
+    }
+   ],
+   "disclaimer": "These figures are calculated from the confirmed records in LECOVA and are estimates to help you prepare. LECOVA does not submit anything to HMRC, is not HMRC-recognised MTD software, and this is not tax advice. Check the figures, then enter them yourself or give them to your accountant."
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /legacy/self-assessment/2026-27": {
+   "taxYear": "2026-27",
+   "periodStart": "06/04/2026",
+   "periodEnd": "05/04/2027",
+   "turnover": 60592.87,
+   "totalExpenses": 51184.85,
+   "profit": 9408.02,
+   "expenseBreakdown": [
+    {
+     "category": "Rent, rates, power and insurance costs",
+     "amount": 27168.78
+    },
+    {
+     "category": "Bank, credit card and other financial charges",
+     "amount": 24016.07
+    }
+   ],
+   "boxMappings": [
+    {
+     "box": "Turnover",
+     "label": "Your turnover (SA103)",
+     "amount": 60592.87
+    },
+    {
+     "box": "Expenses",
+     "label": "Total allowable expenses (SA103)",
+     "amount": 51184.85
+    },
+    {
+     "box": "Profit",
+     "label": "Net profit (SA103)",
+     "amount": 9408.02
+    }
+   ],
+   "disclaimer": "These figures are calculated from the confirmed records in LECOVA and are estimates to help you prepare. LECOVA does not submit anything to HMRC, is not HMRC-recognised MTD software, and this is not tax advice. Check the figures, then enter them yourself or give them to your accountant."
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /assistant How much profit have I made this tax year?": {
+   "intent": "summary",
+   "supported": true,
+   "period": {
+    "from": "2026-04-06",
+    "to": "2026-12-27",
+    "label": "this financial year to date"
+   },
+   "figures": [
+    {
+     "label": "Income recorded",
+     "amount": 60592.87,
+     "status": "confirmed"
+    },
+    {
+     "label": "Allowable expenses recorded",
+     "amount": 51184.85,
+     "status": "confirmed"
+    },
+    {
+     "label": "Profit",
+     "amount": 9408.02,
+     "status": "estimate"
+    }
+   ],
+   "answer": "For this financial year to date: income \u00a360,592.87, allowable expenses \u00a351,184.85, giving an estimated profit of \u00a39,408.02. Your largest cost category is Rent, rates, power and insurance (\u00a327,168.78).",
+   "dataNotes": [
+    "Limited companies cannot use simplified mileage. Record mileage reimbursements paid to directors as expenses to include them."
+   ],
+   "suggestions": [
+    "How much income did I record this month?",
+    "What were my biggest expenses this tax year?",
+    "Which invoices are overdue?",
+    "What were my delivery earnings last month?"
+   ]
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /assistant What did I spend last month?": {
+   "intent": "expenses",
+   "supported": true,
+   "period": {
+    "from": "2026-11-01",
+    "to": "2026-11-30",
+    "label": "last month (November 2026)"
+   },
+   "figures": [
+    {
+     "label": "Allowable expenses recorded",
+     "amount": 7466.12,
+     "status": "confirmed"
+    }
+   ],
+   "answer": "You recorded \u00a37,466.12 of allowable expenses for last month (November 2026).",
+   "dataNotes": [],
+   "suggestions": [
+    "How much income did I record this month?",
+    "What were my biggest expenses this tax year?",
+    "Which invoices are overdue?",
+    "What were my delivery earnings last month?"
+   ]
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /assistant How much tax should I set aside?": {
+   "intent": "tax_estimate",
+   "supported": true,
+   "period": {
+    "from": "2026-04-06",
+    "to": "2027-04-05",
+    "label": "the current financial year"
+   },
+   "figures": [
+    {
+     "label": "Profit so far (from records)",
+     "amount": 9408.02,
+     "status": "estimate"
+    },
+    {
+     "label": "Estimated corporation tax",
+     "amount": 1787.52,
+     "status": "estimate"
+    }
+   ],
+   "answer": "Based on the records entered so far, estimated corporation tax is about \u00a31,787.52 on a profit of \u00a39,408.02. This is a rough estimate, not tax advice or your actual bill.",
+   "dataNotes": [
+    "Assumes a 12-month accounting period starting on or after 1 April 2023, no associated companies, and that recorded profit equals taxable profit (no capital allowances, disallowable items or losses adjusted).",
+    "Directors' salaries and dividends are not modelled. Corporation tax is due 9 months and 1 day after the period end.",
+    "Rates last checked 2026-12-21. This is an estimate, not a CT600 computation.",
+    "Tax rules last checked 2026-12-21."
+   ],
+   "suggestions": [
+    "How much income did I record this month?",
+    "What were my biggest expenses this tax year?",
+    "Which invoices are overdue?",
+    "What were my delivery earnings last month?"
+   ]
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /assistant How many miles have I done this year?": {
+   "intent": "mileage",
+   "supported": true,
+   "period": {
+    "from": "2026-04-06",
+    "to": "2026-12-27",
+    "label": "this financial year to date"
+   },
+   "figures": [
+    {
+     "label": "Business miles",
+     "amount": 1258.2,
+     "status": "confirmed"
+    }
+   ],
+   "answer": "You logged 1258.2 business miles for this financial year to date.",
+   "dataNotes": [
+    "Limited companies cannot use simplified expenses. Mileage figures show the tax-free amount the company could reimburse a director or employee for their own vehicle, and are not deducted automatically."
+   ],
+   "suggestions": [
+    "How much income did I record this month?",
+    "What were my biggest expenses this tax year?",
+    "Which invoices are overdue?",
+    "What were my delivery earnings last month?"
+   ]
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /assistant Which invoices are unpaid?": {
+   "intent": "overdue_invoices",
+   "supported": true,
+   "period": {
+    "from": "2026-12-27",
+    "to": "2026-12-27",
+    "label": "as of 2026-12-27"
+   },
+   "figures": [
+    {
+     "label": "Overdue invoices",
+     "amount": 2000,
+     "status": "confirmed"
+    },
+    {
+     "label": "All unpaid sent invoices",
+     "amount": 2000,
+     "status": "confirmed"
+    }
+   ],
+   "answer": "You have 4 overdue invoice(s) totalling \u00a32,000.00:\nDUMMY-2 \u2013 Dummy customer 2 \u2013 \u00a3200.00, due 2026-11-02\nDUMMY-4 \u2013 Dummy customer 4 \u2013 \u00a3400.00, due 2026-11-04\nDUMMY-6 \u2013 Dummy customer 6 \u2013 \u00a3600.00, due 2026-11-06\nDUMMY-8 \u2013 Dummy customer 8 \u2013 \u00a3800.00, due 2026-11-08",
+   "dataNotes": [
+    "Only invoices marked as sent are counted. Payments are only known if you recorded them in LECOVA."
+   ],
+   "suggestions": [
+    "How much income did I record this month?",
+    "What were my biggest expenses this tax year?",
+    "Which invoices are overdue?",
+    "What were my delivery earnings last month?"
+   ]
+  },
+  "bbbbbbbb-0000-4000-8000-000000000002 /assistant What is my income for 2025-26?": {
+   "intent": "income",
+   "supported": true,
+   "period": {
+    "from": "2025-04-06",
+    "to": "2026-04-05",
+    "label": "the 2025-26 tax year"
+   },
+   "figures": [
+    {
+     "label": "Income recorded",
+     "amount": 96074.39,
+     "status": "confirmed"
+    }
+   ],
+   "answer": "You recorded \u00a396,074.39 of business income for the 2025-26 tax year.",
+   "dataNotes": [
+    "Limited companies cannot use simplified mileage. Record mileage reimbursements paid to directors as expenses to include them."
+   ],
+   "suggestions": [
+    "How much income did I record this month?",
+    "What were my biggest expenses this tax year?",
+    "Which invoices are overdue?",
+    "What were my delivery earnings last month?"
+   ]
+  }
+ }
+}

@@ -47,3 +47,19 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# LECOVA local data (uploaded documents, OCR cache)
+.data/
+
+# Generated Edge Function bundles (lib/edge-functions/build.mjs)
+supabase/functions/*/bundle.js
+
+# Generated on-device reader (lib/ocr-engine/build.mjs), rebuilt by the web app dev/build scripts
+artifacts/uk-sme-accounting/public/ocr/
+
+# Secrets: never commit environment files (see docs/ENVIRONMENT_VARIABLES.md)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
