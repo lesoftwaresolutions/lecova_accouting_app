@@ -2,15 +2,21 @@
 // Run: ANON=... SERVICE=... node supabase/tests/functions/security.mjs (keys from `supabase status -o json`).
 // It changes dummy rows; run `supabase db reset` afterwards.
 import { execSync } from "node:child_process";
-const API = "http://127.0.0.1:54321", ANON = process.env.ANON, SERVICE = process.env.SERVICE;
+const API = process.env.SUPABASE_API ?? "http://127.0.0.1:54321", ANON = process.env.ANON, SERVICE = process.env.SERVICE;
+// Local by default. To run against a hosted project with dummy data only: SUPABASE_API, TEST_PASSWORD and
+// SQL_CMD="python3 supabase/tests/tools/hosted-sql.py" (with HOSTED_PROJECT_REF set).
+const PASSWORD = process.env.TEST_PASSWORD ?? "Dummy-Passw0rd!";
+const SQL_CMD = process.env.SQL_CMD ?? "docker exec -i supabase_db_lecova-local psql -U postgres -Atq";
 const A = "aaaaaaaa-0000-4000-8000-000000000001", B = "bbbbbbbb-0000-4000-8000-000000000002";
-const sql = (q) => execSync(`docker exec -i supabase_db_lecova-local psql -U postgres -Atq`, { input: q }).toString().trim();
+const sql = (q) => execSync(SQL_CMD, { input: q }).toString().trim();
 async function token(email) {
-  const r = await fetch(`${API}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: ANON, "Content-Type": "application/json" }, body: JSON.stringify({ email, password: "Dummy-Passw0rd!" }) });
+  const r = await fetch(`${API}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: ANON, "Content-Type": "application/json" }, body: JSON.stringify({ email, password: PASSWORD }) });
   return (await r.json()).access_token;
 }
 async function call(fn, path, { tok, method = "GET", biz, body, raw } = {}) {
-  const h = { apikey: ANON, "Content-Type": "application/json" };
+  // cleanup-uploads is called by a scheduled job with only its Authorization header. Sending the
+  // publishable key as well makes the hosted gateway refuse an sb_secret_ key as "conflicting".
+  const h = fn === "cleanup-uploads" ? { "Content-Type": "application/json" } : { apikey: ANON, "Content-Type": "application/json" };
   if (tok !== undefined) h.Authorization = `Bearer ${tok}`;
   if (biz) h["X-Business-Id"] = biz;
   const r = await fetch(`${API}/functions/v1/${fn}${path}`, { method, headers: h, body: raw ?? (body ? JSON.stringify(body) : undefined) });
@@ -26,7 +32,7 @@ r = await call("reports", "/dashboard", { biz: A }); check("reports: no token ->
 r = await call("reports", "/dashboard", { tok: "not.a.jwt", biz: A }); check("reports: garbage token -> 401", r.status === 401, r);
 r = await call("reports", "/dashboard", { tok: ANON, biz: A }); check("reports: anon key as token -> 401 (not a user)", r.status === 401, r);
 r = await call("reports", "/dashboard", { tok: SERVICE, biz: A }); check("reports: service key as token -> 401 (not a user)", r.status === 401, r);
-r = await call("reports", "/dashboard", { tok: alice, biz: A }); check("reports: Alice, own business -> 200", r.status === 200 && r.j.income > 0, r);
+r = await call("reports", "/profit-and-loss?taxYear=2025-26", { tok: alice, biz: A }); check("reports: Alice, own business -> 200 (the seed's 2025-26 figures, whatever today's date)", r.status === 200 && r.j.totalIncome > 0, r);
 r = await call("reports", "/dashboard", { tok: alice }); check("reports: Alice, no header -> her first business", r.status === 200 && r.j.income === (await call("reports", "/dashboard", { tok: alice, biz: A })).j.income, r);
 r = await call("reports", "/dashboard", { tok: alice, biz: B }); check("reports: Alice asks for Bob's business -> 404", r.status === 404 && r.j.error === "not_found", r);
 r = await call("reports", "/tax-summary?taxYear=2025-26", { tok: bob, biz: A }); check("reports: Bob asks for Alice's tax summary -> 404", r.status === 404, r);
@@ -50,10 +56,10 @@ check("reports: CORS preflight allowed", r.ok && r.headers.get("access-control-a
 sql(`insert into public.beta_invites (email, note) values ('carol.viewer@lecova.test','dummy') on conflict do nothing;`);
 const carolId = "33333333-3333-4333-8333-333333333333";
 sql(`insert into auth.users (instance_id,id,aud,role,email,encrypted_password,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at,confirmation_token,recovery_token,email_change_token_new,email_change,email_change_token_current,phone_change,phone_change_token,reauthentication_token)
- values ('00000000-0000-0000-0000-000000000000','${carolId}','authenticated','authenticated','carol.viewer@lecova.test',crypt('Dummy-Passw0rd!',gen_salt('bf')),now(),'{"provider":"email","providers":["email"]}','{"full_name":"Carol Viewer (dummy)"}',now(),now(),'','','','','','','','') on conflict do nothing;
+ values ('00000000-0000-0000-0000-000000000000','${carolId}','authenticated','authenticated','carol.viewer@lecova.test',crypt('${PASSWORD}',extensions.gen_salt('bf')),now(),'{"provider":"email","providers":["email"]}','{"full_name":"Carol Viewer (dummy)"}',now(),now(),'','','','','','','','') on conflict do nothing;
  insert into public.business_members (business_id, profile_id, role) values ('${A}','${carolId}','viewer') on conflict do nothing;`);
 const carol = await token("carol.viewer@lecova.test");
-r = await call("reports", "/dashboard", { tok: carol, biz: A }); check("reports: viewer of Alice's business can read it", r.status === 200 && r.j.income > 0, r);
+r = await call("reports", "/profit-and-loss?taxYear=2025-26", { tok: carol, biz: A }); check("reports: viewer of Alice's business can read it (the seed's 2025-26 figures, whatever today's date)", r.status === 200 && r.j.totalIncome > 0, r);
 r = await call("reports", "/dashboard", { tok: carol, biz: B }); check("reports: viewer still cannot read Bob's", r.status === 404, r);
 
 // Revoked invite: the same valid token stops working

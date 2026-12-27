@@ -1,6 +1,8 @@
 /**
  * Stage 8: the phone app's web export in Supabase mode, at a Pixel 7 size, against a
- * LOCAL Supabase stack with the dummy seed users. Needs a fresh 'supabase db reset' (it
+ * Supabase stack with the dummy seed users: local by default; for the hosted project (dummy data
+ * only) set TEST_PASSWORD and SUPABASE_HOST, and clean up after with supabase/tests/tools/hosted-test-cleanup.sh.
+ * Locally it needs a fresh 'supabase db reset' (it
  * uploads fixed dummy files, which the duplicate check refuses the second time).
  * Build and serve: see docs/SUPABASE_STAGE_8.md. Run: FIXTURES=<dir> node test/e2e-supabase.cjs
  */
@@ -8,6 +10,8 @@ const { chromium, devices } = require('playwright');
 const FX = process.env.FIXTURES; // the OCR fixtures folder (lib/ocr-engine/test/run.sh writes it)
 if (!FX) { console.error('Set FIXTURES=<ocr fixtures folder>'); process.exit(2); }
 const BASE = process.env.APP_URL ?? 'http://127.0.0.1:19940';
+const PASSWORD = process.env.TEST_PASSWORD ?? 'Dummy-Passw0rd!';
+const SB_HOST = process.env.SUPABASE_HOST ?? '127.0.0.1:54321'; // used to pick out Supabase calls
 const results = [];
 const ok = (name, pass, extra = '') => { results.push(pass); console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}${extra ? ' — ' + extra : ''}`); };
 const text = async (p) => (await p.locator('body').innerText()).replace(/\s+/g, ' ');
@@ -16,17 +20,18 @@ async function waitText(p, re, ms = 15000) { const t0 = Date.now(); while (Date.
 async function signIn(p, email) {
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
   await tid(p, 'input-auth-email').fill(email);
-  await tid(p, 'input-auth-password').fill('Dummy-Passw0rd!');
+  await tid(p, 'input-auth-password').fill(PASSWORD);
   await tid(p, 'button-auth-submit').click();
   return waitText(p, /Your books, clearly/);
 }
 (async () => {
-  const b = await chromium.launch();
+  // In a proxied cloud session the browser must use the proxy to reach a hosted project.
+  const b = await chromium.launch(process.env.HTTPS_PROXY && !SB_HOST.startsWith('127.') ? { proxy: { server: process.env.HTTPS_PROXY, bypass: '127.0.0.1,localhost' } } : {});
   const ctx = await b.newContext({ ...devices['Pixel 7'] });
   const p = await ctx.newPage();
   const errs = []; const net = [];
   p.on('pageerror', (e) => { if (!/Minified React error #418/.test(e.message)) errs.push(e.message.slice(0, 160)); });
-  p.on('response', (r) => { const u = r.url(); if (u.includes(':54321')) net.push(`${r.status()} ${r.request().method()} ${u.replace(/^.*:54321/, '').split('?')[0]}`); });
+  p.on('response', (r) => { const u = r.url(); if (u.includes(SB_HOST)) net.push(`${r.status()} ${r.request().method()} ${u.split(SB_HOST)[1].split('?')[0]}`); });
   const tag = `M${Date.now().toString(36)}`;
 
   // --- sign-in errors
@@ -38,8 +43,8 @@ async function signIn(p, email) {
   await tid(p, 'button-switch-auth-mode').click();
   await tid(p, 'input-business-name').fill('Uninvited Ltd');
   await tid(p, 'input-auth-email').fill(`not.invited.${tag}@lecova.test`);
-  await tid(p, 'input-auth-password').fill('Dummy-Passw0rd!');
-  await tid(p, 'input-auth-confirm-password').fill('Dummy-Passw0rd!');
+  await tid(p, 'input-auth-password').fill(PASSWORD);
+  await tid(p, 'input-auth-confirm-password').fill(PASSWORD);
   await tid(p, 'button-auth-submit').click();
   const refused = await waitText(p, /not (been )?invited|invite[- ]only beta\. Ask|isn't on the invite|not on the (invite|beta) list/i);
   const alert = await p.locator('[role=alert]').allInnerTexts().catch(() => []);
@@ -133,7 +138,7 @@ async function signIn(p, email) {
   }
   ok(`deciding all ${rows} lines (2 import, rest skip) updates the count`, await waitText(p, /Import 2 line/), (await text(p)).match(/Import \d+ line/)?.[0]);
   await tid(p, 'button-import-commit').click();
-  await p.waitForTimeout(3000);
+  ok('the import confirms how many lines were added', await waitText(p, /2 transaction\(s\) added/, 30000));
   await p.goto(BASE + '/import', { waitUntil: 'networkidle' });
   ok('the statement is now listed as imported', await waitText(p, /CSV statement · 30 lines.*imported/), (await text(p)).match(/CSV statement[^·]*·[^·]*·[^·]*·\s*\w+/)?.[0]);
 

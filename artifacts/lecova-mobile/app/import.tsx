@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { Pressable, Text, View } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import type { ImportBatchDto, ImportRowDto } from '@workspace/contracts';
@@ -10,17 +11,46 @@ import { useColors } from '@/hooks/useColors';
 function Review({ id, onBack }: { id: string; onBack: () => void }) {
   const colors = useColors();
   const batch = useApiQuery<ImportBatchDto>(`/imports/${id}`);
-  const decide = useApiMutation((rows: { id: string; decision: ImportRowDto['decision']; kind?: 'income' | 'expense'; category?: string }[]) => api(`/imports/${id}/rows`, { method: 'PATCH', body: { rows } }));
   const commit = useApiMutation(() => api<{ created: number }>(`/imports/${id}/commit`, { method: 'POST' }));
+  const qc = useQueryClient();
+  // Each tap shows at once and is saved in the background. Saves for the same line run one after
+  // another (so two quick taps reach the server in order); different lines save in parallel. Waiting for a reload of every screen after each tap
+  // made the buttons and the count lag by many seconds on a slow connection (found in stage 10).
+  const [edits, setEdits] = useState<Record<string, ImportRowDto['decision']>>({});
+  const [saving, setSaving] = useState(0);
+  const [saveError, setSaveError] = useState('');
+  const queues = useRef<Record<string, Promise<unknown>>>({});
+  const [importing, setImporting] = useState(false);
   const [done, setDone] = useState<number | null>(null);
   if (batch.isLoading) return <LoadingState />;
   if (batch.isError || !batch.data) return <ErrorState onRetry={() => void batch.refetch()} />;
   const b = batch.data;
-  const rows = b.rows ?? [];
+  const rows = (b.rows ?? []).map((r) => (edits[r.id] ? { ...r, decision: edits[r.id] } : r));
   const toImport = rows.filter((r) => r.decision === 'import' && !r.transactionId).length;
   const set = (r: ImportRowDto, decision: ImportRowDto['decision']) => {
     const kind = r.kind ?? (r.moneyIn ? 'income' : 'expense');
-    decide.mutate([{ id: r.id, decision, kind, category: r.category ?? r.suggestedCategory ?? (kind === 'income' ? 'Other business income' : 'Other allowable costs') }]);
+    const row = { id: r.id, decision, kind, category: r.category ?? r.suggestedCategory ?? (kind === 'income' ? 'Other business income' : 'Other allowable costs') };
+    setEdits((e) => ({ ...e, [r.id]: decision }));
+    setSaveError('');
+    setSaving((n) => n + 1);
+    queues.current[r.id] = (queues.current[r.id] ?? Promise.resolve())
+      .then(() => api(`/imports/${id}/rows`, { method: 'PATCH', body: { rows: [row] } }))
+      .catch(() => {
+        setSaveError('A choice could not be saved. Check your connection; the lines below show what is saved.');
+        setEdits((e) => { const { [r.id]: _dropped, ...rest } = e; return rest; });
+        void qc.invalidateQueries({ queryKey: [`/imports/${id}`] });
+      })
+      .finally(() => setSaving((n) => n - 1));
+  };
+  const importNow = async () => {
+    setImporting(true);
+    try {
+      await Promise.all(Object.values(queues.current)); // every choice is on the server before importing
+      setDone((await commit.mutateAsync(undefined)).created);
+      setEdits({});
+    } finally {
+      setImporting(false);
+    }
   };
   return (
     <>
@@ -28,6 +58,7 @@ function Review({ id, onBack }: { id: string; onBack: () => void }) {
       {b.balanceCheck ? <Notice>{b.balanceCheck.message}</Notice> : null}
       {b.warnings.map((w) => <Notice key={w}>{w}</Notice>)}
       {done !== null ? <Notice>{done} transaction(s) added to your books.</Notice> : null}
+      {saveError ? <Notice>{saveError}</Notice> : null}
       <Small>Tap Import or Skip on each line. Likely duplicates are already set to Skip. Nothing is added until you press the button at the bottom.</Small>
       {rows.map((r) => (
         <Card key={r.id} style={{ gap: 6, opacity: r.decision === 'skip' ? 0.6 : 1 }}>
@@ -45,7 +76,8 @@ function Review({ id, onBack }: { id: string; onBack: () => void }) {
           ) : null}
         </Card>
       ))}
-      {b.status === 'review' ? <ActionButton title={commit.isPending ? 'Importing…' : `Import ${toImport} line(s)`} icon="check" disabled={!toImport || commit.isPending} onPress={async () => setDone((await commit.mutateAsync(undefined)).created)} testID="button-import-commit" /> : null}
+      {saving > 0 ? <Small>Saving your choices…</Small> : null}
+      {b.status === 'review' ? <ActionButton title={importing ? 'Importing…' : `Import ${toImport} line(s)`} icon="check" disabled={!toImport || importing} onPress={importNow} testID="button-import-commit" /> : null}
     </>
   );
 }

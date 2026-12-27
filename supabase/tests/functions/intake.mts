@@ -11,11 +11,15 @@ const { createCanvas } = need("@napi-rs/canvas");
 const PDFDocument = need("pdfkit");
 const ExcelJS = need("exceljs");
 
-const API = "http://127.0.0.1:54321";
+const API = process.env.SUPABASE_API ?? "http://127.0.0.1:54321";
+// Local by default. To run against a hosted project with dummy data only: SUPABASE_API, TEST_PASSWORD and
+// SQL_CMD="python3 supabase/tests/tools/hosted-sql.py" (with HOSTED_PROJECT_REF set).
+const PASSWORD = process.env.TEST_PASSWORD ?? "Dummy-Passw0rd!";
+const SQL_CMD = process.env.SQL_CMD ?? "docker exec -i supabase_db_lecova-local psql -U postgres -Atq";
 const ANON = process.env.ANON!;
 const A = "aaaaaaaa-0000-4000-8000-000000000001", B = "bbbbbbbb-0000-4000-8000-000000000002";
 if (!ANON) throw new Error("Set ANON");
-const sql = (q: string) => execSync("docker exec -i supabase_db_lecova-local psql -U postgres -Atq", { input: q }).toString().trim();
+const sql = (q: string) => execSync(SQL_CMD, { input: q }).toString().trim();
 
 let pass = 0, fail = 0;
 function check(name: string, cond: unknown, info?: unknown) {
@@ -23,7 +27,7 @@ function check(name: string, cond: unknown, info?: unknown) {
   console.log(`${cond ? "PASS" : "FAIL"}  ${name}${cond ? "" : "  -> " + String(JSON.stringify(info)).slice(0, 400)}`);
 }
 async function token(email: string) {
-  const r = await fetch(`${API}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: ANON, "Content-Type": "application/json" }, body: JSON.stringify({ email, password: "Dummy-Passw0rd!" }) });
+  const r = await fetch(`${API}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: ANON, "Content-Type": "application/json" }, body: JSON.stringify({ email, password: PASSWORD }) });
   return (await r.json()).access_token as string;
 }
 async function upload(tok: string, key: string, body: Buffer, declared: string) {
@@ -54,7 +58,7 @@ const exe = Buffer.concat([Buffer.from("MZ"), Buffer.alloc(512, 0x90)]);
 // Carol: a viewer of Alice's business (can read its files, cannot upload).
 sql(`insert into public.beta_invites (email, note) values ('carol.viewer@lecova.test','dummy') on conflict do nothing;
 insert into auth.users (instance_id,id,aud,role,email,encrypted_password,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at,confirmation_token,recovery_token,email_change_token_new,email_change,email_change_token_current,phone_change,phone_change_token,reauthentication_token)
- values ('00000000-0000-0000-0000-000000000000','33333333-3333-4333-8333-333333333333','authenticated','authenticated','carol.viewer@lecova.test',crypt('Dummy-Passw0rd!',gen_salt('bf')),now(),'{"provider":"email","providers":["email"]}','{"full_name":"Carol Viewer (dummy)"}',now(),now(),'','','','','','','','') on conflict do nothing;
+ values ('00000000-0000-0000-0000-000000000000','33333333-3333-4333-8333-333333333333','authenticated','authenticated','carol.viewer@lecova.test',crypt('${PASSWORD}',extensions.gen_salt('bf')),now(),'{"provider":"email","providers":["email"]}','{"full_name":"Carol Viewer (dummy)"}',now(),now(),'','','','','','','','') on conflict do nothing;
 insert into public.business_members (business_id, profile_id, role) values ('${A}','33333333-3333-4333-8333-333333333333','viewer') on conflict do nothing;`);
 const alice = await token("alice.rider@lecova.test"), bob = await token("bob.trader@lecova.test"), carol = await token("carol.viewer@lecova.test");
 let r;
@@ -64,7 +68,9 @@ r = await intake(undefined, {}); check("no token -> 401", r.status === 401, r);
 r = await intake(ANON, {}); check("anon key -> 401", r.status === 401, r);
 r = await intake(alice, {}, "GET"); check("GET -> 405", r.status === 405, r);
 r = await intake(alice, "{oops"); check("bad JSON -> 400", r.status === 400, r);
-r = await intake(alice, { businessId: A, storageKey: "../../etc/passwd", kind: "receipt" }); check("bad storage key -> 400", r.status === 400, r);
+// A path-traversal key is refused: by the function locally (400), or before it is reached by the hosted platform's firewall (403).
+r = await intake(alice, { businessId: A, storageKey: "../../etc/passwd", kind: "receipt" }); check("path-traversal storage key refused (400, or 403 from the hosted firewall)", r.status === 400 || (API !== "http://127.0.0.1:54321" && r.status === 403), r);
+r = await intake(alice, { businessId: A, storageKey: "not-a-valid-key", kind: "receipt" }); check("bad storage key -> 400", r.status === 400, r);
 r = await intake(alice, { businessId: A, storageKey: key(), kind: "selfie" }); check("unknown kind -> 400", r.status === 400, r);
 r = await intake(alice, { businessId: A, storageKey: key(), kind: "receipt" }); check("file never uploaded -> 404", r.status === 404, r);
 

@@ -62,3 +62,25 @@ Legend: **Secret** = must be kept private. **Public** = safe to ship in the brow
 | `FIREBASE_PROJECT_ID` | export | Public | Project to read. |
 | `FIRESTORE_ACCESS_TOKEN` | export | Secret | Short-lived OAuth token with **read** access (e.g. `gcloud auth print-access-token`). Do not store it. |
 | `LECOVA_MIGRATION_APPROVED` | apply | Config | Must be `yes` to write. Set only for the approved run. |
+
+## Hosted Supabase project (stage 10)
+
+The project's own settings, kept in Supabase and never in this repository:
+
+| Name | Where | Kind | Purpose |
+|---|---|---|---|
+| Publishable key (`sb_publishable_…`) | App builds (`VITE_SUPABASE_ANON_KEY`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`) | Public | Recommended key for the web and phone apps. The older `anon` key also works. |
+| Secret key (`sb_secret_…`) | Server-side jobs only | **Secret** | On the hosted project the functions' `SUPABASE_SERVICE_ROLE_KEY` holds this key, so the scheduled `cleanup-uploads` job must send it, alone, as `Authorization: Bearer …`. Never in an app, GitHub or chat. |
+| `ALLOWED_ORIGINS` | Edge Function secret | Config | Not set yet (any website may call the functions; every call still needs a signed-in user's token). Set to the Replit web address at launch. |
+| Supabase personal access token | Operator only | **Secret** | Used by Supabase's management tools to apply migrations and deploy functions. Grants access to all of the account's projects: keep it out of the repository, and revoke it when not needed. |
+
+## Tests against the hosted project (dummy data only)
+
+| Name | Used by | Kind | Purpose |
+|---|---|---|---|
+| `SUPABASE_API` | `supabase/tests/functions/*.m*s` | Config | Project URL. Default: the local stack. |
+| `SQL_CMD` | same | Config | `python3 supabase/tests/tools/hosted-sql.py` for the hosted project. Default: the local database container. |
+| `HOSTED_PROJECT_REF`, `SUPABASE_ACCESS_TOKEN` | `hosted-sql.py`, `hosted-test-cleanup.sh` | Config / **Secret** | Which project, and the management token. |
+| `TEST_PASSWORD` | function tests, `e2e-supabase.cjs`, `native-helpers.test.mts` | **Secret** | The hosted dummy accounts' password. It is random and differs from the local one, because the hosted project is reachable from the internet. |
+| `SUPABASE_HOST` | `e2e-supabase.cjs` | Config | Host name of the hosted project, used to pick out its requests. |
+| `SINCE` | `hosted-test-cleanup.sh` | Config | Test run start time; only entries created since then are removed. |

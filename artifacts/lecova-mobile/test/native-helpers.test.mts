@@ -50,13 +50,13 @@ function fakeSecureStore(): SmallStore & { map: Map<string, string> } {
     const res = await fetch(`${url}/auth/v1/token?grant_type=password`, {
       method: 'POST',
       headers: { apikey: process.env.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'alice.rider@lecova.test', password: 'Dummy-Passw0rd!' }),
+      body: JSON.stringify({ email: 'alice.rider@lecova.test', password: process.env.TEST_PASSWORD ?? 'Dummy-Passw0rd!' }),
     });
     if (res.ok) session = await res.text();
     // Close to SecureStore's ~2 KB entry limit already; hosted sessions carry more account data.
-    console.log(`info  a real (local, dummy) Supabase session is ${Buffer.byteLength(session)} bytes`);
-    session += ' '.repeat(Math.max(0, 5000 - session.length));
+    console.log(`info  a real (dummy) Supabase session from ${url} is ${Buffer.byteLength(session)} bytes`);
   }
+  session += ' '.repeat(Math.max(0, 5000 - session.length)); // always larger than one SecureStore entry
   await s.setItem('sb-lecova-auth-token', session);
   check('a large session round-trips exactly', (await s.getItem('sb-lecova-auth-token')) === session);
   check('it is split into several entries', store.map.size > 2, `${store.map.size} entries`);
