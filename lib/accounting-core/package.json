@@ -1,0 +1,21 @@
+{
+  "name": "@workspace/accounting-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LECOVA's accounting engine: ledger and reports (profit and loss, cash flow, tax summary, mileage), the assistant's answers, exports (CSV, Excel) and invoice PDFs. Pure code with no database or server; the Supabase Edge Functions and the Supabase adapter (lib/supabase-api) use it.",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@workspace/api-zod": "workspace:*",
+    "@workspace/contracts": "workspace:*",
+    "@workspace/doc-parsing": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}

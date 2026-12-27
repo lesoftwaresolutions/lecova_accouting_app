@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 
-const need = createRequire(new URL("../../../artifacts/api-server/package.json", import.meta.url));
+const need = createRequire(new URL("../package.json", import.meta.url));
 const { createCanvas } = need("@napi-rs/canvas");
 const PDFDocument = need("pdfkit");
 const ExcelJS = need("exceljs");

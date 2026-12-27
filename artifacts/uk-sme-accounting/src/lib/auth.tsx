@@ -1,21 +1,18 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { BusinessDto, MeDto } from '@workspace/contracts';
-import { ApiError, api, configureApi, currentBusinessId, resetApiCache, setBusinessId } from './api';
+import { ApiError, api, currentBusinessId, resetApiCache, setBusinessId } from './api';
 import { authBackend, type AuthUser } from './auth-backends';
-import { devBypassAvailable } from './firebase';
 
 export type AuthStatus = 'starting' | 'signed_out' | 'not_invited' | 'unverified' | 'needs_business' | 'ready' | 'error' | 'unconfigured' | 'recovery';
 
 interface AuthState {
   status: AuthStatus;
   user: AuthUser | null;
-  devEmail: string | null;
   me: MeDto | null;
   business: BusinessDto | null;
   error: string | null;
   isAdmin: boolean;
-  signInDev: (email: string) => void;
   signOut: () => Promise<void>;
   selectBusiness: (id: string) => void;
   refresh: () => Promise<unknown>;
@@ -24,16 +21,12 @@ interface AuthState {
 }
 
 const AuthContext = createContext<AuthState | null>(null);
-const DEV_KEY = 'lecova.devEmail';
-// The development sign-in only exists for a local API server, never with Supabase.
-const devAllowed = devBypassAvailable && authBackend.kind === 'firebase';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [ready, setReady] = useState(!authBackend.configured);
   const [recovery, setRecovery] = useState(false);
-  const [devEmail, setDevEmail] = useState<string | null>(devAllowed ? localStorage.getItem(DEV_KEY) : null);
   const [selected, setSelected] = useState<string | null>(currentBusinessId());
 
   useEffect(() => {
@@ -51,17 +44,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
   }, [queryClient]);
 
-  useEffect(() => {
-    configureApi({ getToken: () => (user ? authBackend.token() : Promise.resolve(null)), devEmail: user ? null : devEmail });
-  }, [user, devEmail]);
-
-  const signedIn = Boolean(user || devEmail);
+  const signedIn = Boolean(user);
   const me = useQuery({
-    queryKey: ['me', user?.id ?? devEmail],
-    queryFn: async () => {
-      configureApi({ getToken: () => (user ? authBackend.token() : Promise.resolve(null)), devEmail: user ? null : devEmail });
-      return api<MeDto>('/me');
-    },
+    queryKey: ['me', user?.id],
+    queryFn: () => api<MeDto>('/me'),
     enabled: ready && signedIn && !recovery,
     retry: (count, err) => !(err instanceof ApiError && [401, 403].includes(err.status)) && count < 2,
   });
@@ -74,7 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   let status: AuthStatus;
   let error: string | null = null;
-  if (!authBackend.configured && !devAllowed) status = 'unconfigured';
+  if (!authBackend.configured) status = 'unconfigured';
   else if (!ready) status = 'starting';
   else if (recovery && user) status = 'recovery';
   else if (!signedIn) status = 'signed_out';
@@ -91,8 +77,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async () => {
     await authBackend.signOut();
-    localStorage.removeItem(DEV_KEY);
-    setDevEmail(null);
     setRecovery(false);
     setBusinessId(null);
     setSelected(null);
@@ -104,15 +88,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       status,
       user,
-      devEmail,
       me: me.data ?? null,
       business,
       error,
       isAdmin: Boolean(me.data?.isAdmin),
-      signInDev: (email) => {
-        localStorage.setItem(DEV_KEY, email);
-        setDevEmail(email);
-      },
       signOut,
       selectBusiness: (id) => {
         setBusinessId(id);
@@ -122,7 +101,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       refresh: () => me.refetch(),
       finishRecovery: () => setRecovery(false),
     }),
-    [status, user, devEmail, me, business, error, signOut, queryClient],
+    [status, user, me, business, error, signOut, queryClient],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

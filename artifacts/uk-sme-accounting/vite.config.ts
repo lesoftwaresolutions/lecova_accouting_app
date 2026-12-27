@@ -29,8 +29,6 @@ if (!basePath) {
 
 export default defineConfig({
   base: basePath,
-  // Firebase web config is public by design; reuse the EXPO_PUBLIC_ values already set for the mobile app.
-  envPrefix: ['VITE_', 'EXPO_PUBLIC_FIREBASE_'],
   plugins: [
     react(),
     tailwindcss(),
@@ -74,8 +72,6 @@ export default defineConfig({
     fs: {
       strict: true,
     },
-    // Local development outside Replit: forward /api to a locally running API server.
-    ...(process.env.API_PROXY_TARGET ? { proxy: { '/api': { target: process.env.API_PROXY_TARGET, changeOrigin: false } } } : {}),
   },
   preview: {
     port,

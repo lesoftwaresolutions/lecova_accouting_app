@@ -4,7 +4,8 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { chunkedStorage } from '@/lib/chunked-store';
 
 /**
- * The LECOVA Supabase project, used when EXPO_PUBLIC_DATA_BACKEND=supabase.
+ * The LECOVA Supabase project: the app's only backend (Auth, database,
+ * Storage, Edge Functions).
  *
  * EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY are public client
  * values: the anon key only allows what Row Level Security lets a signed-in
@@ -16,13 +17,10 @@ import { chunkedStorage } from '@/lib/chunked-store';
  */
 export const supabaseUrl = (process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').trim().replace(/\/+$/, '');
 export const supabaseAnonKey = (process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '').trim();
-/** Asked for in the build. A build that asks but lacks the settings shows "not configured"; it never falls back to Firestore. */
-export const supabaseMode = process.env.EXPO_PUBLIC_DATA_BACKEND === 'supabase';
 export const supabaseConfigured = /^https?:\/\//.test(supabaseUrl) && supabaseAnonKey.length > 0;
 
-// Supabase's client needs a complete URL implementation on React Native. Loaded
-// only in Supabase mode, so the Firestore and API-server modes run exactly as before.
-if (supabaseMode && Platform.OS !== 'web') {
+// Supabase's client needs a complete URL implementation on React Native.
+if (Platform.OS !== 'web') {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   require('react-native-url-polyfill/auto');
 }
@@ -30,7 +28,7 @@ if (supabaseMode && Platform.OS !== 'web') {
 // The session is split into pieces small enough for SecureStore (see chunked-store.ts).
 const secureStorage = chunkedStorage(SecureStore);
 
-export const supabase: SupabaseClient | null = supabaseMode && supabaseConfigured
+export const supabase: SupabaseClient | null = supabaseConfigured
   ? createClient(supabaseUrl, supabaseAnonKey, {
       auth: {
         // Web export: the browser's own storage, as the web app does.

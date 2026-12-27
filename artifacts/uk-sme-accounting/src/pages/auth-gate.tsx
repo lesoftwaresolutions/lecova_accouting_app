@@ -5,7 +5,6 @@ import { Field, Notice } from '@/components/kit';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { authBackend } from '@/lib/auth-backends';
-import { devBypassAvailable } from '@/lib/firebase';
 
 function Screen({ children }: { children: ReactNode }) {
   return (
@@ -20,7 +19,6 @@ function Screen({ children }: { children: ReactNode }) {
 
 export function SignIn() {
   const auth = authBackend.configured ? authBackend : null;
-  const { signInDev } = useAuth();
   const [mode, setMode] = useState<'signin' | 'create' | 'reset'>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -44,15 +42,12 @@ export function SignIn() {
     e.preventDefault();
     setError(null);
     setInfo(null);
-    if (!auth) {
-      if (devBypassAvailable) signInDev(email.trim().toLowerCase());
-      return;
-    }
+    if (!auth) return;
     setBusy(true);
     try {
       if (mode === 'signin') await auth.signIn(email.trim(), password);
       else if (mode === 'create') {
-        if (password.length < 8) throw Object.assign(new Error(), { code: auth.kind === 'firebase' ? 'weak-password' : 'weak_password' });
+        if (password.length < 8) throw Object.assign(new Error(), { code: 'weak_password' });
         const result = await auth.signUp(email.trim(), password);
         if (result === 'check_email') {
           setInfo(`We sent a link to ${email.trim()}. Open it to confirm your email, then sign in here.`);
@@ -77,7 +72,6 @@ export function SignIn() {
       <p className="subhead" style={{ marginBottom: 18 }}>
         {mode === 'create' ? 'Use the email address your invite was sent to. You will need to verify it before your books open.' : 'Sign in with the same account you use in the LECOVA mobile app.'}
       </p>
-      {!auth && devBypassAvailable && <Notice tone="warn">Development sign-in: no password, only works against a local API with AUTH_DEV_BYPASS enabled.</Notice>}
       <form className="stack" onSubmit={submit}>
         <Field label="Email"><input className="input" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} data-testid="input-email" /></Field>
         {auth && mode !== 'reset' && (
@@ -100,12 +94,12 @@ export function SignIn() {
 }
 
 export function NotInvited() {
-  const { signOut, me, user, devEmail } = useAuth();
+  const { signOut, me, user } = useAuth();
   return (
     <Screen>
       <h1>You're not on the beta list yet</h1>
       <p className="subhead" style={{ marginBottom: 16 }}>
-        LECOVA is in a private, invite-only beta. {user?.email ?? devEmail ?? me?.profile.email} has not been invited, so no data has been stored for it. If you think this is a mistake, ask the person who invited you to check the address.
+        LECOVA is in a private, invite-only beta. {user?.email ?? me?.profile.email} has not been invited, so no data has been stored for it. If you think this is a mistake, ask the person who invited you to check the address.
       </p>
       <button className="button button-ghost" onClick={() => void signOut()}>Sign out</button>
     </Screen>
@@ -245,9 +239,7 @@ export function Unconfigured() {
   return (
     <Screen>
       <h1>Sign-in is not configured</h1>
-      <p className="subhead">{authBackend.kind === 'supabase'
-        ? 'This build has no Supabase configuration. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (the public anon key, never the service-role key) and rebuild.'
-        : 'This build has no Firebase web configuration. Set the EXPO_PUBLIC_FIREBASE_* (or VITE_FIREBASE_*) variables, including the API key, and rebuild.'}</p>
+      <p className="subhead">This build has no Supabase configuration. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (the public anon key, never the service-role key) and rebuild.</p>
     </Screen>
   );
 }

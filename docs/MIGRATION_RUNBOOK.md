@@ -2,6 +2,8 @@
 
 Two separate migrations. **Neither has been run against live data.** Each needs your approval first.
 
+> **Retired in stage 11.** Firebase held only dummy test data, so the owner decided that nothing is migrated (stage 9). The migration tools, the API server and `lib/db` were removed from the code in stage 11. This runbook is kept as a record only; the files it names are in git history (before stage 11).
+
 > **Supabase route (stages 9–12).** The backend is moving to Supabase, so beta data will be moved with `scripts/src/firestore-to-supabase.ts` (export → plan → apply → rollback) instead of section 2 below. The count-only check is `scripts/src/firestore-counts.ts`. See `docs/SUPABASE_STAGE_9.md`. Sections 1–2 describe the earlier Replit PostgreSQL route and are kept for reference.
 
 ## 1. Database schema: `lib/db/migrations/0001_shared_backend.sql`

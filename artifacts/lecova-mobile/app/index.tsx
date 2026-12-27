@@ -1,12 +1,12 @@
 import { Redirect } from 'expo-router';
-import { FirebaseSetupScreen, LoadingState, Page } from '@/components/lecova-ui';
+import { LoadingState, Page, SetupScreen } from '@/components/lecova-ui';
 import { useAuth } from '@/providers/auth-provider';
 
 export default function IndexRoute() {
   const { user, loading, configured, accountStatus } = useAuth();
 
   if (!configured) {
-    return <FirebaseSetupScreen />;
+    return <SetupScreen />;
   }
 
   if (loading || accountStatus === 'loading') {
@@ -18,7 +18,7 @@ export default function IndexRoute() {
   }
 
   if (!user) return <Redirect href="/(auth)" />;
-  // Shared-backend mode: invite, email verification and business set-up are checked by the API.
-  if (accountStatus !== 'legacy' && accountStatus !== 'ready') return <Redirect href="/account" />;
+  // Invite, email confirmation and business set-up are checked by the backend.
+  if (accountStatus !== 'ready') return <Redirect href="/account" />;
   return <Redirect href="/(tabs)" />;
 }

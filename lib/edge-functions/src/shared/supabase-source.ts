@@ -5,8 +5,8 @@
  * fixed-scale strings, timestamps as Date.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Business, Invoice, Transaction } from "@workspace/db";
-import type { Ledger, LedgerSource } from "../../../../artifacts/api-server/src/services/ledger-core";
+import type { Business, Invoice, Transaction } from "@workspace/accounting-core/records";
+import type { Ledger, LedgerSource } from "@workspace/accounting-core/ledger-core";
 import { HttpError } from "./http";
 import { toRow } from "@workspace/supabase-api/rows";
 

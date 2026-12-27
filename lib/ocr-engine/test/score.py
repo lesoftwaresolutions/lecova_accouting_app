@@ -1,10 +1,12 @@
 """Scores each reading against the known values of the dummy documents, and
-compares the on-device engine (web and mobile) with the API server.
+compares the on-device engine (web and mobile) with the readings the old API
+server gave for the same documents (server-reference.json, recorded in stage 11
+before the API server was removed).
    python3 score.py <fixtures folder>   (exit 1 if the engine is worse than the server)"""
 import json, sys, os
 d = sys.argv[1]
 truth = json.load(open(os.path.join(d, "truth.json")))
-express = {k: v["result"] for k, v in json.load(open(os.path.join(d, "express.json"))).items()}
+express = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "server-reference.json")))
 eng = json.load(open(os.path.join(d, "engine.json")))
 paths = {"server": express, "web": {k: v.get("result") for k, v in eng["web"].items()}, "mobile": {k: v.get("result") for k, v in eng["mobile"].items()}}
 

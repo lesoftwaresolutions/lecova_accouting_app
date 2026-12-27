@@ -42,7 +42,7 @@ function useRouteGuard() {
     if (PUBLIC_SEGMENTS.has(first)) return;
     if (!configured) { router.replace('/'); return; }
     if (loading || accountStatus === 'loading') return;
-    if (!user || (accountStatus !== 'legacy' && accountStatus !== 'ready')) router.replace('/');
+    if (!user || accountStatus !== 'ready') router.replace('/');
   }, [configured, loading, accountStatus, user, first, router]);
 }
 

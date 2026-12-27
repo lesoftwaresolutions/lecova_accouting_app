@@ -22,7 +22,6 @@ import {
   listTransactions,
 } from '@/lib/finance';
 import { useAuth } from '@/providers/auth-provider';
-import { apiMode } from '@/lib/api';
 
 const TOOLS = [
   { title: 'Scan a receipt', icon: 'camera', href: '/scan' },
@@ -197,18 +196,16 @@ export default function HomeScreen() {
               />
             </View>
           </View>
-          {apiMode ? (
-            <>
-              <SectionTitle title="More tools" />
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-                {TOOLS.map((t) => (
-                  <View key={t.href} style={{ width: '48%' }}>
-                    <ActionButton title={t.title} icon={t.icon} tone="secondary" onPress={() => router.push(t.href)} testID={`button-tool-${t.href.slice(1)}`} />
-                  </View>
-                ))}
-              </View>
-            </>
-          ) : null}
+          <>
+            <SectionTitle title="More tools" />
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+              {TOOLS.map((t) => (
+                <View key={t.href} style={{ width: '48%' }}>
+                  <ActionButton title={t.title} icon={t.icon} tone="secondary" onPress={() => router.push(t.href)} testID={`button-tool-${t.href.slice(1)}`} />
+                </View>
+              ))}
+            </View>
+          </>
           <SectionTitle title="Recent transactions" />
           {yearTransactions.length === 0 ? (
             <Card>

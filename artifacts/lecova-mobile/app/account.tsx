@@ -24,7 +24,7 @@ export default function AccountGate() {
   const [message, setMessage] = useState('');
 
   if (!user) return <Redirect href="/" />;
-  if (accountStatus === 'ready' || accountStatus === 'legacy') return <Redirect href="/(tabs)" />;
+  if (accountStatus === 'ready') return <Redirect href="/(tabs)" />;
 
   const signOutButton = <ActionButton title="Sign out" tone="secondary" onPress={() => void signOutUser().then(() => router.replace('/(auth)'))} testID="button-gate-sign-out" />;
 

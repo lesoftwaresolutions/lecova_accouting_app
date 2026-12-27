@@ -17,7 +17,6 @@ import { Feather } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollViewCompat';
-import { supabaseMode } from '@/lib/supabase';
 
 type FeatherName = ComponentProps<typeof Feather>['name'];
 
@@ -571,67 +570,22 @@ export function ErrorState({
   );
 }
 
-export function FirebaseSetupScreen() {
+export function SetupScreen() {
   const colors = useColors();
-  if (supabaseMode) {
-    return (
-      <Page contentStyle={{ flexGrow: 1, justifyContent: 'center' }}>
-        <BrandHeader
-          eyebrow="Private beta setup"
-          title="Connect LECOVA's Supabase project."
-          description="This build is set to use Supabase but has no connection settings. Add them and restart the app."
-        />
-        <Card>
-          <Text style={{ color: colors.foreground, fontFamily: 'Manrope_700Bold', fontSize: 17 }}>Required app configuration</Text>
-          {['EXPO_PUBLIC_SUPABASE_URL', 'EXPO_PUBLIC_SUPABASE_ANON_KEY'].map((key) => (
-            <Text key={key} style={{ color: colors.secondaryForeground, fontFamily: 'DMSans_500Medium', fontSize: 11 }}>{key}</Text>
-          ))}
-        </Card>
-        <Notice>Use the project's public anon key. Never put the service-role key in the app.</Notice>
-      </Page>
-    );
-  }
   return (
     <Page contentStyle={{ flexGrow: 1, justifyContent: 'center' }}>
       <BrandHeader
         eyebrow="Private beta setup"
-        title="Connect your Firebase project."
-        description="The mobile app is ready for its private data connection. Add the Firebase web app configuration to this Replit project to enable sign-in and Firestore."
+        title="Connect LECOVA's Supabase project."
+        description="This build has no Supabase connection settings. Add them and restart the app."
       />
       <Card>
-        <Text
-          style={{
-            color: colors.foreground,
-            fontFamily: 'Manrope_700Bold',
-            fontSize: 17,
-          }}
-        >
-          Required app configuration
-        </Text>
-        {[
-          'EXPO_PUBLIC_FIREBASE_API_KEY',
-          'EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN',
-          'EXPO_PUBLIC_FIREBASE_PROJECT_ID',
-          'EXPO_PUBLIC_FIREBASE_APP_ID',
-          'EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID',
-        ].map((key) => (
-          <Text
-            key={key}
-            style={{
-              color: colors.secondaryForeground,
-              fontFamily: 'DMSans_500Medium',
-              fontSize: 11,
-            }}
-          >
-            {key}
-          </Text>
+        <Text style={{ color: colors.foreground, fontFamily: 'Manrope_700Bold', fontSize: 17 }}>Required app configuration</Text>
+        {['EXPO_PUBLIC_SUPABASE_URL', 'EXPO_PUBLIC_SUPABASE_ANON_KEY'].map((key) => (
+          <Text key={key} style={{ color: colors.secondaryForeground, fontFamily: 'DMSans_500Medium', fontSize: 11 }}>{key}</Text>
         ))}
       </Card>
-      <Notice>
-        Enable Email/Password sign-in and create a Firestore database on the
-        Firebase Spark plan. Apply the included Firestore rules before use. Do
-        not add a service-account private key to the mobile app.
-      </Notice>
+      <Notice>Use the project's public anon key. Never put the service-role key in the app.</Notice>
     </Page>
   );
 }

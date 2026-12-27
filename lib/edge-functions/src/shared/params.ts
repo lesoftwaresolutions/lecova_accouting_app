@@ -1,6 +1,6 @@
 /** Query parameters with the API server's rules and messages. */
-import type { Business } from "@workspace/db";
-import { currentTaxYear, isTaxYear, periodForBusiness, taxYearRange, todayISO } from "../../../../artifacts/api-server/src/lib/periods";
+import type { Business } from "@workspace/accounting-core/records";
+import { currentTaxYear, isTaxYear, periodForBusiness, taxYearRange, todayISO } from "@workspace/accounting-core/periods";
 import { badRequest } from "./http";
 
 export function param(url: URL, name: string): string | undefined {

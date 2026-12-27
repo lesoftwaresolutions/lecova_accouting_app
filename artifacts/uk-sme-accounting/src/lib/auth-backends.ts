@@ -1,22 +1,11 @@
 /**
- * Sign-in for the web app, behind one small interface so the screens work the
- * same with either backend:
- *   - Supabase Auth, when VITE_DATA_BACKEND=supabase (the LECOVA Supabase project);
- *   - Firebase Authentication otherwise (the current beta), unchanged.
- * Only public client settings are used here (the Supabase anon key and the
- * Firebase web config). Access is enforced by the database and the API.
+ * Sign-in for the web app: Supabase Auth on the LECOVA Supabase project, behind
+ * one small interface the screens use. Only public client settings are used
+ * here (the project URL and the publishable/anon key). Access is enforced by
+ * the database (Row Level Security) and the Edge Functions.
  */
-import {
-  createUserWithEmailAndPassword,
-  onIdTokenChanged,
-  sendEmailVerification,
-  sendPasswordResetEmail,
-  signInWithEmailAndPassword,
-  signOut as fbSignOut,
-} from 'firebase/auth';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { firebaseAuth, firebaseConfigured } from './firebase';
-import { supabase, supabaseConfigured, useSupabaseBackend } from './supabase';
+import { supabase, supabaseConfigured } from './supabase';
 
 export interface AuthUser {
   id: string;
@@ -27,11 +16,8 @@ export interface AuthUser {
 export type AuthEvent = 'changed' | 'password_recovery';
 
 export interface AuthBackend {
-  kind: 'firebase' | 'supabase';
   configured: boolean;
   onChange(cb: (user: AuthUser | null, event: AuthEvent) => void): () => void;
-  /** Bearer token for the API server (Firebase only; the Supabase client sends its own). */
-  token(): Promise<string | null>;
   signIn(email: string, password: string): Promise<void>;
   /** 'signed_in' if the account is usable now, 'check_email' if a confirmation link was sent first. */
   signUp(email: string, password: string): Promise<'signed_in' | 'check_email'>;
@@ -46,54 +32,6 @@ export interface AuthBackend {
 
 const appUrl = () => `${window.location.origin}${import.meta.env.BASE_URL}`;
 
-function firebaseBackend(): AuthBackend {
-  const auth = firebaseAuth();
-  const toUser = (u: { uid: string; email: string | null; emailVerified: boolean } | null): AuthUser | null =>
-    u ? { id: u.uid, email: u.email, emailVerified: u.emailVerified } : null;
-  return {
-    kind: 'firebase',
-    configured: firebaseConfigured,
-    onChange(cb) {
-      if (!auth) return () => undefined;
-      return onIdTokenChanged(auth, (u) => cb(toUser(u), 'changed'));
-    },
-    token: async () => (auth?.currentUser ? auth.currentUser.getIdToken() : null),
-    async signIn(email, password) {
-      await signInWithEmailAndPassword(auth!, email, password);
-    },
-    async signUp(email, password) {
-      const cred = await createUserWithEmailAndPassword(auth!, email, password);
-      await sendEmailVerification(cred.user);
-      return 'signed_in';
-    },
-    async sendPasswordReset(email) {
-      await sendPasswordResetEmail(auth!, email);
-    },
-    async resendVerification() {
-      if (auth?.currentUser) await sendEmailVerification(auth.currentUser);
-    },
-    async reload() {
-      await auth?.currentUser?.reload();
-      await auth?.currentUser?.getIdToken(true);
-    },
-    async setNewPassword() {
-      throw new Error('Use the link in the reset email.');
-    },
-    async signOut() {
-      if (auth) await fbSignOut(auth);
-    },
-    message(e) {
-      const code = (e as { code?: string })?.code ?? '';
-      if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) return 'That email and password do not match an account.';
-      if (code.includes('email-already-in-use')) return 'There is already an account for this email. Sign in instead.';
-      if (code.includes('weak-password')) return 'Choose a password of at least 8 characters.';
-      if (code.includes('too-many-requests')) return 'Too many attempts. Please wait a few minutes and try again.';
-      if (code.includes('network')) return 'You appear to be offline. Check your connection.';
-      return e instanceof Error ? e.message : 'Something went wrong.';
-    },
-  };
-}
-
 function supabaseBackend(sb: SupabaseClient | null): AuthBackend {
   const toUser = (u: { id: string; email?: string | null; email_confirmed_at?: string | null } | null | undefined): AuthUser | null =>
     u ? { id: u.id, email: u.email ?? null, emailVerified: Boolean(u.email_confirmed_at) } : null;
@@ -101,7 +39,6 @@ function supabaseBackend(sb: SupabaseClient | null): AuthBackend {
     if (error) throw error;
   };
   return {
-    kind: 'supabase',
     configured: supabaseConfigured,
     onChange(cb) {
       if (!sb) return () => undefined;
@@ -111,7 +48,6 @@ function supabaseBackend(sb: SupabaseClient | null): AuthBackend {
       });
       return () => data.subscription.unsubscribe();
     },
-    token: async () => null,
     async signIn(email, password) {
       const { error } = await sb!.auth.signInWithPassword({ email, password });
       check(error);
@@ -157,4 +93,4 @@ function supabaseBackend(sb: SupabaseClient | null): AuthBackend {
   };
 }
 
-export const authBackend: AuthBackend = useSupabaseBackend ? supabaseBackend(supabase) : firebaseBackend();
+export const authBackend: AuthBackend = supabaseBackend(supabase);

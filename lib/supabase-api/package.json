@@ -3,23 +3,31 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Runs the LECOVA API (the same paths and response shapes as the API server) on Supabase: Auth, PostgreSQL with Row Level Security, Storage and Edge Functions. Used by the web app now and the mobile app in stage 8.",
+  "description": "Runs the LECOVA API (the same paths and response shapes the old API server had) on Supabase: Auth, PostgreSQL with Row Level Security, Storage and Edge Functions. The web and phone apps' only data layer.",
   "exports": {
     ".": "./src/index.ts",
     "./rows": "./src/rows.ts"
   },
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:reference": "vitest run --config vitest.config.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.100.0",
+    "@workspace/accounting-core": "workspace:*",
     "@workspace/api-zod": "workspace:*",
     "@workspace/contracts": "workspace:*",
     "@workspace/doc-parsing": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@workspace/db": "workspace:*",
-    "typescript": "~5.9.3"
+    "@types/node": "catalog:",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.23.1",
+    "exceljs": "^4.4.0",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.0",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
   }
 }

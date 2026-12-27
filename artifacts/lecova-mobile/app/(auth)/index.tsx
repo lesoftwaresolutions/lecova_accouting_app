@@ -11,7 +11,6 @@ import {
 } from '@/components/lecova-ui';
 import { useColors } from '@/hooks/useColors';
 import { useAuth } from '@/providers/auth-provider';
-import { apiMode } from '@/lib/api';
 
 type AuthMode = 'sign-in' | 'sign-up';
 
@@ -20,7 +19,6 @@ function authErrorMessage(error: unknown): string {
     typeof error === 'object' && error !== null && 'code' in error
       ? String(error.code)
       : '';
-  // Supabase Auth
   if (code === 'invalid_credentials') return 'That email and password combination was not recognised.';
   if (code === 'email_not_confirmed') return 'Confirm your email address using the link we sent you, then sign in.';
   if (code === 'user_already_exists' || code === 'email_exists') return 'An account already uses this email. Sign in instead.';
@@ -28,21 +26,6 @@ function authErrorMessage(error: unknown): string {
   if (code === 'email_address_invalid') return 'Enter a valid email address.';
   if (code === 'over_request_rate_limit' || code === 'over_email_send_rate_limit') return 'Too many attempts. Please wait a few minutes and try again.';
   if (error instanceof Error && /network request failed|fetch/i.test(error.message)) {
-    return 'A network error interrupted sign-in. Check your connection and retry.';
-  }
-  if (code === 'auth/invalid-credential' || code === 'auth/wrong-password') {
-    return 'That email and password combination was not recognised.';
-  }
-  if (code === 'auth/email-already-in-use') {
-    return 'An account already uses this email. Sign in instead.';
-  }
-  if (code === 'auth/weak-password') {
-    return 'Choose a password with at least six characters.';
-  }
-  if (code === 'auth/invalid-email') {
-    return 'Enter a valid email address.';
-  }
-  if (code === 'auth/network-request-failed') {
     return 'A network error interrupted sign-in. Check your connection and retry.';
   }
   return error instanceof Error
@@ -66,7 +49,7 @@ export default function AuthenticationScreen() {
   if (!configured) return <Redirect href="/" />;
   // Straight to the right place (going through "/" first redirects twice, which the web build does not follow).
   if (!loading && user && accountStatus !== 'loading') {
-    return <Redirect href={accountStatus === 'ready' || accountStatus === 'legacy' ? '/(tabs)' : '/account'} />;
+    return <Redirect href={accountStatus === 'ready' ? '/(tabs)' : '/account'} />;
   }
 
   const isSignUp = mode === 'sign-up';
@@ -239,7 +222,7 @@ export default function AuthenticationScreen() {
           >
             {isSignUp ? 'Sign in' : 'Create an account'}
           </Text>
-          {!isSignUp && sendPasswordReset ? (
+          {!isSignUp ? (
             <Text
               accessibilityRole="button"
               onPress={async () => {
@@ -265,9 +248,7 @@ export default function AuthenticationScreen() {
         </View>
       </Card>
       <Notice>
-        {apiMode
-          ? 'LECOVA is an invite-only beta: use the email address your invite was sent to. Each account sees only its own business records. LECOVA never asks for your online banking login.'
-          : 'Each account can read and change only its own Firestore records. The existing PostgreSQL Rider example is separate and is not imported.'}
+        LECOVA is an invite-only beta: use the email address your invite was sent to. Each account sees only its own business records. LECOVA never asks for your online banking login.
       </Notice>
     </FormPage>
   );

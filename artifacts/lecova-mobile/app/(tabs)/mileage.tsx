@@ -23,7 +23,7 @@ import {
 import { useAuth } from '@/providers/auth-provider';
 import { useColors } from '@/hooks/useColors';
 import type { MileageSummaryDto } from '@workspace/contracts';
-import { api, apiMode } from '@/lib/api';
+import { api } from '@/lib/api';
 
 export default function MileageScreen() {
   const colors = useColors();
@@ -43,20 +43,18 @@ export default function MileageScreen() {
   const summary = useQuery({
     queryKey: ['api', `/mileage/summary?taxYear=${taxYear}`],
     queryFn: () => api<MileageSummaryDto>(`/mileage/summary?taxYear=${taxYear}`),
-    enabled: apiMode && Boolean(uid),
+    enabled: Boolean(uid),
   });
-  // In API mode the claim is worked out per vehicle on the server, so it is
-  // read from the summary rather than added up journey by journey.
-  const totalClaimPence = apiMode
-    ? Math.round((summary.data?.estimatedClaim ?? 0) * 100)
-    : records.reduce((sum, item) => sum + item.amountPence, 0);
+  // The claim is worked out per vehicle by the reports, so it is read from
+  // the summary rather than added up journey by journey.
+  const totalClaimPence = Math.round((summary.data?.estimatedClaim ?? 0) * 100);
 
   return (
     <Page
       refreshing={query.isRefetching}
       onRefresh={() => {
         void query.refetch();
-        if (apiMode) void summary.refetch();
+        void summary.refetch();
       }}
     >
       <BrandHeader
@@ -171,22 +169,11 @@ export default function MileageScreen() {
                 {item.date} · {item.miles.toLocaleString('en-GB')} miles
               </Text>
             </View>
-            <Text
-              style={{
-                color: colors.accentForeground,
-                fontFamily: 'Manrope_700Bold',
-                fontSize: 13,
-              }}
-            >
-              {apiMode ? '' : formatPence(item.amountPence)}
-            </Text>
           </Card>
         ))
       )}
       <Notice>
-        {apiMode
-          ? 'Claims follow the HMRC simplified rate for each vehicle type: cars and vans share one 10,000-mile band, motorcycles are 24p a mile, and bicycles get no simplified mileage deduction for the self-employed. Manage vehicles from Home.'
-          : `Claim estimates use the HMRC simplified car and van rates for ${formatTaxYear(taxYear)}: ${higherMileageRatePence(taxYear)}p for the first 10,000 business miles and 25p after that. Check current HMRC guidance for your circumstances.`}
+        {'Claims follow the HMRC simplified rate for each vehicle type: cars and vans share one 10,000-mile band, motorcycles are 24p a mile, and bicycles get no simplified mileage deduction for the self-employed. Manage vehicles from Home.'}
       </Notice>
     </Page>
   );

@@ -1,12 +1,12 @@
 // HTTP checks for the "documents-intake" Edge Function, against the LOCAL stack
 // only (dummy users and generated dummy files). Run from the repository root:
-//   ANON=... SERVICE=... artifacts/api-server/node_modules/.bin/tsx supabase/tests/functions/intake.mts
+//   ANON=... SERVICE=... lib/ocr-engine/node_modules/.bin/tsx supabase/tests/functions/intake.mts
 // (keys from `supabase status -o json`). Run `supabase db reset` afterwards.
 import { execSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { createRequire } from "node:module";
 
-const need = createRequire(new URL("../../../artifacts/api-server/package.json", import.meta.url));
+const need = createRequire(new URL("../../../lib/ocr-engine/package.json", import.meta.url));
 const { createCanvas } = need("@napi-rs/canvas");
 const PDFDocument = need("pdfkit");
 const ExcelJS = need("exceljs");

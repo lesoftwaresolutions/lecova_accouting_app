@@ -1,0 +1,3407 @@
+{
+ "capturedOn": "2026-12-27",
+ "steps": [
+  {
+   "name": "me before onboarding",
+   "status": 200,
+   "body": {
+    "businesses": [],
+    "isAdmin": false,
+    "profile": {
+     "email": "<email>",
+     "fullName": "parity-ef0ee5f5",
+     "id": "<id1>"
+    }
+   }
+  },
+  {
+   "name": "business: invalid",
+   "status": 400,
+   "body": {
+    "details": {
+     "fieldErrors": {
+      "name": [
+       "Required"
+      ],
+      "type": [
+       "Invalid enum value. Expected 'sole_trader' | 'limited_company' | 'partnership' | 'other', received 'nope'"
+      ]
+     },
+     "formErrors": []
+    },
+    "error": "validation_error",
+    "message": "Some details need attention"
+   }
+  },
+  {
+   "name": "business: create",
+   "status": 201,
+   "body": {
+    "activities": [
+     "food_delivery"
+    ],
+    "address": null,
+    "companyNumber": null,
+    "defaultPaymentTermsDays": 30,
+    "financialYearStartDay": 6,
+    "financialYearStartMonth": 4,
+    "id": "<id2>",
+    "invoicePrefix": "INV",
+    "name": "Parity Deliveries (dummy)",
+    "nextInvoiceNumber": 1,
+    "role": "owner",
+    "taxRegion": "england_wales_ni",
+    "type": "sole_trader",
+    "vatNumber": null,
+    "vatRegistered": false
+   }
+  },
+  {
+   "name": "me",
+   "status": 200,
+   "body": {
+    "businesses": [
+     {
+      "activities": [
+       "food_delivery"
+      ],
+      "address": null,
+      "companyNumber": null,
+      "defaultPaymentTermsDays": 30,
+      "financialYearStartDay": 6,
+      "financialYearStartMonth": 4,
+      "id": "<id2>",
+      "invoicePrefix": "INV",
+      "name": "Parity Deliveries (dummy)",
+      "nextInvoiceNumber": 1,
+      "role": "owner",
+      "taxRegion": "england_wales_ni",
+      "type": "sole_trader",
+      "vatNumber": null,
+      "vatRegistered": false
+     }
+    ],
+    "isAdmin": false,
+    "profile": {
+     "email": "<email>",
+     "fullName": "parity-ef0ee5f5",
+     "id": "<id1>"
+    }
+   }
+  },
+  {
+   "name": "business: update",
+   "status": 200,
+   "body": {
+    "activities": [
+     "food_delivery"
+    ],
+    "address": null,
+    "companyNumber": null,
+    "defaultPaymentTermsDays": 14,
+    "financialYearStartDay": 6,
+    "financialYearStartMonth": 4,
+    "id": "<id2>",
+    "invoicePrefix": "PAR",
+    "name": "Parity Deliveries (dummy)",
+    "nextInvoiceNumber": 1,
+    "role": "owner",
+    "taxRegion": "england_wales_ni",
+    "type": "sole_trader",
+    "vatNumber": null,
+    "vatRegistered": false
+   }
+  },
+  {
+   "name": "contacts: create",
+   "status": 201,
+   "body": {
+    "address": null,
+    "archived": false,
+    "email": "supplier@example.com",
+    "id": "<id3>",
+    "kind": "supplier",
+    "name": "Dummy Supplier Ltd",
+    "notes": null,
+    "phone": null,
+    "vatNumber": null
+   }
+  },
+  {
+   "name": "contacts: create customer",
+   "status": 201,
+   "body": {
+    "address": null,
+    "archived": false,
+    "email": null,
+    "id": "<id4>",
+    "kind": "customer",
+    "name": "Dummy Customer Ltd",
+    "notes": null,
+    "phone": null,
+    "vatNumber": null
+   }
+  },
+  {
+   "name": "contacts: update",
+   "status": 200,
+   "body": {
+    "address": null,
+    "archived": false,
+    "email": "supplier@example.com",
+    "id": "<id3>",
+    "kind": "supplier",
+    "name": "Dummy Supplier Ltd",
+    "notes": null,
+    "phone": "01234 567890",
+    "vatNumber": null
+   }
+  },
+  {
+   "name": "contacts: list",
+   "status": 200,
+   "body": [
+    {
+     "address": null,
+     "archived": false,
+     "email": null,
+     "id": "<id4>",
+     "kind": "customer",
+     "name": "Dummy Customer Ltd",
+     "notes": null,
+     "phone": null,
+     "vatNumber": null
+    },
+    {
+     "address": null,
+     "archived": false,
+     "email": "supplier@example.com",
+     "id": "<id3>",
+     "kind": "supplier",
+     "name": "Dummy Supplier Ltd",
+     "notes": null,
+     "phone": "01234 567890",
+     "vatNumber": null
+    }
+   ]
+  },
+  {
+   "name": "contacts: unknown",
+   "status": 404,
+   "body": {
+    "error": "not_found",
+    "message": "Contact not found"
+   }
+  },
+  {
+   "name": "vehicles: create",
+   "status": 201,
+   "body": {
+    "active": true,
+    "businessUsePercent": 80,
+    "claimMethod": "undecided",
+    "id": "<id5>",
+    "name": "Dummy scooter",
+    "notes": null,
+    "registration": null,
+    "type": "motorcycle"
+   }
+  },
+  {
+   "name": "vehicles: create car",
+   "status": 400,
+   "body": {
+    "details": {
+     "fieldErrors": {
+      "claimMethod": [
+       "Invalid enum value. Expected 'simplified_mileage' | 'actual_costs' | 'undecided', received 'simplified'"
+      ]
+     },
+     "formErrors": []
+    },
+    "error": "validation_error",
+    "message": "Some details need attention"
+   }
+  },
+  {
+   "name": "vehicles: list",
+   "status": 200,
+   "body": [
+    {
+     "active": true,
+     "businessUsePercent": 80,
+     "claimMethod": "undecided",
+     "id": "<id5>",
+     "name": "Dummy scooter",
+     "notes": null,
+     "registration": null,
+     "type": "motorcycle"
+    }
+   ]
+  },
+  {
+   "name": "vehicles: update",
+   "status": 200,
+   "body": {
+    "active": true,
+    "businessUsePercent": 80,
+    "claimMethod": "undecided",
+    "id": "<id5>",
+    "name": "Dummy scooter",
+    "notes": null,
+    "registration": "AB12 CDE",
+    "type": "motorcycle"
+   }
+  },
+  {
+   "name": "tx: income",
+   "status": 201,
+   "body": {
+    "allowable": false,
+    "amount": 312.4,
+    "businessUsePercent": 100,
+    "category": "Platform payouts",
+    "contactId": null,
+    "createdAt": "<ts>",
+    "date": "2025-05-03",
+    "description": "Uber Eats weekly payout",
+    "documentId": null,
+    "excludedFromTotals": false,
+    "exclusionReason": null,
+    "id": "<id6>",
+    "invoiceId": null,
+    "kind": "income",
+    "netAmount": null,
+    "notes": null,
+    "paymentMethod": null,
+    "source": null,
+    "taxYear": "2025-26",
+    "vatAmount": null,
+    "vatRate": null,
+    "vehicleId": null
+   }
+  },
+  {
+   "name": "tx: expense with VAT",
+   "status": 201,
+   "body": {
+    "allowable": true,
+    "amount": 45.1,
+    "businessUsePercent": 80,
+    "category": "Fuel",
+    "contactId": "<id3>",
+    "createdAt": "<ts>",
+    "date": "2025-05-06",
+    "description": "Fuel",
+    "documentId": null,
+    "excludedFromTotals": false,
+    "exclusionReason": null,
+    "id": "<id7>",
+    "invoiceId": null,
+    "kind": "expense",
+    "netAmount": 37.58,
+    "notes": null,
+    "paymentMethod": null,
+    "source": null,
+    "taxYear": "2025-26",
+    "vatAmount": 7.52,
+    "vatRate": null,
+    "vehicleId": "<id5>"
+   }
+  },
+  {
+   "name": "tx: phone",
+   "status": 201,
+   "body": {
+    "allowable": true,
+    "amount": 22,
+    "businessUsePercent": 50,
+    "category": "Phone and internet",
+    "contactId": null,
+    "createdAt": "<ts>",
+    "date": "2025-05-09",
+    "description": "Phone bill",
+    "documentId": null,
+    "excludedFromTotals": false,
+    "exclusionReason": null,
+    "id": "<id8>",
+    "invoiceId": null,
+    "kind": "expense",
+    "netAmount": null,
+    "notes": null,
+    "paymentMethod": null,
+    "source": null,
+    "taxYear": "2025-26",
+    "vatAmount": null,
+    "vatRate": null,
+    "vehicleId": null
+   }
+  },
+  {
+   "name": "tx: not allowable",
+   "status": 201,
+   "body": {
+    "allowable": true,
+    "amount": 70,
+    "businessUsePercent": 100,
+    "category": "Fines and penalties",
+    "contactId": null,
+    "createdAt": "<ts>",
+    "date": "2025-05-10",
+    "description": "Parking fine",
+    "documentId": null,
+    "excludedFromTotals": false,
+    "exclusionReason": null,
+    "id": "<id9>",
+    "invoiceId": null,
+    "kind": "expense",
+    "netAmount": null,
+    "notes": null,
+    "paymentMethod": null,
+    "source": null,
+    "taxYear": "2025-26",
+    "vatAmount": null,
+    "vatRate": null,
+    "vehicleId": null
+   }
+  },
+  {
+   "name": "tx: invalid",
+   "status": 400,
+   "body": {
+    "details": {
+     "fieldErrors": {
+      "amount": [
+       "Amount must be greater than zero"
+      ],
+      "category": [
+       "Required"
+      ],
+      "date": [
+       "Enter a real calendar date"
+      ],
+      "description": [
+       "Required"
+      ]
+     },
+     "formErrors": []
+    },
+    "error": "validation_error",
+    "message": "Some details need attention"
+   }
+  },
+  {
+   "name": "tx: possible duplicate",
+   "status": 409,
+   "body": {
+    "details": {
+     "error": "possible_duplicate",
+     "matches": [
+      {
+       "amount": 45.1,
+       "date": "2025-05-06",
+       "description": "Fuel",
+       "id": "<id7>",
+       "kind": "expense"
+      }
+     ],
+     "message": "A record with the same amount and a similar date already exists. Save anyway if this is a separate transaction."
+    },
+    "error": "possible_duplicate",
+    "message": "A record with the same amount and a similar date already exists. Save anyway if this is a separate transaction."
+   }
+  },
+  {
+   "name": "tx: list",
+   "status": 200,
+   "body": [
+    {
+     "allowable": true,
+     "amount": 70,
+     "businessUsePercent": 100,
+     "category": "Fines and penalties",
+     "contactId": null,
+     "createdAt": "<ts>",
+     "date": "2025-05-10",
+     "description": "Parking fine",
+     "documentId": null,
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "id": "<id9>",
+     "invoiceId": null,
+     "kind": "expense",
+     "netAmount": null,
+     "notes": null,
+     "paymentMethod": null,
+     "source": null,
+     "taxYear": "2025-26",
+     "vatAmount": null,
+     "vatRate": null,
+     "vehicleId": null
+    },
+    {
+     "allowable": true,
+     "amount": 22,
+     "businessUsePercent": 50,
+     "category": "Phone and internet",
+     "contactId": null,
+     "createdAt": "<ts>",
+     "date": "2025-05-09",
+     "description": "Phone bill",
+     "documentId": null,
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "id": "<id8>",
+     "invoiceId": null,
+     "kind": "expense",
+     "netAmount": null,
+     "notes": null,
+     "paymentMethod": null,
+     "source": null,
+     "taxYear": "2025-26",
+     "vatAmount": null,
+     "vatRate": null,
+     "vehicleId": null
+    },
+    {
+     "allowable": true,
+     "amount": 45.1,
+     "businessUsePercent": 80,
+     "category": "Fuel",
+     "contactId": "<id3>",
+     "createdAt": "<ts>",
+     "date": "2025-05-06",
+     "description": "Fuel",
+     "documentId": null,
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "id": "<id7>",
+     "invoiceId": null,
+     "kind": "expense",
+     "netAmount": 37.58,
+     "notes": null,
+     "paymentMethod": null,
+     "source": null,
+     "taxYear": "2025-26",
+     "vatAmount": 7.52,
+     "vatRate": null,
+     "vehicleId": "<id5>"
+    },
+    {
+     "allowable": false,
+     "amount": 312.4,
+     "businessUsePercent": 100,
+     "category": "Platform payouts",
+     "contactId": null,
+     "createdAt": "<ts>",
+     "date": "2025-05-03",
+     "description": "Uber Eats weekly payout",
+     "documentId": null,
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "id": "<id6>",
+     "invoiceId": null,
+     "kind": "income",
+     "netAmount": null,
+     "notes": null,
+     "paymentMethod": null,
+     "source": null,
+     "taxYear": "2025-26",
+     "vatAmount": null,
+     "vatRate": null,
+     "vehicleId": null
+    }
+   ]
+  },
+  {
+   "name": "tx: search",
+   "status": 200,
+   "body": [
+    {
+     "allowable": true,
+     "amount": 45.1,
+     "businessUsePercent": 80,
+     "category": "Fuel",
+     "contactId": "<id3>",
+     "createdAt": "<ts>",
+     "date": "2025-05-06",
+     "description": "Fuel",
+     "documentId": null,
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "id": "<id7>",
+     "invoiceId": null,
+     "kind": "expense",
+     "netAmount": 37.58,
+     "notes": null,
+     "paymentMethod": null,
+     "source": null,
+     "taxYear": "2025-26",
+     "vatAmount": 7.52,
+     "vatRate": null,
+     "vehicleId": "<id5>"
+    }
+   ]
+  },
+  {
+   "name": "tx: kind filter",
+   "status": 200,
+   "body": [
+    {
+     "allowable": false,
+     "amount": 312.4,
+     "businessUsePercent": 100,
+     "category": "Platform payouts",
+     "contactId": null,
+     "createdAt": "<ts>",
+     "date": "2025-05-03",
+     "description": "Uber Eats weekly payout",
+     "documentId": null,
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "id": "<id6>",
+     "invoiceId": null,
+     "kind": "income",
+     "netAmount": null,
+     "notes": null,
+     "paymentMethod": null,
+     "source": null,
+     "taxYear": "2025-26",
+     "vatAmount": null,
+     "vatRate": null,
+     "vehicleId": null
+    }
+   ]
+  },
+  {
+   "name": "tx: get",
+   "status": 200,
+   "body": {
+    "allowable": true,
+    "amount": 45.1,
+    "businessUsePercent": 80,
+    "category": "Fuel",
+    "contactId": "<id3>",
+    "createdAt": "<ts>",
+    "date": "2025-05-06",
+    "description": "Fuel",
+    "documentId": null,
+    "excludedFromTotals": false,
+    "exclusionReason": null,
+    "id": "<id7>",
+    "invoiceId": null,
+    "kind": "expense",
+    "netAmount": 37.58,
+    "notes": null,
+    "paymentMethod": null,
+    "source": null,
+    "taxYear": "2025-26",
+    "vatAmount": 7.52,
+    "vatRate": null,
+    "vehicleId": "<id5>"
+   }
+  },
+  {
+   "name": "tx: update",
+   "status": 200,
+   "body": {
+    "allowable": true,
+    "amount": 24.5,
+    "businessUsePercent": 50,
+    "category": "Phone and internet",
+    "contactId": null,
+    "createdAt": "<ts>",
+    "date": "2025-05-09",
+    "description": "Phone bill",
+    "documentId": null,
+    "excludedFromTotals": false,
+    "exclusionReason": null,
+    "id": "<id8>",
+    "invoiceId": null,
+    "kind": "expense",
+    "netAmount": null,
+    "notes": "Corrected amount",
+    "paymentMethod": null,
+    "source": null,
+    "taxYear": "2025-26",
+    "vatAmount": null,
+    "vatRate": null,
+    "vehicleId": null
+   }
+  },
+  {
+   "name": "tx: delete",
+   "status": 204,
+   "body": null
+  },
+  {
+   "name": "tx: get deleted",
+   "status": 404,
+   "body": {
+    "error": "not_found",
+    "message": "Transaction not found"
+   }
+  },
+  {
+   "name": "tx: unknown",
+   "status": 404,
+   "body": {
+    "error": "not_found",
+    "message": "Transaction not found"
+   }
+  },
+  {
+   "name": "tx: bad id",
+   "status": 404,
+   "body": {
+    "error": "not_found",
+    "message": "Record not found"
+   }
+  },
+  {
+   "name": "journeys: create",
+   "status": 400,
+   "body": {
+    "details": {
+     "fieldErrors": {
+      "vehicleId": [
+       "Invalid uuid"
+      ]
+     },
+     "formErrors": []
+    },
+    "error": "validation_error",
+    "message": "Some details need attention"
+   }
+  },
+  {
+   "name": "journeys: odometer",
+   "status": 400,
+   "body": {
+    "details": {
+     "fieldErrors": {
+      "vehicleId": [
+       "Invalid uuid"
+      ]
+     },
+     "formErrors": []
+    },
+    "error": "validation_error",
+    "message": "Some details need attention"
+   }
+  },
+  {
+   "name": "journeys: private",
+   "status": 400,
+   "body": {
+    "details": {
+     "fieldErrors": {
+      "vehicleId": [
+       "Invalid uuid"
+      ]
+     },
+     "formErrors": []
+    },
+    "error": "validation_error",
+    "message": "Some details need attention"
+   }
+  },
+  {
+   "name": "journeys: offline retry",
+   "status": 201,
+   "body": {
+    "date": "2025-05-11",
+    "endLocation": null,
+    "id": "<id10>",
+    "isBusiness": true,
+    "miles": 3,
+    "notes": null,
+    "odometerEnd": null,
+    "odometerStart": null,
+    "purpose": "Retry",
+    "startLocation": null,
+    "taxYear": "2025-26",
+    "vehicleId": "<id5>"
+   }
+  },
+  {
+   "name": "journeys: offline retry again",
+   "status": 200,
+   "body": {
+    "date": "2025-05-11",
+    "endLocation": null,
+    "id": "<id10>",
+    "isBusiness": true,
+    "miles": 3,
+    "notes": null,
+    "odometerEnd": null,
+    "odometerStart": null,
+    "purpose": "Retry",
+    "startLocation": null,
+    "taxYear": "2025-26",
+    "vehicleId": "<id5>"
+   }
+  },
+  {
+   "name": "journeys: too long",
+   "status": 400,
+   "body": {
+    "details": {
+     "fieldErrors": {
+      "miles": [
+       "Number must be less than or equal to 5000"
+      ]
+     },
+     "formErrors": []
+    },
+    "error": "validation_error",
+    "message": "Some details need attention"
+   }
+  },
+  {
+   "name": "journeys: list",
+   "status": 200,
+   "body": [
+    {
+     "date": "2025-05-11",
+     "endLocation": null,
+     "id": "<id10>",
+     "isBusiness": true,
+     "miles": 3,
+     "notes": null,
+     "odometerEnd": null,
+     "odometerStart": null,
+     "purpose": "Retry",
+     "startLocation": null,
+     "taxYear": "2025-26",
+     "vehicleId": "<id5>"
+    }
+   ]
+  },
+  {
+   "name": "journeys: delete",
+   "status": 404,
+   "body": {
+    "error": "not_found",
+    "message": "Record not found"
+   }
+  },
+  {
+   "name": "mileage summary",
+   "status": 200,
+   "body": {
+    "businessMiles": 3,
+    "estimatedClaim": 0.72,
+    "lines": [
+     {
+      "businessMiles": 3,
+      "claimable": true,
+      "estimatedClaim": 0.72,
+      "explanation": "24p per business mile for motorcycles.",
+      "method": "simplified_mileage",
+      "vehicleId": "<id5>",
+      "vehicleName": "Dummy scooter",
+      "vehicleType": "motorcycle"
+     }
+    ],
+    "notes": [
+     "When you use simplified mileage for a vehicle you cannot also claim its fuel, repairs, insurance or road tax. LECOVA treats those costs as not allowable for that vehicle. Parking and tolls can still be claimed.",
+     "Once you use simplified mileage or capital allowances for a vehicle, HMRC expects you to keep the same method while you use that vehicle in the business.",
+     "Some vehicles have no claim method chosen yet (simplified mileage or actual costs). The mileage estimate assumes simplified mileage until you choose."
+    ],
+    "privateMiles": 0,
+    "rulesVerifiedAt": "2026-12-21",
+    "taxYear": "2025-26"
+   }
+  },
+  {
+   "name": "legacy mileage create",
+   "status": 201,
+   "body": {
+    "amount": 0,
+    "date": "2025-05-12",
+    "id": "<id11>",
+    "miles": 12,
+    "purpose": "Old app journey",
+    "rate": 0,
+    "taxYear": "2025-26"
+   }
+  },
+  {
+   "name": "legacy mileage create invalid",
+   "status": 400,
+   "body": {
+    "error": "bad_request",
+    "message": "[\n  {\n    \"code\": \"too_small\",\n    \"minimum\": 1,\n    \"type\": \"string\",\n    \"inclusive\": true,\n    \"exact\": false,\n    \"message\": \"String must contain at least 1 character(s)\",\n    \"path\": [\n      \"purpose\"\n    ]\n  }\n]"
+   }
+  },
+  {
+   "name": "legacy mileage list",
+   "status": 200,
+   "body": [
+    {
+     "amount": 0.58,
+     "date": "2025-05-12",
+     "id": "<id11>",
+     "miles": 12,
+     "purpose": "Old app journey",
+     "rate": 0.05,
+     "taxYear": "2025-26"
+    },
+    {
+     "amount": 0.14,
+     "date": "2025-05-11",
+     "id": "<id10>",
+     "miles": 3,
+     "purpose": "Retry",
+     "rate": 0.05,
+     "taxYear": "2025-26"
+    }
+   ]
+  },
+  {
+   "name": "invoice: create",
+   "status": 201,
+   "body": {
+    "amountPaid": 0,
+    "clientId": null,
+    "customerAddress": null,
+    "customerEmail": null,
+    "customerName": "Dummy Customer Ltd",
+    "discount": 5,
+    "displayStatus": "draft",
+    "dueDate": "2025-05-29",
+    "duplicatedFromId": null,
+    "id": "<id12>",
+    "incomeTransactionId": null,
+    "invoiceNumber": "PAR-0001",
+    "issueDate": "2025-05-15",
+    "lineItems": [
+     {
+      "description": "Courier work",
+      "gross": 99.99,
+      "net": 99.99,
+      "quantity": 3,
+      "unitPrice": 33.33,
+      "vat": 0,
+      "vatRate": 0
+     },
+     {
+      "description": "Waiting time",
+      "gross": 18,
+      "net": 18,
+      "quantity": 1.5,
+      "unitPrice": 12,
+      "vat": 0,
+      "vatRate": 0
+     }
+    ],
+    "notes": "Thank you",
+    "paidAt": null,
+    "status": "draft",
+    "subtotal": 117.99,
+    "total": 112.99,
+    "vatAmount": 0
+   }
+  },
+  {
+   "name": "invoice: invalid",
+   "status": 400,
+   "body": {
+    "details": {
+     "fieldErrors": {
+      "customerName": [
+       "Required"
+      ],
+      "lineItems": [
+       "Add at least one line"
+      ]
+     },
+     "formErrors": []
+    },
+    "error": "validation_error",
+    "message": "Some details need attention"
+   }
+  },
+  {
+   "name": "invoice: update",
+   "status": 200,
+   "body": {
+    "amountPaid": 0,
+    "clientId": null,
+    "customerAddress": null,
+    "customerEmail": null,
+    "customerName": "Dummy Customer Ltd",
+    "discount": 5,
+    "displayStatus": "draft",
+    "dueDate": "2025-05-29",
+    "duplicatedFromId": null,
+    "id": "<id12>",
+    "incomeTransactionId": null,
+    "invoiceNumber": "PAR-0001",
+    "issueDate": "2025-05-15",
+    "lineItems": [
+     {
+      "description": "Courier work",
+      "gross": 99.99,
+      "net": 99.99,
+      "quantity": 3,
+      "unitPrice": 33.33,
+      "vat": 0,
+      "vatRate": 0
+     },
+     {
+      "description": "Waiting time",
+      "gross": 18,
+      "net": 18,
+      "quantity": 1.5,
+      "unitPrice": 12,
+      "vat": 0,
+      "vatRate": 0
+     }
+    ],
+    "notes": "Thanks again",
+    "paidAt": null,
+    "status": "draft",
+    "subtotal": 117.99,
+    "total": 112.99,
+    "vatAmount": 0
+   }
+  },
+  {
+   "name": "invoice: get",
+   "status": 200,
+   "body": {
+    "amountPaid": 0,
+    "clientId": null,
+    "customerAddress": null,
+    "customerEmail": null,
+    "customerName": "Dummy Customer Ltd",
+    "discount": 5,
+    "displayStatus": "draft",
+    "dueDate": "2025-05-29",
+    "duplicatedFromId": null,
+    "id": "<id12>",
+    "incomeTransactionId": null,
+    "invoiceNumber": "PAR-0001",
+    "issueDate": "2025-05-15",
+    "lineItems": [
+     {
+      "description": "Courier work",
+      "gross": 99.99,
+      "net": 99.99,
+      "quantity": 3,
+      "unitPrice": 33.33,
+      "vat": 0,
+      "vatRate": 0
+     },
+     {
+      "description": "Waiting time",
+      "gross": 18,
+      "net": 18,
+      "quantity": 1.5,
+      "unitPrice": 12,
+      "vat": 0,
+      "vatRate": 0
+     }
+    ],
+    "notes": "Thanks again",
+    "paidAt": null,
+    "status": "draft",
+    "subtotal": 117.99,
+    "total": 112.99,
+    "vatAmount": 0
+   }
+  },
+  {
+   "name": "invoice: pdf",
+   "status": 200,
+   "file": {
+    "name": "PAR-0001.pdf",
+    "type": "application/pdf",
+    "kind": "pdf",
+    "pages": 1,
+    "text": "Parity Deliveries (dummy)                      DRAFT INVOICE\n                                                            Invoice number: PAR-0001\n                                                              Issue date: 15 May 2025\n                                                                Due date: 29 May 2025\n\n\n\nBill to\nDummy Customer Ltd\n\n\n\n\nDescription                         Qty          Unit      VAT               Amount\n\nCourier work                        3            £33.33    0%                  £99.99\n\nWaiting time                        1.5          £12.00    0%                  £18.00\n\n\n                                                            Subtotal         £117.99\n                                                            Discount           -£5.00\n                                                                 VAT           £0.00\n                                                          Total due         £112.99\n\n\nThanks again\n\n\n\n\n                     Generated by LECOVA · PAR-0001\n\f"
+   }
+  },
+  {
+   "name": "invoice: mark sent",
+   "status": 200,
+   "body": {
+    "amountPaid": 0,
+    "clientId": null,
+    "customerAddress": null,
+    "customerEmail": null,
+    "customerName": "Dummy Customer Ltd",
+    "discount": 5,
+    "displayStatus": "overdue",
+    "dueDate": "2025-05-29",
+    "duplicatedFromId": null,
+    "id": "<id12>",
+    "incomeTransactionId": null,
+    "invoiceNumber": "PAR-0001",
+    "issueDate": "2025-05-15",
+    "lineItems": [
+     {
+      "description": "Courier work",
+      "gross": 99.99,
+      "net": 99.99,
+      "quantity": 3,
+      "unitPrice": 33.33,
+      "vat": 0,
+      "vatRate": 0
+     },
+     {
+      "description": "Waiting time",
+      "gross": 18,
+      "net": 18,
+      "quantity": 1.5,
+      "unitPrice": 12,
+      "vat": 0,
+      "vatRate": 0
+     }
+    ],
+    "notes": "Thanks again",
+    "paidAt": null,
+    "status": "sent",
+    "subtotal": 117.99,
+    "total": 112.99,
+    "vatAmount": 0
+   }
+  },
+  {
+   "name": "invoice: part payment",
+   "status": 200,
+   "body": {
+    "amountPaid": 50,
+    "clientId": null,
+    "customerAddress": null,
+    "customerEmail": null,
+    "customerName": "Dummy Customer Ltd",
+    "discount": 5,
+    "displayStatus": "overdue",
+    "dueDate": "2025-05-29",
+    "duplicatedFromId": null,
+    "id": "<id12>",
+    "incomeTransactionId": "<id13>",
+    "invoiceNumber": "PAR-0001",
+    "issueDate": "2025-05-15",
+    "lineItems": [
+     {
+      "description": "Courier work",
+      "gross": 99.99,
+      "net": 99.99,
+      "quantity": 3,
+      "unitPrice": 33.33,
+      "vat": 0,
+      "vatRate": 0
+     },
+     {
+      "description": "Waiting time",
+      "gross": 18,
+      "net": 18,
+      "quantity": 1.5,
+      "unitPrice": 12,
+      "vat": 0,
+      "vatRate": 0
+     }
+    ],
+    "notes": "Thanks again",
+    "paidAt": null,
+    "status": "sent",
+    "subtotal": 117.99,
+    "total": 112.99,
+    "vatAmount": 0
+   }
+  },
+  {
+   "name": "invoice: overpayment",
+   "status": 400,
+   "body": {
+    "error": "bad_request",
+    "message": "The payment is more than the amount outstanding."
+   }
+  },
+  {
+   "name": "invoice: duplicate",
+   "status": 201,
+   "body": {
+    "amountPaid": 0,
+    "clientId": null,
+    "customerAddress": null,
+    "customerEmail": null,
+    "customerName": "Dummy Customer Ltd",
+    "discount": 5,
+    "displayStatus": "draft",
+    "dueDate": "2027-01-10",
+    "duplicatedFromId": "<id12>",
+    "id": "<id14>",
+    "incomeTransactionId": null,
+    "invoiceNumber": "PAR-0002",
+    "issueDate": "2026-12-27",
+    "lineItems": [
+     {
+      "description": "Courier work",
+      "gross": 99.99,
+      "net": 99.99,
+      "quantity": 3,
+      "unitPrice": 33.33,
+      "vat": 0,
+      "vatRate": 0
+     },
+     {
+      "description": "Waiting time",
+      "gross": 18,
+      "net": 18,
+      "quantity": 1.5,
+      "unitPrice": 12,
+      "vat": 0,
+      "vatRate": 0
+     }
+    ],
+    "notes": "Thanks again",
+    "paidAt": null,
+    "status": "draft",
+    "subtotal": 117.99,
+    "total": 112.99,
+    "vatAmount": 0
+   }
+  },
+  {
+   "name": "invoice: void",
+   "status": 200,
+   "body": {
+    "amountPaid": 0,
+    "clientId": null,
+    "customerAddress": null,
+    "customerEmail": null,
+    "customerName": "Dummy Customer Ltd",
+    "discount": 5,
+    "displayStatus": "void",
+    "dueDate": "2027-01-10",
+    "duplicatedFromId": "<id12>",
+    "id": "<id14>",
+    "incomeTransactionId": null,
+    "invoiceNumber": "PAR-0002",
+    "issueDate": "2026-12-27",
+    "lineItems": [
+     {
+      "description": "Courier work",
+      "gross": 99.99,
+      "net": 99.99,
+      "quantity": 3,
+      "unitPrice": 33.33,
+      "vat": 0,
+      "vatRate": 0
+     },
+     {
+      "description": "Waiting time",
+      "gross": 18,
+      "net": 18,
+      "quantity": 1.5,
+      "unitPrice": 12,
+      "vat": 0,
+      "vatRate": 0
+     }
+    ],
+    "notes": "Thanks again",
+    "paidAt": null,
+    "status": "void",
+    "subtotal": 117.99,
+    "total": 112.99,
+    "vatAmount": 0
+   }
+  },
+  {
+   "name": "invoice: void twice",
+   "status": 200,
+   "body": {
+    "amountPaid": 0,
+    "clientId": null,
+    "customerAddress": null,
+    "customerEmail": null,
+    "customerName": "Dummy Customer Ltd",
+    "discount": 5,
+    "displayStatus": "void",
+    "dueDate": "2027-01-10",
+    "duplicatedFromId": "<id12>",
+    "id": "<id14>",
+    "incomeTransactionId": null,
+    "invoiceNumber": "PAR-0002",
+    "issueDate": "2026-12-27",
+    "lineItems": [
+     {
+      "description": "Courier work",
+      "gross": 99.99,
+      "net": 99.99,
+      "quantity": 3,
+      "unitPrice": 33.33,
+      "vat": 0,
+      "vatRate": 0
+     },
+     {
+      "description": "Waiting time",
+      "gross": 18,
+      "net": 18,
+      "quantity": 1.5,
+      "unitPrice": 12,
+      "vat": 0,
+      "vatRate": 0
+     }
+    ],
+    "notes": "Thanks again",
+    "paidAt": null,
+    "status": "void",
+    "subtotal": 117.99,
+    "total": 112.99,
+    "vatAmount": 0
+   }
+  },
+  {
+   "name": "invoices: list",
+   "status": 200,
+   "body": [
+    {
+     "amountPaid": 0,
+     "clientId": null,
+     "customerAddress": null,
+     "customerEmail": null,
+     "customerName": "Dummy Customer Ltd",
+     "discount": 5,
+     "displayStatus": "void",
+     "dueDate": "2027-01-10",
+     "duplicatedFromId": "<id12>",
+     "id": "<id14>",
+     "incomeTransactionId": null,
+     "invoiceNumber": "PAR-0002",
+     "issueDate": "2026-12-27",
+     "lineItems": [
+      {
+       "description": "Courier work",
+       "gross": 99.99,
+       "net": 99.99,
+       "quantity": 3,
+       "unitPrice": 33.33,
+       "vat": 0,
+       "vatRate": 0
+      },
+      {
+       "description": "Waiting time",
+       "gross": 18,
+       "net": 18,
+       "quantity": 1.5,
+       "unitPrice": 12,
+       "vat": 0,
+       "vatRate": 0
+      }
+     ],
+     "notes": "Thanks again",
+     "paidAt": null,
+     "status": "void",
+     "subtotal": 117.99,
+     "total": 112.99,
+     "vatAmount": 0
+    },
+    {
+     "amountPaid": 50,
+     "clientId": null,
+     "customerAddress": null,
+     "customerEmail": null,
+     "customerName": "Dummy Customer Ltd",
+     "discount": 5,
+     "displayStatus": "overdue",
+     "dueDate": "2025-05-29",
+     "duplicatedFromId": null,
+     "id": "<id12>",
+     "incomeTransactionId": "<id13>",
+     "invoiceNumber": "PAR-0001",
+     "issueDate": "2025-05-15",
+     "lineItems": [
+      {
+       "description": "Courier work",
+       "gross": 99.99,
+       "net": 99.99,
+       "quantity": 3,
+       "unitPrice": 33.33,
+       "vat": 0,
+       "vatRate": 0
+      },
+      {
+       "description": "Waiting time",
+       "gross": 18,
+       "net": 18,
+       "quantity": 1.5,
+       "unitPrice": 12,
+       "vat": 0,
+       "vatRate": 0
+      }
+     ],
+     "notes": "Thanks again",
+     "paidAt": null,
+     "status": "sent",
+     "subtotal": 117.99,
+     "total": 112.99,
+     "vatAmount": 0
+    }
+   ]
+  },
+  {
+   "name": "platform: create",
+   "status": 201,
+   "body": {
+    "adjustments": 0,
+    "bonuses": 10,
+    "expectedPayout": 312.4,
+    "fees": 18,
+    "grossEarnings": 300,
+    "id": "<id15>",
+    "notes": null,
+    "payout": 312.4,
+    "payoutDate": "2025-05-03",
+    "payoutDifference": 0,
+    "periodEnd": "2025-05-04",
+    "periodStart": "2025-04-28",
+    "platform": "uber_eats",
+    "platformName": null,
+    "reconciledTransactionId": null,
+    "refundsDeductions": 0,
+    "taxYear": "2025-26",
+    "tips": 20.4
+   }
+  },
+  {
+   "name": "platform: duplicate",
+   "status": 409,
+   "body": {
+    "details": {
+     "matches": [
+      {
+       "id": "<id15>"
+      }
+     ]
+    },
+    "error": "possible_duplicate",
+    "message": "A statement for this platform and period already exists."
+   }
+  },
+  {
+   "name": "platform: matches",
+   "status": 200,
+   "body": [
+    {
+     "allowable": false,
+     "amount": 312.4,
+     "businessUsePercent": 100,
+     "category": "Platform payouts",
+     "contactId": null,
+     "createdAt": "<ts>",
+     "date": "2025-05-03",
+     "description": "Uber Eats weekly payout",
+     "documentId": null,
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "id": "<id6>",
+     "invoiceId": null,
+     "kind": "income",
+     "netAmount": null,
+     "notes": null,
+     "paymentMethod": null,
+     "source": null,
+     "taxYear": "2025-26",
+     "vatAmount": null,
+     "vatRate": null,
+     "vehicleId": null
+    }
+   ]
+  },
+  {
+   "name": "platform: reconcile",
+   "status": 200,
+   "body": {
+    "adjustments": 0,
+    "bonuses": 10,
+    "expectedPayout": 312.4,
+    "fees": 18,
+    "grossEarnings": 300,
+    "id": "<id15>",
+    "notes": null,
+    "payout": 312.4,
+    "payoutDate": "2025-05-03",
+    "payoutDifference": 0,
+    "periodEnd": "2025-05-04",
+    "periodStart": "2025-04-28",
+    "platform": "uber_eats",
+    "platformName": null,
+    "reconciledTransactionId": "<id6>",
+    "refundsDeductions": 0,
+    "taxYear": "2025-26",
+    "tips": 20.4
+   }
+  },
+  {
+   "name": "platform: list",
+   "status": 200,
+   "body": [
+    {
+     "adjustments": 0,
+     "bonuses": 10,
+     "expectedPayout": 312.4,
+     "fees": 18,
+     "grossEarnings": 300,
+     "id": "<id15>",
+     "notes": null,
+     "payout": 312.4,
+     "payoutDate": "2025-05-03",
+     "payoutDifference": 0,
+     "periodEnd": "2025-05-04",
+     "periodStart": "2025-04-28",
+     "platform": "uber_eats",
+     "platformName": null,
+     "reconciledTransactionId": "<id6>",
+     "refundsDeductions": 0,
+     "taxYear": "2025-26",
+     "tips": 20.4
+    }
+   ]
+  },
+  {
+   "name": "platform: unreconcile",
+   "status": 200,
+   "body": {
+    "adjustments": 0,
+    "bonuses": 10,
+    "expectedPayout": 312.4,
+    "fees": 18,
+    "grossEarnings": 300,
+    "id": "<id15>",
+    "notes": null,
+    "payout": 312.4,
+    "payoutDate": "2025-05-03",
+    "payoutDifference": 0,
+    "periodEnd": "2025-05-04",
+    "periodStart": "2025-04-28",
+    "platform": "uber_eats",
+    "platformName": null,
+    "reconciledTransactionId": null,
+    "refundsDeductions": 0,
+    "taxYear": "2025-26",
+    "tips": 20.4
+   }
+  },
+  {
+   "name": "recurring: create",
+   "status": 201,
+   "body": {
+    "active": true,
+    "allowable": true,
+    "amount": 15,
+    "businessId": "<id2>",
+    "category": "Phone and internet",
+    "contactId": null,
+    "createdAt": "<ts>",
+    "description": "Phone contract",
+    "endDate": "2025-06-30",
+    "frequency": "monthly",
+    "id": "<id16>",
+    "kind": "expense",
+    "nextDate": "2025-04-10",
+    "startDate": "2025-04-10"
+   }
+  },
+  {
+   "name": "recurring: list",
+   "status": 200,
+   "body": [
+    {
+     "active": true,
+     "allowable": true,
+     "amount": 15,
+     "businessId": "<id2>",
+     "category": "Phone and internet",
+     "contactId": null,
+     "createdAt": "<ts>",
+     "description": "Phone contract",
+     "endDate": "2025-06-30",
+     "frequency": "monthly",
+     "id": "<id16>",
+     "kind": "expense",
+     "nextDate": "2025-04-10",
+     "startDate": "2025-04-10"
+    }
+   ]
+  },
+  {
+   "name": "recurring: run",
+   "status": 200,
+   "body": {
+    "created": [
+     {
+      "allowable": true,
+      "amount": 15,
+      "businessUsePercent": 100,
+      "category": "Phone and internet",
+      "contactId": null,
+      "createdAt": "<ts>",
+      "date": "2025-04-10",
+      "description": "Phone contract",
+      "documentId": null,
+      "excludedFromTotals": false,
+      "exclusionReason": null,
+      "id": "<id17>",
+      "invoiceId": null,
+      "kind": "expense",
+      "netAmount": null,
+      "notes": null,
+      "paymentMethod": null,
+      "source": null,
+      "taxYear": "2025-26",
+      "vatAmount": null,
+      "vatRate": null,
+      "vehicleId": null
+     },
+     {
+      "allowable": true,
+      "amount": 15,
+      "businessUsePercent": 100,
+      "category": "Phone and internet",
+      "contactId": null,
+      "createdAt": "<ts>",
+      "date": "2025-05-10",
+      "description": "Phone contract",
+      "documentId": null,
+      "excludedFromTotals": false,
+      "exclusionReason": null,
+      "id": "<id18>",
+      "invoiceId": null,
+      "kind": "expense",
+      "netAmount": null,
+      "notes": null,
+      "paymentMethod": null,
+      "source": null,
+      "taxYear": "2025-26",
+      "vatAmount": null,
+      "vatRate": null,
+      "vehicleId": null
+     },
+     {
+      "allowable": true,
+      "amount": 15,
+      "businessUsePercent": 100,
+      "category": "Phone and internet",
+      "contactId": null,
+      "createdAt": "<ts>",
+      "date": "2025-06-10",
+      "description": "Phone contract",
+      "documentId": null,
+      "excludedFromTotals": false,
+      "exclusionReason": null,
+      "id": "<id19>",
+      "invoiceId": null,
+      "kind": "expense",
+      "netAmount": null,
+      "notes": null,
+      "paymentMethod": null,
+      "source": null,
+      "taxYear": "2025-26",
+      "vatAmount": null,
+      "vatRate": null,
+      "vehicleId": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "recurring: run again",
+   "status": 200,
+   "body": {
+    "created": []
+   }
+  },
+  {
+   "name": "recurring: pause",
+   "status": 200,
+   "body": {
+    "active": false,
+    "allowable": true,
+    "amount": 15,
+    "businessId": "<id2>",
+    "category": "Phone and internet",
+    "contactId": null,
+    "createdAt": "<ts>",
+    "description": "Phone contract",
+    "endDate": "2025-06-30",
+    "frequency": "monthly",
+    "id": "<id16>",
+    "kind": "expense",
+    "nextDate": "2025-07-10",
+    "startDate": "2025-04-10"
+   }
+  },
+  {
+   "name": "documents: upload, no reading",
+   "status": 201,
+   "body": {
+    "createdAt": "<ts>",
+    "extraction": null,
+    "extractionError": null,
+    "filename": "fuel.png",
+    "id": "<id20>",
+    "kind": "receipt",
+    "mimeType": "image/png",
+    "sizeBytes": 53016,
+    "status": "uploaded",
+    "transactionId": null,
+    "vehicleId": null
+   }
+  },
+  {
+   "name": "documents: same file again",
+   "status": 200,
+   "body": {
+    "createdAt": "<ts>",
+    "duplicateOf": "<id20>",
+    "extraction": null,
+    "extractionError": null,
+    "filename": "fuel.png",
+    "id": "<id20>",
+    "kind": "receipt",
+    "mimeType": "image/png",
+    "sizeBytes": 53016,
+    "status": "uploaded",
+    "transactionId": null,
+    "vehicleId": null
+   }
+  },
+  {
+   "name": "documents: text PDF read",
+   "status": 201,
+   "body": {
+    "createdAt": "<ts>",
+    "extraction": {
+     "confidence": 0.95,
+     "currency": "GBP",
+     "date": "2025-08-14",
+     "description": "DUMMY FUEL STATION LTD – Car wash",
+     "gross": 54.2,
+     "invoiceNumber": null,
+     "lineItems": [
+      {
+       "amount": 6,
+       "description": "Car wash"
+      }
+     ],
+     "method": "pdf_text",
+     "net": 45.17,
+     "suggestedCategory": "Vehicle fuel and charging",
+     "supplier": "DUMMY FUEL STATION LTD",
+     "text": "DUMMY FUEL STATION LTD\n12 Example Road, Testtown\nVAT Reg No: GB 123 4567 89\nDate: 14/08/2025 07:42\nUnleaded 32.10L £48.20\nCar wash £6.00\nSUBTOTAL £45.17\nVAT 20% £9.03\nTOTAL £54.20\nCard payment £54.20\nThank you for your custom",
+     "vat": 9.03,
+     "vatRate": 20,
+     "warnings": []
+    },
+    "extractionError": null,
+    "filename": "receipt.pdf",
+    "id": "<id21>",
+    "kind": "receipt",
+    "mimeType": "application/pdf",
+    "sizeBytes": 1548,
+    "status": "needs_review",
+    "transactionId": null,
+    "vehicleId": null
+   }
+  },
+  {
+   "name": "documents: disguised file",
+   "status": 415,
+   "body": {
+    "error": "unsupported_file",
+    "message": "This file type is not supported here. Upload a photo (JPEG, PNG, WebP, HEIC), PDF."
+   }
+  },
+  {
+   "name": "documents: no file",
+   "status": 400,
+   "body": {
+    "error": "no_file",
+    "message": "Choose a file to upload."
+   }
+  },
+  {
+   "name": "documents: statement refused",
+   "status": 400,
+   "body": {
+    "error": "bad_request",
+    "message": "Upload bank statements through the statement import instead."
+   }
+  },
+  {
+   "name": "documents: phone upload",
+   "status": 201,
+   "body": {
+    "createdAt": "<ts>",
+    "extraction": null,
+    "extractionError": null,
+    "filename": "IMG_0042.png",
+    "id": "<id22>",
+    "kind": "receipt",
+    "mimeType": "image/png",
+    "sizeBytes": 33175,
+    "status": "uploaded",
+    "transactionId": null,
+    "vehicleId": null
+   }
+  },
+  {
+   "name": "documents: phone upload, text PDF read",
+   "status": 201,
+   "body": {
+    "createdAt": "<ts>",
+    "extraction": {
+     "confidence": 0.95,
+     "currency": "GBP",
+     "date": "2025-05-12",
+     "description": "DUMMY CAFE LTD – Sandwich",
+     "gross": 7,
+     "invoiceNumber": null,
+     "lineItems": [
+      {
+       "amount": 4.2,
+       "description": "Sandwich"
+      },
+      {
+       "amount": 2.8,
+       "description": "Coffee"
+      }
+     ],
+     "method": "pdf_text",
+     "net": 5.83,
+     "suggestedCategory": null,
+     "supplier": "DUMMY CAFE LTD",
+     "text": "DUMMY CAFE LTD\n12 High Street\nDate: 12/05/2025\nSandwich 4.20\nCoffee 2.80\nVAT 20% 1.17\nTOTAL 7.00\nPaid by card",
+     "vat": 1.17,
+     "vatRate": 20,
+     "warnings": [
+      "No VAT registration number was found. You can only reclaim VAT with a valid VAT receipt."
+     ]
+    },
+    "extractionError": null,
+    "filename": "scan.pdf",
+    "id": "<id23>",
+    "kind": "purchase_invoice",
+    "mimeType": "application/pdf",
+    "sizeBytes": 1450,
+    "status": "needs_review",
+    "transactionId": null,
+    "vehicleId": null
+   }
+  },
+  {
+   "name": "documents: phone disguised file",
+   "status": 415,
+   "body": {
+    "error": "unsupported_file",
+    "message": "This file type is not supported here. Upload a photo (JPEG, PNG, WebP, HEIC), PDF."
+   }
+  },
+  {
+   "name": "documents: phone no file",
+   "status": 400,
+   "body": {
+    "error": "no_file",
+    "message": "Choose a file to upload."
+   }
+  },
+  {
+   "name": "documents: confirm",
+   "status": 201,
+   "body": {
+    "document": {
+     "createdAt": "<ts>",
+     "extraction": null,
+     "extractionError": null,
+     "filename": "fuel.png",
+     "id": "<id20>",
+     "kind": "receipt",
+     "mimeType": "image/png",
+     "sizeBytes": 53016,
+     "status": "confirmed",
+     "transactionId": "<id24>",
+     "vehicleId": null
+    },
+    "transaction": {
+     "allowable": true,
+     "amount": 54.2,
+     "businessUsePercent": 100,
+     "category": "Fuel",
+     "contactId": null,
+     "createdAt": "<ts>",
+     "date": "2025-05-16",
+     "description": "Dummy fuel",
+     "documentId": "<id20>",
+     "excludedFromTotals": false,
+     "exclusionReason": null,
+     "id": "<id24>",
+     "invoiceId": null,
+     "kind": "expense",
+     "netAmount": 45.17,
+     "notes": null,
+     "paymentMethod": null,
+     "source": null,
+     "taxYear": "2025-26",
+     "vatAmount": 9.03,
+     "vatRate": null,
+     "vehicleId": null
+    }
+   }
+  },
+  {
+   "name": "documents: attach",
+   "status": 200,
+   "body": {
+    "createdAt": "<ts>",
+    "extraction": {
+     "confidence": 0.95,
+     "currency": "GBP",
+     "date": "2025-08-14",
+     "description": "DUMMY FUEL STATION LTD – Car wash",
+     "gross": 54.2,
+     "invoiceNumber": null,
+     "lineItems": [
+      {
+       "amount": 6,
+       "description": "Car wash"
+      }
+     ],
+     "method": "pdf_text",
+     "net": 45.17,
+     "suggestedCategory": "Vehicle fuel and charging",
+     "supplier": "DUMMY FUEL STATION LTD",
+     "text": "DUMMY FUEL STATION LTD\n12 Example Road, Testtown\nVAT Reg No: GB 123 4567 89\nDate: 14/08/2025 07:42\nUnleaded 32.10L £48.20\nCar wash £6.00\nSUBTOTAL £45.17\nVAT 20% £9.03\nTOTAL £54.20\nCard payment £54.20\nThank you for your custom",
+     "vat": 9.03,
+     "vatRate": 20,
+     "warnings": []
+    },
+    "extractionError": null,
+    "filename": "receipt.pdf",
+    "id": "<id21>",
+    "kind": "receipt",
+    "mimeType": "application/pdf",
+    "sizeBytes": 1548,
+    "status": "confirmed",
+    "transactionId": "<id8>",
+    "vehicleId": null
+   }
+  },
+  {
+   "name": "documents: list",
+   "status": 200,
+   "body": [
+    {
+     "createdAt": "<ts>",
+     "extraction": {
+      "confidence": 0.95,
+      "currency": "GBP",
+      "date": "2025-05-12",
+      "description": "DUMMY CAFE LTD – Sandwich",
+      "gross": 7,
+      "invoiceNumber": null,
+      "lineItems": [
+       {
+        "amount": 4.2,
+        "description": "Sandwich"
+       },
+       {
+        "amount": 2.8,
+        "description": "Coffee"
+       }
+      ],
+      "method": "pdf_text",
+      "net": 5.83,
+      "suggestedCategory": null,
+      "supplier": "DUMMY CAFE LTD",
+      "text": "DUMMY CAFE LTD\n12 High Street\nDate: 12/05/2025\nSandwich 4.20\nCoffee 2.80\nVAT 20% 1.17\nTOTAL 7.00\nPaid by card",
+      "vat": 1.17,
+      "vatRate": 20,
+      "warnings": [
+       "No VAT registration number was found. You can only reclaim VAT with a valid VAT receipt."
+      ]
+     },
+     "extractionError": null,
+     "filename": "scan.pdf",
+     "id": "<id23>",
+     "kind": "purchase_invoice",
+     "mimeType": "application/pdf",
+     "sizeBytes": 1450,
+     "status": "needs_review",
+     "transactionId": null,
+     "vehicleId": null
+    },
+    {
+     "createdAt": "<ts>",
+     "extraction": null,
+     "extractionError": null,
+     "filename": "IMG_0042.png",
+     "id": "<id22>",
+     "kind": "receipt",
+     "mimeType": "image/png",
+     "sizeBytes": 33175,
+     "status": "uploaded",
+     "transactionId": null,
+     "vehicleId": null
+    },
+    {
+     "createdAt": "<ts>",
+     "extraction": {
+      "confidence": 0.95,
+      "currency": "GBP",
+      "date": "2025-08-14",
+      "description": "DUMMY FUEL STATION LTD – Car wash",
+      "gross": 54.2,
+      "invoiceNumber": null,
+      "lineItems": [
+       {
+        "amount": 6,
+        "description": "Car wash"
+       }
+      ],
+      "method": "pdf_text",
+      "net": 45.17,
+      "suggestedCategory": "Vehicle fuel and charging",
+      "supplier": "DUMMY FUEL STATION LTD",
+      "text": "DUMMY FUEL STATION LTD\n12 Example Road, Testtown\nVAT Reg No: GB 123 4567 89\nDate: 14/08/2025 07:42\nUnleaded 32.10L £48.20\nCar wash £6.00\nSUBTOTAL £45.17\nVAT 20% £9.03\nTOTAL £54.20\nCard payment £54.20\nThank you for your custom",
+      "vat": 9.03,
+      "vatRate": 20,
+      "warnings": []
+     },
+     "extractionError": null,
+     "filename": "receipt.pdf",
+     "id": "<id21>",
+     "kind": "receipt",
+     "mimeType": "application/pdf",
+     "sizeBytes": 1548,
+     "status": "confirmed",
+     "transactionId": "<id8>",
+     "vehicleId": null
+    },
+    {
+     "createdAt": "<ts>",
+     "extraction": null,
+     "extractionError": null,
+     "filename": "fuel.png",
+     "id": "<id20>",
+     "kind": "receipt",
+     "mimeType": "image/png",
+     "sizeBytes": 53016,
+     "status": "confirmed",
+     "transactionId": "<id24>",
+     "vehicleId": null
+    }
+   ]
+  },
+  {
+   "name": "documents: get",
+   "status": 200,
+   "body": {
+    "createdAt": "<ts>",
+    "extraction": null,
+    "extractionError": null,
+    "filename": "fuel.png",
+    "id": "<id20>",
+    "kind": "receipt",
+    "mimeType": "image/png",
+    "sizeBytes": 53016,
+    "status": "confirmed",
+    "transactionId": "<id24>",
+    "vehicleId": null
+   }
+  },
+  {
+   "name": "documents: file",
+   "status": 200,
+   "file": {
+    "name": "fuel.png",
+    "type": "image/png",
+    "kind": "csv",
+    "text": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0002�\u0000\u0000\u0002�\b\u0006\u0000\u0000\u0000��KN\u0000\u0000\u0000\u0004sBIT\b\b\b\b|\bd�\u0000\u0000\u0000\u0001sRGB\u0000��\u001c�\u0000\u0000 \u0000IDATx���wTS�\u001b��/\"��\u0016��Vm\u000b\n\u000e܃�Vd(\n�=['Ϊu�:k�[k�{o\u0010�( �ąu\u0017�T��8\u00100�? �\u0011�  �m��99\u0007�;�{o�yx�5P(\u0014\n�\u0010B\b!��ȑ�\r\u0010B\b!�\u0010��\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�g$\u0000\u0014B\b!��3\u0012\u0000\n!�\u0010B�\u0019\t\u0000�\u0010B\b!�\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�g$\u0000\u0014B\b!��3\u0012\u0000\n!�\u0010B�\u0019\t\u0000�\u0010B\b!�\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�g$\u0000\u0014B\b!��3\u0012\u0000\n!�\u0010B�\u0019\t\u0000�\u0010B\b!�\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�g$\u0000\u0014B\b!��3\u0012\u0000\n!�\u0010B�\u0019\t\u0000�\u0010B\b!�\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�g$\u0000\u0014B\b!��3\u0012\u0000\n!�\u0010B�\u0019\t\u0000�\u0010B\b!�\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�g$\u0000\u0014B\b!��3\u0012\u0000\n!�\u0010B�\u0019\t\u0000�\u0010B\b!�\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�g$\u0000\u0014B\b!��3\u0012\u0000\n!�\u0010B�\u0019\t\u0000�\u0010B\b!�\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=�3�\u001b�%&�ew\u0013�\u0010B\b�14̝�M���\u0007P\b!�\u0010B�H\u0000(�\u0010B\b�g$\u0000\u0014B\b!��3\u0012\u0000\n!�\u0010B�\u0019\t\u0000�\u0010B\b!�\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�g$\u0000\u0014B\b!��3\u0012\u0000\n!�\u0010B�\u0019\t\u0000�\u0010B\b!�\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�g$\u0000\u0014B\b!��3\u0012\u0000\n!�\u0010B�\u0019\t\u0000�\u0010B\b!�\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=#\u0001`\u0016���\u0007�̊�^_�\r�jեE�֌\u00193��\u001b7����:�?�\\U���穞�ʪ,ffE5�Kن�_�j\u001d˖�P��ٳO�דѺ&O���YQ\u0016-Z�j�{��S�l\u0005�T�ADDD�y\u0001����W�v\u001dU�3��._��\u0007�ifV�u�6��S��3gB>x]i\u0011\u0013\u0013���[��\u001eH�:��\\�:͛�b����\\����3(\u0014\n\u0000��ퟦ6�|�\u001c9Z�|\n��֭�afV�&M�������z��t��̬(����x�B�5_�v���\u0017Ҿ}'��\u001c�U�.=z���~O���*Uj���\u0013��^�|����͛4�\u0017���\u001fs�S�[�����aC\u0017:v��ԩ�ٷo?Ϟ=Ks[�\u0010\"gv7࿮E�昙\u0015\u0002�͛7���c6l�Dll,\u0000\u0003\u0007��ۻ/&&&Yڎ�[�ѹsGr��|����ٲek����ݗ�'\u0003�0a\u0012NN�T�\\I#OBB\u0002Ӧ� ::��+�S�x�4����\u0002''G�i�\u000b\u0017Ns=����@ɒ�:��ͳ�$\u0007����'$�,�\n\u0015�fM'\n\u00176��˗�=\u001b�ƍ�\u0001��\u0007\u0018\u0019\u0019Q�Li:u�VG\\�[�n�\u0006@��m144TK/Y��ڿ�®p��q\u0000Μ\t���\u000bԨQ]�^����9\u0000�\u001e=Ndd$�\u001b�S��i��7>>���\u00172}�/\u0000���R�n\u001d\u0012\u0013\u0013\t\r=�޽��1c&S�L�U��\u0018\u0018\u0018�+\"\"�M�����7CmI�̸�\u0000=zt���\b���X\u001e<��9s�\u0001`bb���ciӦ�*�\u0010B�\"\u0001`\u0016�֭\u000bvv�j�^�~M``\u0010s��c޼\u0005���dѢ�\u0014(P K�о}[6n�̹s�5�\u0002p�l(aaW�С\u001d\u001b6lʲ��_P��-�0a\u0012�ׯ���X-϶m;عs\u0017�;w�I����J�*1{���*�6��G�n���$��M�0����\f\u001c؟�}{S�`AU��w�q#\u001c�#�@h�\u0000o�z���UA�ԩ�ɗ/_��=|�\u000f�ڵkq�d\u0000����\u0002@WW\u0017\\]]4ʵkב��H���R�z�\f]�i3X�`\u0011vv��\u001d;\u001a[�\u001a�kKHH�ر�\f\u001f>�~�\u0006\u0010\u001f�@�\u000e�t�W�TI��[��W3�\u0015+����Wf�{�ѣG�?~�cO�<��׏�����?\u0012\u0019\u0019���CS\r��\u0010B���A޼yiР>k׮���\u0011\u001f\u001f_V�Z�e�S\u0006R~~�Z�}}\u000f\u0003и�{�����Ȱa?r�t +V�TK�}�\u000e��M��҂�C��#�|<u���\b\u000e\u001c8���1C�\fR\u000b�\u0000r��A�re\u00190�[kOmF��Ʋa�&����:u2&&&�Y��\f=��\u001fa��EXZZ�tiR\u0010�2�ə3'��\rY�b)\u0000Æ�Dx�M��\r\u0018ПgϞi\f��\u001b}��W�oߖ�[7abb¯���ĉ���,!�gN�a�Q��\u0005\u00191b8\u0000\u000b\u0017.��ɒ�|���t�҉5k�i�y{��)k׮�G�n�����z��-S�N'$�,$\u000f�M�6�gϞ1q�x�\u0016-����\u0007�{oeU�/��ⓜ���@\"\"\"�֭\u000b�K[ӹsG�={���ƻw�T,\f\u001d:$�i\u0001իWc��!��ǳm�v��<<\u001aS�z5f͚���w��ݟZ�\n���a\u0000�]�>��#���I\u0000��lmkP�\\Y�={Ƶk׳�<�\u001b����3\u0002\u0002N�\u001d?q�$������}��\n\u0014(��qc\u0000�4i2111lٲ�={�����qqi��k�G�\n}\u0005��\u000b\u00179{6���s���\u0000���\u0002���\u0010�]��d�y����wX�^�\u000f�W~~�o��۷o��ɛ7�j��ʕ�gj{�S���\u0000طo?O�>���\b!>c\u0012\u0000f�\u001c9r��`\u000f�_tY���\u000eKK\u000b՗�Ү]{����ֶ�'��ֶ\u0006�G��̙\u0010&L��ر�)S�4C�\f��KiP�hQ��KZaݬYsƏ�ȁ\u0003\u0007�v�:�^����ݿ���[�Q�\\Y՜��իQ�z5\u000e\u001c8��p�Ǻ{�.$/�)T��\u0007�+\u0017�DFF\u0012\u0011\u0011�3_�F�ԭ[�\u0015+V\u0012\u0016v%\u0013[�}���\u001bՂ�Ԯ]\b!$\u0000�\f(�o}hK���7o^ڷoǮ]��s'�\u000b5<�&�\u000e�Ю][��������\u001e899�n�\u0006bcc�0a\u001cfff\u0019�Bصk��-5R�r�c�\u00181*խ<nݺ�%�\u0005\u00186�Gƌ\u0019E�ܹY�x)]���N����Tb��A���klӒQ��G\u0000h۶\r�s��yw�[�RK�\n�ߋ��\bϟ?�*P���љ���H\u0015D/_�B�]ο���!�J%�\u001eNm+\u001d!��U������jذ\u0001�'O���cXZZp��Q\u0000\u001a4��-u�˗�~��p�t nn�\u0019jGJ�m\u0003�+W�l��m`��ɝ%�%��\r\u001c؟�\u001d�s��\u0005�^�FX�\u0015���ǦM[شi\u000b]�tb��I�\n�ߗr>���r�q��-�����Γ�\u0012\u0012\u0012Ҕ�v�Zxx4a��t��\u001e{{�,o[VS\u0006�ғ.�H�\u0004��\u0001冴)��I����z&��eW�\\Y�ׯ�֭�h۶5[�l�ť\u0011eʔNw�3�.eo����dDZ����{�]�����W_���P5'�����0c�N`͚uT�X�Ν;~�\u001e]BC�q��y��ݰ��RK���ohݺ\u0015[�n�̙\u0010�ԩ����>��Eddچ4_�x�Z�����r��A�^?�o�~�,Y���ͿQbb�jQKf�N\t!��$\u0000�f�޽#8�\f$�*���5��\u0011�}�V���z�\f\f\fhٲ9}��g޼\u0005\\�v��\u0003�g�� 3��Բ��~NLMMi۶\ro��1l�O\u001c:��Q\u0001���/$��\u001e>|�F�20;p�`�\u0004���I=��O\u0007���\u0013���T�+\u0003�bŊQ��������U�oy���u/�{�U�o�\u0012i�D]\b�d\u000e`6\u000b\t9˵k�111�Ʀ��x޼y�T�\"\u0000�\u001eE�,�L311��/�����ԩ���\u0011s�����裾�3��O)����F�y�s'�ۜ(��\u0001\b\u000e>êUk4^�O\u0007\u0002�j�\u001a\u001e>|�I���o���ڵk\u0001�V\u0003�F�Yu���ʕ+M����\u0007\u0000\u0016-ZB||�G�7;)�O�fM15��\u0013W�\u0010�A\u0002�l���3fΜ\u0005@���4\u001e\u0007�\u001c�;y2@g\u001d�/_OϦ����\u0014.\\��}{S�z5���~�7�S���eŽ��Ҳ�㯿�\u0002���:��9v�8�����ݓǏ\u001f�|)��;v�D�ϥK�\u001c9��\u001e\u0000̚5'ա���/�~�Z�j��s�ؔ�w�\u0004\u0004�R�x��\\�z�Y��\u0000h}\u001c�\u0010B�$\u0001`6x��5ǎ\u001d�K��<\u0019���\u000bݺu����剱�1ӧ������|���`~�%i�[�6��|�1cFq��~F��\u001c�K�̬�Sʪ{��ܺu���������k�4�BAp�\u0019fϞ\u000b@��i����z�{�}hoF�b��[���ݻ\f�/5..��ӧ\u0017�nݦw�~�;w^�=KLL�ȑ����\u001b�Y�fR�l�t��{������-���g��O��e�VڴiOtt4C�\u000eQ��\n!�.2\u00070��Z����\u000f\u0000\u0010\u0017\u0017Gt�\u0013U�\n��������|O\u0000kk+�.]D���h߾\u0013��vT�T�\u001c9rp��\r�\u001fO�mY�p^�����2���ݻ��W��L/W�\u001c��]����Kٲe��rcƌ�x���֯����\u001b111�~�z\u0014)bΫW��q#\\5��g�����L�\u001e]�_����a���>���T�\"��58}:�K�.S�J�\f�S\u0017\u0003\u0003\u0003�sp��W\\]\u001b��䈍M9\u0012\u0013\u0013\t\r=ǥK�166f����m������;�\r�QՃ�Q����2e�4�\u001c֗/_\u0012\u0011\u0011�\u001a�511aΜY�i��_1\u0017W\b��$\u0000�b;v�T�lmmE�\"Eh߾-666Ԭ��7ߔH���K#�\u001d�����\u0004\u0007���ϟ�o㱶�b�ȟpww��*^�9�600��� ��ڂ?��\u0007\u000f�Z�rHU\u0017kk+��Nq��%Ο����\u000f������x��J1x�@�֭���}��\u0001��۴i���]\f\r\riѢ9!!g9|�/�\u0003@�W�\u000f\u001b�#�\u001b����ϙ3!��\u001e&w��XYYѶm\u001b\\]\u001b�y�@m:u���\u0015+?���\u001f�ަf��U������;���k\u0006\u000f\u001eH�\n�U���4\u0012!���@�_��4\u001d\u0012\u0013㲻\tB\b!���\u0018\u001a~^s����\u0001\u0014B\b!��3\u0012\u0000\n!�\u0010B�\u0019\t\u0000�\u0010B\b!�\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�g$\u0000\u0014B\b!��3\u0012\u0000\n!�\u0010B�\u0019\t\u0000�\u0010B\b!�\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=#\u0001�\u0010B\b!���\u0000P\b!�\u0010B����\u0006�WEFF\u0012\u0016v���\\�t\u0019\u001f\u001f_���ٸq\u001d��\r��Q(\u0014���$$�,�ϟ���KDG?�tik\u001c\u001c���hB����nK��?�o��\u000f�;|�\u0010U�TNw��%\u0011\u0011\u0011T�R�v��0��,=WPP0M�z�\u001d322��ڊ�\u0015+P�Nm���ț7o���c\\�z��u\u001b��ݗ���f��ի�2l�O�.����\f�S\b!��\u0004�Y���0#F�JW�+W�R��3\u0000&&&8::P�L\u0019.\\���\u00193�={.�\u0016����3Cmrww㫯\n�Lϗ/_��\u0015\u001f��ڊ���\u0001���Ƚ{�ٴi\u000b�6m��Յ�\u000b���_fw3�T�\"�t��A��ѣǉ���qcw\n\u00164��m�<y*��-�ȑ�T�XAk\u001e'��ܼ�\u0007��\u0000##�O�>!��\u0018\u0012\u0000f\u0011\u000b��;w6%KZba�\u001dK�,cѢ%��Q(\u0014�oߖV�ZR�ZUU�O\\\\\u001c�7oe�����ه���ceU*�m�۷7vv�\u0019�&�5lll���j��®���=���eӦ-���3���)������q�]��DFF��ݗ�իeKۄ\u0010�H�\u0000f����ѡC;���077�����eʖ-üys�Y�Im�/w��t�҉\u001e=�\u0001\u0010\u0010p*K�.�_�\n�\u00194h \u0000>>���\u001c!�\u0010�1�\u0003�\u0019��\u0010�r~^ttt��eٲ\u0015�\u00193\u000eoﾌ\u001b7F#�]�`\u0011�&MfР\u0001�\u001a5B�\u001e\u001e~���`BC�q��]�����\u0015��\u000e�h�\u001c\u000b��4ε}�\u000e���fٲ�ԭ[���7r��Q\u001e=zD����ԩ\u0003��v\u0000ܹs�M�6\u0013\u0018\u0018Dtt4u�ԦG��\u001as#�]�N�:��ݻ'cƌb���\u001c8p�k׮ceU\n77WZ�jA����u_^�~���a�\u001c9���a�|��*U����L���:_�T���<�N����ڵ�ӧ\u0003�{�\u001e%KZ���H��^��)=z��� ���p��\u001dn߾C�\"�T�^�&M\u001a��6��gؾ}\u0007�O\u0007�/_>��\u001ci۶M�]kF(\u0014\n\u0002\u0003�������P\"\"\")W�,��եe�昙�i���[�ڵ��\u0017/q��\r��� ŋ\u0017�j�*���Q�TI���/*U�oc�\u0006���ػw\u0017�^��m��\u000fY��7jynݺ�\u001a�W(\u0014\u0004\u0004������=\u001b�?�<�Ʀ\u001cu�֡ysO\n\u0016����w��Ѩ�\u001b��q�|������\u000b���\u0003���K�J\u0015Ui�_��jU[���[\u000e\u001eܧ�}43+���\t�q���3l۶���3�̙��u�ЩSG��\u0015!���\u0000��<z\u0014\u0005���-�u�ޕV�Z�p�b��ݧ�\u0016\u0010p�I�&S�^]\u0006\u000e�\u0016\u001c.Z��)S�\u0011\u001f\u001f���\u001d�۷�@�\u0002̘1\u0013\u000f\u000fOΝ;��QQӥKw|}\u000fS�REjԨ�֭�������@.^�D�歸|9\f[�\u001aXYY�j�\u001a:t�ă\u0007j�3..���G�|�\n*V�@��\u001dy��-?�4��}�����4ߓ��hz���\u000f?��֭�Ԯ]\u000bO�f<z�>}�\u00194�Gbcc�\\߇�}�\u0016\u0000\u001b�r\u001ai>>�ԫאY��`a�\u001d]�v�X�b̜9\u000bggW�\u001d;�Q���\b�z�%\"\"�2eJӾ}[ʔ)�￯��Ó��7jmǎ\u001d;���dǎ]ԯ_\u000f\u000f�&DE����\u0007��g2�z�#!!��S���قC�|(_ކ�\u001dۓ7o^ƍ�@�v\u001d�}��Z���`�ԩ�ܹ����t��\tg�|�e\u0001\u0016,X�ŋ\u0017\u0001ȟ??K�,���\r�1cF�d�BիD��XZZ�d�B���\u0001X�p�Z�ܹsCr�7s�,Z�h́\u0003�ptt�]�6���1r�hڷ�ĝ;wUm̑#\u0007\r\u001b6 ::���o���ҥ�Z\u0006�~�\u0006���4hP_�höm�i޼\u0015ϟ����\bsss\u0016/^J�Vm�w�~&�#B�\u001d��IHx�-��cG+LMM\u0015�\u000e��P���z��\\�����Tq���t��ܹ����Tq���t���ϻ\n\u0007\u0007{�����ڵ0EB�\u001b����\u00155jTW;��u��\tEt�#��\u0001\u0001�\u0015%J�P���*^�~���y�\u0006�������T1g�,ūW1��C��+LMM\u0015M�z(\u001a6l�سg�\">��\"!�\">��b��_\u0015����iӦ��y��\u0005U�ݺuU<y\u0012�J{�*F1q�x����bʔ���ݻwKajj��۷�����׊>}z)LMM\u0015K�.V�|�\\����sŌ\u0019�\u0014����Y�f���\u0006\u0004\u001cW���*�w�5]Y��Վ߼y]Q�D\t����\"00@-��1E�\u0015eʔQܻwK㞼,!����?\u0014nn�\nSSSŭ[�ji���\u0014�\u000b\u0017VԨQ]q��e��\u001d;����ر�����U��\nSSSEp�i����\\ajj�\u00182d�\"**R�}ڳg����TѺu+E\\�KUZ׮]\u0014����\u000b\u0017B5�����\u001a�fq\nSSS���gu����Vajj��V���ݥ��޿[u<.�bѢ\u0005\nSSSE�V-��+?���\\���ݻ)\u001a7vW���*~��{�������q��S�~=ťK���?}�T����bҤ\tY���K^�����\u001e����x�M����\u000f\u0018;vt�\u0016�\u00004i�\f3��Z_U����_�hQf̘Ftt4�G���ӧL�8�[�n3c�T���4����abb�q����>}z\u0011\u001c|�\u001b7µ��a�\u0006��ݓ\\�r�\u001dstt  �\u00145k:Ѹ��������v풆!���u^��\u0001�j�hs��E�>�077g޼\u0005<~����.4�\u001c�7o�c�����M��C�\u001c�~��`gg��?�\u0017�ݻw���߬_������˓��۪�ٻw\u001f���\f\u001c�\u001f[[���V��\f\u001c؟��(��;��V�\\Y�\u0017/�q�\u0012%J0`�7\u0000���ji���'>>�~��j\f�7m�A˖-2|�\u0019\u0015\u0013\u0013�ܹ󱶶b��|��W�4\u0003\u0003\u0003\u001a7v��~������EDDP�P!ʕ+�Qg�\u0002\u0005�ޛ��r�*\u0000\u0006\u000f\u001eH�b�T�\r\r\r�޽+�j����\b!!gUi��\u0005\u0006\u0006�]�]��[�\u000e���eϞ���Ĩ҃��޷��m��cذ\u001f�z�\r\r\r�ܹ#\u0000�\u000f��P(2�\u0010�\u00062\u0007�3������sY�~#mڴ�g��3\\Wj���\f�Rrtt��'2v�xZ�lCX�\u0015��G\u0013��IHH���?����ŋ\u0017�{�\u000e�'O�\u0000���C*T(�Q�v�Z\u001a� \r\f\f���\"00\b\u0007\u0007{�2�\n\u0015�x��\\�p���x��5���`��xy5c���ܸ\u0011��a���s\u0000ԫWW�\u0010[�<ypp��̙\u0010�ݻ��X�]�v�k�n��}��b���\u001aפ\\\u0004԰a\u0003����4��_g\u0013\u0014\u0014L�>�4��ݻϽ{�x��9���\u0000��W�~z�\u000f�+�U�v-�z��-7�oߑ�k�\faaW�����~:�ǩV�*\u00007oޤj�*��Y>w�<�f͡E��XZZ�iqVFEEEq�d\u0000���8::h�\u001b\u0019\u0019Ѽ�\u0017\u0001\u0001��|9\f''G\u0000�\u0015+F�Z5ٵk73gN��/��ʕ�\u0000T�Z\u0005�BA||<W�^������\u0018v��E�zuUCҺ�GJ�\u000b\u0017��҂�W���͛�z�I!D�\u0000�3���;�Νϯ�Φys/�M�L�<y2\\_F���ѣ\u001b'N����\b��v\f\u001e<P�\u0017gp�\u0019�L���ܰ�/_j=^��� ���\u0018@��G����\"Ẻ����۷\u001a�Rj\u0013ܿ��kH㢚��H\u0000z���v,/^��`��R�\u0003\u0018\u0017\u0017�ի�\b\t9˒%˰���[�.��\n����/@*�Ky<<\\��5\"\"�)S��\u001a���Ly�B�4�=�h>�������.X��\u0005\u000b\u0016��7&���E�^?p��mfΜ�̙�(W�,NN����R�Nm�=�\u001f��� y񖡡��<E�\u0016\u0001-���u�\u0010\u0010p�+W�����ŋ� ��O�[w��E\u001c\u001c�U���ԩ��\u001c��Ƙ�j�C�H�\"ܹs����\f_�\u0010��I\u0002�ϔ2��>�\u0017�5k�̙�ӽb5�ܸ\u0011Ή\u0013'\u0001�u�6�\u001eEim˽{�i׮#�\u000b��q�:*T(���)�r�����͛�п� ��M\u001f�ɑ#�3\u0016��Ó�<���\u0000\f\u001f>T�J攊\u0017/�j����\u0007011��{�ѳg\u001f�\u000f\u001fAŊ\u0015����j���\u001b\u0017\u0017ǀ\u0001�\t\b8�/�L�A����\u0015\"O�<\u0018\u0018\u0018\u0010\u0016v�����\u0015C��\u001e\u0001� \"\u0000\u0000 \u0000IDAT����R�V�T�ZZZ�~677gժ߸t�2�/�q��Ev��Ê\u0015+���`ٲ%T�\\)�ک���}�t�o���\u0017/���H@�)��\\U\u0004���p��I����\n\u000eu�=gΜY��)��w�\u0000�3���Ȝ9�W�6a֬_(P�@���ٳg�\u001a5���x&L\u0018Ǆ\t�\u00183f\u001c���B��!Ǐ� 66�9s~����?����-Or��m�i\u000f\u001f&\r{�܆C�\"E�zj,,���yo���xyyr��]�O��y�\u0016�j�o\u0018\u001a\u001ab``@ժU8y2�������<~�ԛT�tiձ��+\u0004\u0004��o��j=�J�\u001e=�8f``@�*�\t\b8Et�\u0013���\u000b�<�bK��\u0015*T\b�/��\"��!U�VI\u001e\u0016��˗/ٻw?\u0003\u0006\fb����ۧ9\u0014�Q��\u0016�/������\u0017P��_yMJ�)\u0004'O\u0006ЪU\u000b���0u�dUz�Z5\u0019=z,�\u001e=R\r�k[-.�\u0010��\"��������3��1`�-,���0s�\f����ر�9z�\u0018��/����?IC^چ\u0005cbb��=�Iڝҙ3!��S)=}���{�cddD�2���M�F��\u0000��P�=KV�֭\u000b��\u0016\u001c:䣶�����ȑ�Z�)\u0017Ĥ�3�\\0�\fdu�y��\\�6\u001f?x�Gg��?NTT��b��P�b\u0005LLL��9�\u001a�Ϩ|��Ѯ]\u001bʕ+Kp�\u0019�={�JSN'P���*�+���9�k�\"22R�H#���x��٫���LMM��h�ѣ�����ȣ����(~~�xz6��!l!��\u0004���w��i\u0004�����\u001d;Y��7ڷoKǎ�!y\u001eUӦ\u001e̞=W�\t\u0015ʡ�C�|T�\u000b\u0000޼y���\u000b5�.�T\u0016,X�\u0016��}���K��\u001e1V�p�\u000f�aggK�\u0016�9p� s��Ӻ`TT\u0014�\u000e�\u000e�ҫ`��\f\u001c8\u0000���S\u0005\u0019M�z`ll��Us������3g\u001e���xx4V\u001dW\u0006~>>�<}�Tu\\�P�c�NV�Z��\rM�4��Ȉŋ���\u001f�����?�֭�t�ٲ\u0015�/_�͛�f��u)X� Ç\u000f%\"\"��\u0013'k��.66\u0016??U@\u0017\u0017\u0017���������7�v�:�ʕU�7%y�\u0004��j�c�\u0014C̑�iM�޽+\u0000s��S�8����n�\u0006�\u001f?AÆ\r4Vs��h\u0005`޼�\u0018\u001b\u001b����ؔ��Ȉ�s��\u0015B���!�,r��]\u0016.��\u0004u�<�U�֨��\\�r1}�TU���`f̘\t�=\n�&M֨��/\u001do��n���KٲE��qӦ\u001eԭ[\u0007���1l�\bll�1z�Hr�L���Ν��\u0013�q��%F�\u0018M�ҥUs✝\u001bbgg˲e+�~�\u0006\u000e\u000e��{��cǎ�+W.�\u0010�ԭ[\u0017޼yCӦ^���addĉ\u0013'9}:\u0010g����;M�\u0018\u001a\u001a2y�D\u0012\u0012\u0012�����޽\u0007''G�\u0016-JLL\f��?����8::���i���l�ڵ�����ĉ�ԯ_\u000fKK\u000b\u0016/^@�\u001e=qqq�s玔(Q�{��a�&����?�ڶ&e˖�G�n�\\�\n\u000f\u000fO\u001a7v'_�|���#4�\u001cs��b��\u001f5�oeU�y�fӷo��=h۶5fff\\�~\u0003\u001f\u001f_�O�ʈ\u0011���]\u0019��Za�1�v�̓'O�5k\u000e��\u001f��˓o�����x\"#�\"00���H.]:���\t\t\t\tt��\u0015\u0013\u0013\u0013��\\���044$22�m�v`ddĸqcT�s��~��~\u001a���a\u0014,X\u0010\u0003\u0003\u0003\\\\\u001aaii\u0001@�\u0006�رc'}���Q#gU�`׮�ɛ7/��n\f\u001b�#3g��ݽ)��Mɟ??������J��L��֧\u0000)��q��\u0003ڶm�\u0016��ϟ��ͽT���� \n!ćH\u0000�E^�~ͺu\u001b4��\u001cj+^��Z\u0000������C:�V�}�^��I�^���\u0018F�\u001aCll,ӧO��!+^�83fL�m�\u000e�\u001d;��˗��\u0017_`bb�ڵ�ذa\u0013��Alذ\tkk+<=�ѦM+���d��\u001f#w��L�4�m�vp�\u000f׮]��҂iӦкu�tͭ,T�\u0010�\u0017/�U�\u0016\u001c=z�\u000b\u0017.��s�R�J����0gά\f��N�\u0017_|��\u0001�t�ҝe�VP�v-r�̉��+G���\u001e\u0005w�\u000f�J�dذ\u001f�����+�����\u0013�S�z5\u000e\u001d�e��]\u0014)R\u0004GG\u0007&N\u001cϛ7ot��U���(Q��[�q��\u001fy��fM'\u000e\u001c؛ꢑ�Ф���Y�v5\u001f��Ȉ\u0011#�ӠA}\u000e\u001f�#$�,'N��D��|��7��C\u000f��lUۢ�ɓ�͛7p��e�\\����\u0007x��%eʔa���xx4�dIK�s�+W�\u001d;��}�\u000e\u000e\u001c8��OZ�r%U\u0000���Ibb\"�\u000e��~�FՐt��mɛ7/\u0006\u0006\u0006\f\u001b�#��v���cǎ���sʕ+˴iS4\u001e\u0005�����������^s\u000b${{;�lي��q��1\b!DJ\u0006�ò�L��\u0018��M\u0010�@�g\u0001�\\a+>\r��t'L\u0018G�~}��9B\b�A���Ӑ�C�\u0000\n!2�ի�(^�8m۶��\b!��B���\u0010��ٹ!\u0017.hn\u0005$�\u0010�� =�B\b!�\u0010zF�\u0000\n!�\u0010B��\u001c@!�\u0010B\b�&\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�g$\u0000\u0014B\b!��3\u0012\u0000\n!�\u0010B�\u0019\t\u0000�\u0010B\b!�\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=#\u0001�\u0010B\b!���\u0000P\b!�\u0010B����\u0006��̛��ɓ�2~�X���~0�o���ȑ�\u0019:t\b?�4L-��ÇT�X\u0015�!C\u00061r�O���/_��w��ݾ%K\u0016Ҳe�T�\u0004\u0005\u0005Ӵ���1###����X�\u0002u����ݍ�y�������1z�X\u0000�N��\u000f?�Кo��\f\u001b�\u0013�g�J�N\u001d>q+�{��\u0005G�\u001c%$�,W�^���\u0007��o���\u0005\u0015+V����\u001a5��+W.�r��7\u0000sssJ�����\u0016\u000f�&�-[&�m�v�:7n��ƍpBC�\u0011\u0010p\n�\u000b\u0017�R�xq�e���9�\u0002���p�\"aaa$&&R�|yjժIӦM033�Z��a?�]����7x��\u0001�\u001eEQ��%��5pss�j�*龆�%&&ҿ� �m�\u000e@P�)J�*���]����\u001f�YϘ1�\u00188������\u0018������'�z�*�r����\u001a[�\u001axz6U�\u0007>>�t����mwvn�ƍ��p��\u0017\u001e~��{�\u0011\u0014\u0014���7(XДJ�*Q�^\u001d���ȗ/��r�o�aǎ��>\u001d���\u000f(YҒ:ujӪU\u000b�\u0016-��6\b!>\u001f\u0012\u0000f2g�L�<�M�6����ɓ'�μ���l߾\u0003�F��5ҏ\u001d;��y�����ׇ\u0002\u0005\n\u0000`hh�5`������\u001e�T��88�k�\u0017*T(��bmmE��� ���޽�lڴ�M����������/�\\_v�={.M�6���<���A'N�dԨ1ܼ�\u0007\u0000..�hԨ!\t\t\tܻw�\u00193f\u0002�����ys��o5�H���\u001cP^�r��3g1s�,6n\\��s�t�k����ڵ;]e�o�ɀ\u0001�\u0000����r�ʼy�3gB8p� ����e˖P���Z�W�^ѵkR�^�z5,,,(Y�$���̝;��s�3e�����}���;w�m�v�������`�6mZ�+����bž�Y�ڵ�x{\u000f ,�\nŋ\u0017�ֶ\u0006���ܸq�ݻ�P�Je�\u0000���$�?DΜ\t���?���M�5*\u001d>�G�\u000e�!���������\u000b\u000e\u001f�g۶�4l؀E��S�`A�rǎ\u001d�g�><{�\f\u0017�Fxy5#<�&?�<��kױv�jʕ+���\b!>\u000f\u0012\u0000f��e����\u0010??BB�R�v-�yϝ;Ϲs�qrr�R��ji�޽S\u0005��k����\u0000\u0002\u0002NѸ�;\u0000y��a��_5�<y2\u0000_��T�REkzz������\u0013Վ��]���{���˦M[�ݻ�G�#��*U�[�n�a�&�\f\u0019���I�����Ȉ�3gЬ�\u0007���jy���8v�8˗�FTT��\u0000P�����[֭���\u0011�\u0018>|$'Oڑ?�4��fM'\\]\u001baii���\u0005u�4 \"\"\"�2\u0006\u00060l؏���Q�l\u0019\f\r\r\u0001x��)s��c������H�oߢ֛�'O\u001e���E�2�ծ?11���Oлw?F�\u001e���\u001d\u0015+VH�5�t��\u0003ƍ�Ș1�سg/aaW>XfҤ�\u001a\u0001Rj\"##�֭\u0007�\u0019��e�i�؝ܹs\u0003�P(�y�\u000fLL���������Nk}/_��~��?\u0014�\u0013�?����G\u0002�f�︹�b``\u0000��\u0011O\u00192d\u0018\u0007\u000e\u001cd���j�\u0016\u0011\u0011\u0011��۟gϞ�~�\u001a\\\\\u001a����?@�n����ؾ}���C!��K�\u0000f2\u0003\u0003\u0003Z�H\u001a�;x�P�y\u000f\u001f�\u0003�u�V�ȡ�V\\�t���S8;7d��!\u0000�ڵ'�ڝV\u0015*�gР��\u001c�|�z��N�\n�����<x�gv7G���\b��O\nP7n\\G׮�5�?��s۶m�Ν���\u0012i�?W�\\t��\u0019kk+\"\"\"T=�iչsG�7��r�J�^�\u000fi�܋�ÇR���*�\u0003(X� #F\f�Ʀ\u001c!!g5��ܹs��`�q����4hP_5����t]�RBB\u0002ӧ�Bɒ�t����֌Z�h\tw��e��y4o�\n�H��ti�t�J\u0007\u0006\u0006q��]��\u001b�k\u0018?<�&���ԯ_\u000fww7U�G�{ѭ[\u0017\u0000.^��V���0���\f\u001c�_-�\u0003hҤ1�z�@h�T�ǅ\u0010�/\t\u0000�@�zu166f�������Z����?�[�!9\u001d�tepآ�\u0017իW�J���ٳ�[�ngq�?L9O���kZӣ��Y�r\u0015�;w�zu;�ԩϰa?q�d\u0000\n�Bk��ϟ�l�\n<=[P�J\r:v����[x��-Ç��̬h��=~c���G||<�W�Iw���L��\u000b\u001e\u001e��/_�f͚��/�f���m�\u000e�={F�>��[W���>\u0013\u0013�tϿ244�dɤ�.!!!�mM���(��/_>lmk\u0000��ٳt�kd�4\f�;���S�s�.�o���1���\u000b�\u001e\u0011\u0011\u0011�X�\u0012\u001b�r�^���o�~\u0000Z�l�\u0016�}��~}������+W�\u0002s���>�0��#G��\u0016!��C\u0002�,P�`A:w�H||<'N�Ԛ���\u0000�={F�n]4��cbbX�n\u0003FFFԩS\u001b###Z�n\u0005�Y�����[\u0000ll�i���]�˫%#F�\"!!\u0001//O\u001c\u001d\u001d8u�4-Z�f޼\u0005\u001aA`tt4�ߋ1c�addD��\u001d��)ǢEK\u0018=zl��g����\rGG\u0007\u0016,X���7�\\��Ǘz�\u001a2k�\u001c,,��k��\u0014+V��3g���ʱc�5����cfV���H�y޽{��r��%3�x���/�\u0007�}\n\n��{��\u0003h���U&$�,k׮\u0007�Z�j�>�{�\u0019?~\u0012C�\f�9Ԫ�ƍ�\u0019;v<�G�e��E\u0004\u0006\u0006����5��W�ť\u00119s����@�,Y���sٸq3�o�I׹���O6mڂ��q��@H�T���ؔ���c���������?�Y����Y��j�^��\u0005�\u0019$+{�O�<��>\b!>_2\u00070�����x�R�o�I˖-4�b߳g\u001f��ށS�N\u0013\u0015\u0015E�^?�\u0016m4hP\u001f�͛�Э[\u0017��O-8�\f$_cJO�<���DDD�m�f�ԩ�����hF�\u001eǔ)Ө\\��ڗآEK8~�\u0004#G�D���T=\u0016}��bȐa��(�r�΍�w_\u0002\u0003�X��w~���\u000f��s�.}�x�/_>6lX��\u000bҮ]\u001bڴiO�����ٯs\u0015lZEEE�\u0002��%-?�.m^�~MDD$+V$�\u001b\u001c2d�G��c\u0005\u0005\u0005s��q�W�F�\n�u�[�l\u0005���#..�۷�\u0010\u0018\u0018���9�֭��*}��\u0013\u0012\u0012�6m\u0006Ŋ}M�>����\u0013�8��ٌɓ'j\f�޹s\u0017���A���y�V��\u0013&��O�^\u001a�?���O�e�޽k��!�\u001c�͜9\u0003o�\u0001t��\u0015\u0017�F�)S���\u0018���P�Liv�ڮ\u0011\u0010\u0017.��8�ѣGZ덊��乎���O�\u0016�\t!��\u0004�YD9l{��1�]���[��\u001f�طo?��VZW�)�C77W�1\u000b��hѢ9;v����Pj�t�DW��ݻwDGGs��?ӧ����'�۷U˳w�~�^���ٿj�R\u0014*T��Ç&\u000f��T�?|���\u000b\u0017S�TI~����p���\t��}?:\u0000\u0004�_�\u001e..�X�f\u001d�ڵ�Z����߻w\u001f����\u001f?Vc\b�V��\f\u001c؟_�;}\u0007Ԃ�\"E�0b�p�ۛ�\u0012\u001b�R����uS�L�͛7jǬ���ܹ�F�]�vk]�[�TI�/_��G�4�-+DEE1a�$\u0000F�\u0018��J��W��i�\u0016տK�*��ɓ��\u000b\u0006�}�����\u0016LLL�\\�ť\u0011�\u0007\u000f��҂/������k׮3w�|v����ׯY�r��\u001fe111��-��ɗlܸ�\u001a5��#G\u000eΞ\reܸ\tL�0��hժe��OHH`��m��dD�\u001a�ٸq=cǎ���0���Uimڴ�:��z�j�����ܹ\u001b\u000f�&�������\u001d\fv����gS\b���!�,bddD�6�A˰����۷���}�\u000e;w��Ʀ\u001cի�\u000fq5k�\u0001��\u0003\u0007���Iv�ڍ�YQ�̊bn^\f\u001b�J\f\u001e�#}��bѢ�\u001a��rH���Ak}��\u0016�ؔ�����a�\u001b7�!y�I�PS�*�3e�\tCCCU��l�\n�s\u0011����5l�@k��8((X�x�\n�����Z\u00033]>�\u0016�\u0017\u0014-]�\\�u��u�y˔)��w_իg��qss�֭�����>\u001d��e6��\u000b\u0017.���\u0013�S�v���ϟ���\u000fy��\u000eg�\u0004ҪUKڶ���1�x��u��{��=&N�L�>�>x��u��\u0019[�\u001a\u0014*T\b###\n\u0017.LݺuX�z%��v��\u001e���cje޽{\u0007�=ߓ'O�ٹ!&&&\u0014(P�\u0006\r�3u�dH�^'...�󇆞#4�\u001c��52�����~��6���;��N��w\t\u000f�ʺu�9p� -Z��X\u0004���\u0010[�\u001a���2q��ܿ����8�ݻϸq\u00138{64��\u000b�\u0010�\u001f�\u0001�B��a��M���=y��%..�-[������Pݶm\u001b�a^''G���Y�f\u001d�\u0007\u000f�p��Y��������q��5BBβd�2,,,T�\u0007�Ξ\r\u0005���ý��^���/��ɓ'��s�M�j��\\��=�I\u000fGG\u0007Z�l���;�ԩ\u0003�j�ԚO�P���)��ާ<\u001e\u001e\u001e���ʟ�X��\u0017/��/4�>����G�\u001c�m[�{ŕ-[����j\u001c�{�\u001e��\u000f�e�6�۷;�s�>VLL\fC������\u0018=z$�z�}�d޼y���`ȐA\u0018\u0018\u00180u�tʔ)C�.�>XV9�[��)\u0003\u0006x�U��rϾ��3���S�Wn�bbb����V��|��7ܼ�\u0007w��MuU����u�Vj�pi\u0015\u001e~�\u000e\u001d:Ӹ�;\u0013&�S\u0005my����Յ/���\u0016-Z3c�L6lX�\u001a�.P�\u0000���e��\u0011�?:��\u0015+�ҥ���1��\u0000ccc\u001dg\u0017B|�$\u0000�B�~�\r�[�b��m\u0004\u0007��^��������k4n�N���j�߾}���I�]AA�ܹ�9Q<~c�^p�\u001eƬ��~r����ݻ��=�0|�\b*V��\u001aJU(\u0014�a�9sf�'O�s\u0014�_!�ڪ���xL���\u0001={~���;X�x�֍��z��ڥ���9\u0015*�',�\n�o�ɲ\r�-,��ۻ/g΄�z��O\u001a\u0000*��ݻ���O�\u00180�;��kR\u000f�t����\u0014\u0000>z�]�vck[�Y��h���g�~�s��'~c\\\\\u001a�y��믓\u0016Ӽ�ڿhѤ?h�V���\u0005�R�\u001c9������\u0007<�\\g�O�>e��\u00004hPOg��({'\u001b5r��cggg���\u0011��G�����\u0018+YҒM��s�l(��7y��\rE�\u0016��ɑW��z`mmk�kH]\b�y�\u00000�5mڄ�[�q��!�իˡC>\u0000xy5��{�l�j1���\u0010ܾ}'�[�ʴ�(-\f\r\r����Ν�L��\u000b��-`ժ�044�����իq��\t�V���a[�v]\u0013�\u0001n�H���\u000f�R�2ݺuaժ5:��000�j�*�<\u0019@T��ZW�>~\u001c\r@�ҥ?�M9r�I�Ƅ�]��a?�C�A��~��i\u0014\n�'��������ٽ{\u000fÆ����\u0003Ӵ�A\u0017e\u000f�����U.$�,!!gu�+{�+W���:�[ؼ?}��2i1σ\u0007\u000ft�}��!$�n�r��\tbcc�ԩC�\u0017�(\u0017k�ͫ}����\u0011���DDD���+��\\�r��䈓����\u001d;��\u0000*\u0017�\t!�]d\u000e`\u0016srr�x��^����+���jLLL��CR\u0006}˖-���Z_QQ�899r���4=� +t��\u0005KK\u000b\u000e\u001d�Q͕#�\u0017Az��)S&)�ڿ�\u0000/^��H�p�b�\f��ԣGw\u0000\u0016.\\�s\u001e�rxXW����\u000f��^Ĵhٲ\u0005&&&,Z�D�f6e�Q��W�,�\u001b2d�*�����Z{��#44i�AZ\u0003��ŋ��}z���j\u0015rP�)\u001e?~�����D��;\u0000@���+�+V����\u0015�n�&<��F�۷�p��E������Nk�\n�B���c\u0016�(W�^�rUk�ݻ�TOuy/@]bbb���ՠc'\u0003!��O\u0002�,fllL�\u000e�\u0000\u00189r4���t��Ic�$::�U��`dd����r��A��IO\u001aQn\u0016��\u0015,X��\u0003\u0007\u0000�|�o�=��7���ڊ��\u001d;���w��\u001fj\u000b'��:iK�\u001b7�Y�r��\u0006�ϟ?gѢ%���ҥ�\u00198�?��gX�v��<M�z`ll��U�\u0001�����3g\u001e���xx4VK\u000b\u000b�¬YsT{ե�7ߔ`��Y\u0000t�܍u�6h� 9**�s�Χ�n�[�n�p�b\u0000��<3TGz({���ٛ����ϟ�G�i�,}��5�w�a�Ĥ\u0005\u0014��������@Μ\t�X����C&M��Ν�����Q#�G��Ν�A��~GfϞKtt�*�ɓ'���\u0001\u0003�u���~�\u0006~~��*U��;\u0006̟���\u0007\u000f�M_��￙93�s׻wO��\\�pQ�\u000f�{��3|�HBB�2a�8��,B�\u0007\u0019\u0002�\u0004\u001a5rfƌ��9\u0013\u0002:�r8v�8���|�}�\u000f���~�Fz��!˞f�\u001aOϦ�]�\u000e??N�8I���(\\�0K�.f�����ݏU��P�r%LMMy��17o�A@�)F�\u0018��s6`�7W�\\eʔi\u0004\u0006\u0006���@\\\\\u001c\u0007\u000f\u001e�ֶ\u0006\u001d:�cÆM\u0019�\u0000�K�.�X�r��'zXZZ�x�\u0002z�艋�;�;w�D�\u0012ܻw�\r\u001b6all���s4��\u001e=z���&�Z\tLrO���\u001b\u00183f\u001cC�\feȐ����P�h\u0011r���Ç����'>>\u001e{{;�6��Z�իW\u0019;v���o߾��?#T���\u001b��i�\\JG�\u001cU[}�\u001cV�2e�jh�bŊt��Y�g����ޝ���\b�\r�Ikݮ�.4j����\u00072b�(\n\u0015*���=&&_��q4aaW���\u0004`����\u0005JY�Ν�\f\u00192\u0014ccc�V�B�b_\u0013\u0019�\u0017AA����S�Li�͛��w��˓k׮�p�b.^����\u000f\b8ŭ[�iժ%={~����?�:th��0�T�\\�I�&0n�\u0004�t�N�zu��)����9v�\u0004\u0011\u0011\u0011�>�f<\u0000\u0000 \u0000IDAT�[����i�]�d\u0019ǎ\u001d�F�ꘛ\u0017�ѣ(U\u000f��a?�k!�\u0010��\"\u0001�'P�By�ի˱cǵn�r���͕���\u0012�=\u0001\u0003\u0003����\u0011�|��\u0017\f\u0018�M�.�Y�l\u0005�k�\"gΜT�P��;�q�`����\u0013'��}I�2�)S�4]�v���(T�\u0010����M��������k)_ކ޽{Ѣ�\u0017]�&=�5�jُU�D\t\u0006\r\u001a���Su�qss��Q?v����Ӂ\u001c<�C�R%\u00196�G��<ӽ\u0011qZ4hP�\u001a5�������\\�z�\u000b\u0017.bjj��E�*X\u0007\u0007{�W��s3�7�P{֯r��K�NԮ]\u000b\u0017�F��H<::Z���oߡ����K���=�)��{_�*�\u000f..����\u0005��_���;�?��y�P�RE�wO���S�:9::0}�T.\\�����9z�8��&4k�\u0014GG\u0007��\\t���3gNƎ\u001d���\u0003������@\u0012\u0012\u0012�Z�*Ç\u000f���M�����+6m�\f�۱|�>}zQ�z5|}\u000fs�l(�7o�P��pp��n��4n�Z��R�6�07/���a��\u001d��e�\u0000o\\\\\u001a�|D�\u0010���@���\u0019�\u0005\u0012\u0013S�sK|^����Q�\u0001\u001b�r�߿'��#�\u0010�?��0����\u001dd\u000e��v\t\t\t��\t)={��_�Mll,�ڵ�ZV\b!�\u0010�'C�\"۽~���\u0015�ҬYSJ�*I�|�����ȑ�ܺu�v��вe��n�\u0010B\b�!C�\"���ǳu�vΜ9���w�s�.�慩\\�\u0012\r\u001b6�Q#g����\u0010B�̤oC�\u0012\u0000\n!�\u0010B��[\u0000(s\u0000�\u0010B\b!�\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�g$\u0000\u0014B\b!��3\u0012\u0000\n!�\u0010B�\u0019\t\u0000�\u0010B\b!�\u0004�B\b!�\u0010zF\u0002@!�\u0010B\b=�3�\u001b�_ս�\u000f�۷_�o###J���p�-[�r��Q��\u0013�|S\"[��)DFF\u0012\u0016v���\\�t\u0019\u001f\u001f_���ٸq\u001d��\r�U�o���ȑ��^F�fMSͿj�\u001a�\u000f\u001fA@�qʔ)�:\u001e\u001d\u001d�֭�9r�(�o��ʪ\u0014��ףu�|��WZ�R(\u0014�>\u001dȡC>�;w�۷�`a�\u001dU�T��Յ:uj�#�^�xAժ��nݒ)S~&>>���/\u0010\u001az�\u000b\u0017.\u0012\u0016\u0016Fbb\"�˗�V��4m�\u0004333����űw�>\u000e\u001d����˘��Q��\u0013-[��tik��\u001fs�v�:��Dg[ƌ\u0019����u�g�5���ҩS�\u000f���ܐ�\u001bץ�=)\u0005\u0007����\u0013\u0000oﾌ\u001f�?��<�����+\t���d\u001bf�&\";�\u0019;\u0015YÌ쳘�nČA����\u0018ƾE!K�ݨ�dK\u0018e+Q!M&M��\u001f��뺷�6�ﾟ����=�|��sn���~����v̽{�\b\u000e>ùs�?���h�W�F�F\rqp��ή9zzz\u0005j�\u0010B\u0014\u0005\t\u0000�X�^=)_�\u0004�gϞ\u0011\u001f���m;HII\u0001`Ԩ\u0011\f\u001f�=��ƅRߡC�\f\u001e�%K�.�_��\u000b�\u0005����ĉ?\u0017�<W�D2e�\u001b\u0006\u0006\u0006���kY�\u001f͚5���B����;\f\u001a4���+t��\u001eg��s{z�aÆu|��j`���ł\u0005��7o\u0001\u0000}���e�\u0016���g����_���ÿg��I9\u0006�aa�HJJ�U��\u0000����ȑ�\u000105�A���y��\u0019g΄p�7��o`͚�ԩc�v��O�2n�+��{hР>ݺu%>>�%K��n�z6mZ�g�}�R� �)��ۇ\u0012%\fԶW��Q�?\u0007M�s\r���\f\u0018���9Ϝ\t����h֬i�����df̘�뽖��N�z���[�nE۶m���b͚��Y��ѣG2a�x�\u0017�?�B�w��U*bC�\fR�0JMM%00�ŋ��t�r�]��ʕ�x����Z;�R�\u001a�Y�d\u0011ff�ԨQ�իװr��<��ٳg̜�+�۷�Դ�V壣or��1�OwS\u0006e���L��FD�\u0015\u0016,��������#++��\u001b7��:\u00117�\u0019�]��J \u0017\u001a\u001aƼy\u000b077c���*�S?��\u001dC�|Ɋ\u0015�h۶\r�~�Rc{���4\u0006\u0006\u00064n�\"h�Ӄ������@�ZV���\u0003���#\u0016/^�o��΄\t?��Ꭱ��ʹ6l؄��\u001e�\u000e\u001d���\u0014����]��Ù�#�\u0010\u0010�ңW��\u0014�O�J�r�^��k#?�`k�\f[�f\u001a����Sڶ�\u0000�=�\u0005��o�\u0013\u001b{�ɓ'1e�[��}�٧\f\u001e<�\u0016-��KVV\u0016��A���H�,YF�:֯��\u0016B�7M�\u0000�\u0005����kז͛7Т�\u001d��~lذ�m7�ȴm�\u0006\u0017�/��mFŊ\u0015�5$�y�V�\u001f?�O?M�dɒZ�9s&\u0004���m��BB���탃�=\u0003\u0006�(ۢ�������С=��\u001f 44L�\\�.]\u0006��/>W\u001b��]�\u0016..�\u0000�v��ƶ����鹗>}���BϞ=pu��:u���\u0018@�r�8�\u0015k�ڄ��U֭���c\u0016.\\���\u0011�ƍQ\t֚5kʄ\t㉍����C*��[_Q��5�&00���t�ОZ���ݶ��`��_Ȕ)��Q�z��\u0015/^��;����E%(��ӣE\u000b;&M�\b���o��\"�\u0010EE\u0002��H��\u000b�b�*\u001e?~���ڵ�lܸ���GѹsW�ԩOϞ�Y�`\u00117o�R;_�n=\u0019<�K\u0000F�\u001aC���~�}�ʱ������ň\u0011�hժ-�\u001b7�믿��Ó���\"���¤I��>�-O\u001f�\u0001\u0001�����2�\u0019\u0018\u0018\u0004��Sg��Z}}}�t�\f�A��\f\fԇ=516�@����/\u0010\u0013\u0013C�6���J�(��yJ�.MӦM\u0000HJJR�w�\\8)))���L�\n\u0015��*���Q\r<�[_Q��5�F1��ٹg���%''3}�L��{���NOO/���v��\u0000ܾ};_m\u0011B��$\u0001�[ִi\u0013j׮ERR\u0012W�D��[�r\u0015�f�&==\u001d[�f���9��>s���ɩ;aa�T��曯���o!{�y��\u0015�M�4V\u001e���ȷ����_ˍ\u001bQ|�٧t�ލ�����w�\u0019=z�r���\u001c\u001c�P�|e��(���2s毴i�\u001a\u0017�/�.���� ݺuU����233�X���\u001c��Η5l�\u0000�\u001d;v��_7T�]�v�m۶cnnF�֭4����@��yk#++�[�^\u0004\u000ee˖U�w�F\u0014\u0000�֚�Ꙛ�\u0000���\u0013����\u0005��e۷�d��L�4���W\u0012\u0018\u0018Dff�Vu\u0014�5ܽ{�\u001d;�122��g0o�\u0002�_�^�z�\u001an܈b�*������\u0000@�\u001a5\nt\u001e!�(\n2\u0007�-+V�\u0018͛�r�J$�oߡE\u000b;�~��`�t7�\u0005\"AA���7\u00007���ٳ[�\u000bѹ�#\u0000�V�F���qv�V_VV\u0016Ӧ���ۇٳg1`��rH5--�\u0015+V1g�<j׮��U��mӦ-\u001c>|��\u0000�\u001c�i�i���8\u0000\u0013\u0013\u0013��\u0014+�#\"\"T�[[�fɒE�\u001e=\u0016;�O���>T�T����������\u000bF�\u001a�����xy��{�nT�\\Y��\u0007\u0005\u0005s��q\u001a7nDݺuT�ݻw\u000f�\n\u00154��522��܌\u001b7�HL|H�2e\nT�˦M����{�n̜9��\u0015+jqeEs\r�\u000f\u001f\u0005`������\u0018\u0018\u0018Ă\u0005�X�d\u0011իW��9\u0014233پ}'\u0000��\u001d\u000bt.!�(\n�\u0003�\u000eP|`=y�De��m3����7���\u0011\u001c|��W�婮��0v��E������!*��J�,�\u000f?|G�fMY�b�Z/`�n]�8�5�ੰ]�\u001c���S�<y\u0012����S٣G�S��'*�222���\u0005�dI�á��ׯ�EVV��>\u0017�/��܅��\u0019;w�bɒe���x]�N\u001dʖռ��ҥ�\\�z�\u000e\u001d�i��\u0007\u000f\u001e��6\u001d��\u0013])U�����O�\u0002�m��g��p���\u0003�ԩ#�\u000e�'2�\u0012���!\"�\u0002�w�E\u000b;���b�8W��Ҵ��¾���\fv�ڭlgNll�2q��ʊp\u0005�Я��\u0003}�8k}\u001d9ٴi\u000b{���ɩ\u000b���\n|>!�(l�\u0003�\u000e�4o)##����\"66������ϟ\u0003���C\u0000���r��y�bqC�6�5�W�T)�7��̙\u0010nݺ�2��o���u�Gjj*ӧ��ή9C��>���\u0012\u0013\u0013qw����#U\u0002��\u0003���\u0011���`ժߘ1c\u0016�g���ў\u000f?���\u000f\u001f����O?M��Ǘ5kV�\u0005��\u001b�}}j�'O����\u0013���1c�2e��^\rL\u000bB��\u0000\u0006\u000f\u001e��B�\nT�P����1`�`���9z�\u0018\u000e\u000e�Z�[��\u0010\u001a\u001aFhh\u0018M�6Q\u000e�kbo�)�`l���\\�x�c�\u0016k=�3'��>L��\u0013\r\u001a�g���Z/Z\u0012B�7I\u0002�w�\"�{5\rLp�\u0019f͚Mp�\u001c�*zR���\u0001����\u0007s��\u001f+\n\u001b7n�ر�\u001c<腑�Q�ʆ��\u0005PK�b``@�*U�����3ͽUii�\u0002`ii�\u0012$���\u00193f1y�$��j�r�G\u001f}�W_\r��aƌYl۶Ce�<33�C���С�k�\u0015������\tx{�0i�O\f\u001b����\u0014�ǳg�r<Wbb\"d�8/h}�Q��\u000b\u000e>Chh��\u0001`a]\u0003���?d�f�O��ӧ\u0003Y�h\ts���1�t^\u0004\u0004\u001cfР�X[�f��T�Z�@�\u0013B��\"\u0001�[���se�W��'���n��/�S�By�o�Bݺu([�,%J�@OO��;�\u00191bt�{R\u0014\u0013�]]�5�\u0005@ժU�uM�a��\u0003����o�\u0017��y��S��sw�Mp�\u0019,,,Tz\t�\u001f?�����ޠz�l���%11Q�SX\u0014����\u0013��}ц�\u0016\u0018�j�\u00193f��ĉ�*\u0001�ի�\b\u000b;ǂ\u0005�r�^E0�o�\u0017\u0013&�g���9�R*�\u0011��'hܟ���\\dab���&y��u>�����k]�0���\u001c�\u001b7n\u0006�]�6yj������ŋʧ�(���*�Q�5k��d�\u0001\u0001���o\u0000VV5Y�v\rff��j�\u0010B�\t\u0012\u0000�e!!g�r%\u0012ccc��k+�\u001f?~���\u0014\u0016/^�1��ݻ1���R�J���Y�\"�wIbb\"�֭�q@�a�^񬐜���ݞ��|����Ʀ.��>DEEi\f\u0010\u0015+|_�Y�����)�߹sGe�b�tNɋ\u0015m\u001e7Ε}��\u0018?~\u001ccƌ���r�[�\u001c�qt�M�\u000eV5-��k}��H\u001b��b\u0013��^����d�\u0000�\u0002��)\u0016mh\u0012\u001e~����\u0000̜9]m��\u0000..\u0003���ɺu�+�O\b!�U�\b�-JJJb���\u0000�\u0018�ʂ\u000fEN@M�fMNNV\u000e{�J1\u0004�Sj\u000eE:��\u0007����\u000b�*����A\u0012\u0012�4�\u001b;����֭[CBB\u001c���Q�;{6����\u001c���5\u0007���C���\n���\u001c<�\"�𫫇k׮\u0005��k�\u0017�(�ׯ__�-++\u000boo\u001flm�i\\x@��r����`lܸ1�M?Ұa\u0003���ص�C�j�eǎ\u001d\u0007�8\u001c���r����L�\\���sQ\u000br\r\nYYYxx�\u0001�ɩK>Z����9�k[�l��g\u0001+���~�����2\u0010KK\u000b֭�����B\b�&H\u0000�\u0016���r��q\u0006\r\u001a�ɓ����ҋ�Kï>>�*�\"}��\u0019˖���\u001aϭXQ|��M���5kJ�^=9tțŋ���<&{U��\u0004����;\u000b\u0017.V˃�.9u�O�ǭ��i�&8::����֭ەC�YYYlٲ����t��V���\u0001�\u0005\u000b\u0016��k�r%R\u0019�;:�/`�q#�S���sgG�ë��8/��y\n�ʖ-�ر�IIIa���*�dϜ\ta���T�R\u0005'�΅R��Ӂ�9\u0013���7..���g�g�^LMkб���_��5�,2�*\u0001\u0001�177˵�U��׏�\u000b\u0017s��\t���:��\u0001��?\b+���_�N�?!��\f\u0001\u0017�\r\u001b6){����HL|ȱcǕ)VF�\u001a���߫\rsu�Оf͚�f�Z\"#�Ҽ�-ϟ?�ر�(Q\u00027�)��\u001d/�����um�/_Irr2իWG__\u001f\u001b���ha���>3gN###�\u0005\u000b\u0016�o�\u0017-Z�Q�re����}�\u000e�\u000eycg�\\����k?��a��5��\u0010Wt�MV�X�|��÷a�&e�Y�D\t���5O����>}���\u001e>��O�Ɍ����6m*�o�fܸ���\u0007P��\u0015��W���^=\u001b��&�\r���Ճ��\u0010v�p�U����ك�?��ݻ1�ٳ\u0017�aþV�R�\"T�:�j������111�\u001f?A�q����ر�ʶ�C\u0007s�r\u0004�����/вe\u000b\u0012\u0012\u0012ؾ}'FFF,[�X��8��EG�d��\u001f122�a�\u0006T��\u0011���\b\n\n&==\u001d+��,]�8���s\r/��\u000f\u0000�ť�V9\"/^����\u000b�5kF�s9���Ç���X\u001d]�\\9֬�=�c���5�'�\b!ě&\u0001`\u0011��ܣ����\u0005�*U�_�ϱ���e�\u0016\u001a\u0017\"���r��\rl۶��� �mہ��\u0005ݻw�o��\u001c>|Dc���{��kװu�6���پ}'���̚5C�d��ĄU��ӻw/�\u001e=Fx�y|}�177�Z�OX�x!͚�>e��RSSٲe��v�\u001c>��U�\u00168\u0000<�\u0002\u000f\u001e<Pyܚ&իW���\u001dw��\u001c9r�\u001d;ܱ��`ڴ����[�\f�e���,\\8\u001f\u0007\u0007{�\u001e=FX�9�\u001e=F�\u001a����!t�О6mZ�\u0004�~~�ԭ[G9|���{vw�pϱ�\r\u001a��U,]�4˖-�]�6x{��鹗�\u0015+0j�\bz�v��\u0013�����3gί�������\u001c=z��e��֭k�\u0017�N��\r��kP��ر�Ŝ=Msd߄��\f��\u0003\u0003���\u0019���_g��V\t!�v��\n3!�@f���j�˜9�X�p1�.�+\u0017��-w�ܥQ��L��\u0013�G�|�m\u0011B\b�z�����Sz\u0000��\u001b�ֵٸ�\u001e���۶z�\n\u001a5�<\u0017Q\b!�x��\u0007P\b!�\u0010:O�z\u0000e\u0015�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B��o�\u0001�\u001f=y�\u0004ss+\u0000nܸ�\u0007\u001f|��\u0016\u0016�HJJ\",,�O>���u;8t!44��woR�T�\u0002��(��NdÆM\u0004\u0005����Y��\u0015\u0011q�֭�1|��L�:Y�2�����\u0007p�J$��W�s�\u000e��?��̔�M���`OÆ\r4�;w.���0���s��%233�S�\u000e�~ڒ�]�P�|�<�?33��gC�q#���HN�\u000e$\"�\n�\u001b7����k�'&&�k�\u0007G�\u001c%**\u001a\u000b\u000bsڶmC�>�|��j�\u0007\u0005\u0005ӵk\u000fz���￯�S[E�\\�z\r\u000f\u000fON�\u000e$.�>�jYѰa\u0003\u001c\u001c�S�:ײ����\u00181�ݻ=\u0000r���v�:��\u001f ((��ȫ�+W�z��ѦM+\u001c\u001d\u001d(]���m.轞�����\u0007�����ŋ�/_��-[��܋�5-�n�\u0010\"�$\u0000\u0014�\u0015���\u000f�\u0007\t@�ƍ�Q�\u0006fff\\�v�%K��d�2f͚�7�|�R��c\u000f#G�\u0006�Դ\u0006����ٳg�9\u0013¡Cެ_��5kV��C�ն89u��uܾ}�A��\u0010\u0011q�\u000e\u001d���ܓ+W\"�2�\rO�=lذ��?.��\u000e��΅ӷo?����С=͛���A<��o�\u000f>x���g�^v���������\u001c���\u000f��e \u0000\u001d:��_�������?���\u001e�oߎ�+�Q�\\9��]�{��ӧ�\u001b犧�\u001e\u001a4�O�n]���gɒe�[��M����g�j�\u000e!D�I\u0000(�+J�*���{���Iٲe��3339~�\u0004�~�\u0003�&M�ֶ\u001966u����`��q8::P��\u0015���\u0000<z�ŋ���o�3a�Oxx�chh�U[�\u0017/�/��L͚�ԨQ���\fZ�n��r���L��FD�\u0015\u0016,��������#++��\u001b7��:\u00117�\u0019�]�\u001bŊ�L��e���$%%�h�\u0002���\u001ed�3��?ȵ���w�2e\u001a���3^^��t���<y���O\u0000lڴ\u001e\u0007\u0007{e=\u0013'>b���\u001c:����;\u0019>�{��]�{}ÆMxz�a�����MQ���߅\u001e=�\u00199r\f\u0001\u0001>y�-\u0017B���\u0017�\u0015%K��ys[��\u000f@__�v�����/z\u0007��ϫ��ٳ\u0007��?R����\u0003\u0011�\\�rL�芵umBB���A����!�F��޾\u00135kZR�dI�ʅ�����\u0007\u0007\u0007{\u0006\fpQ~����1p`:th���\u0007\b\r\rӺ-�p=x�\u0000oo\u001fLLLpv��\u0019�}�Ԯ]+ǲ\u0019\u0019\u0019̙3\u000f33S�\u000e\u001d�k=׮]'66��m����Vϐ!�\u00008���m�����c\u0016.\\���\u0011�ƍQ\t\u000e�5kʄ\t㉍����CZ�E\b�?�\u0003��*_�2�����W$��gؽۃ��3\u0014/^�֭[1`@�<ϟ���\"00\b__?Ξ\r%&&�ڵkѦMk��{�}����\"8�\fgφr��E���HII��ښ֭[ѣG7���5֕�����n|||�y�\u0016�ֵ��ő\u001e=r\u001f��k\u001b\u0015���(�Q�.]�\u0016-����yz�e``\u0000@ɒ%T��(Q\"�\u0012P�ti�6mBD�\u0015�����]/\u000b\f\f\u0002�ɩ�Z\u000f���>]�t& �0AA�4mڤ��#���'\u0000РA}�{�\u0015��ً��'\u0007\u000e�L�2�\u001e��__�|y\u0013����~�\\8)))\f\u001d:�\n\u0015*��mӦ53g�����k\u0003[!D�H\u000f�;n�n\u000fz��͓'�t�ԑ�\u0015+�j�o���9�n���<\u0019\u0019\u0019���\u001c�w�/u�Xӿ?\f\r\r�2ō/��OTT�J���4�v큻�.J�~\u000f{�Nt�ҙ��$\\]'2h�P\u0012\u0012\u0012��z��\u0011Æ}��?���q������+���_���\u000b��\u0000��{prꎧ�^ڶm��S\u0017\u001e<���щ��3Z�G����EH�Y6o�\n@�F��TV��z�g�((z^��4I��0��E2��x��\u0019@���4�u�6S�Ng�����6{����fX[����c�����������c6m�\u0002@�n]�|\r��v�߸\u0011\u0005���湍��5\u00008~�\u0004��w��G\b���\u0000�Ò��X��\u000f\u0002\u0002|���\r�s�\u0016/^�ܹ�پ}\u0007?�<Q�smݺ�%K�1d� &L\u0018�\\\u0001������\u000f�\u0007���Sٲe�rH�x�����I�ƍT�\u001e���ٶm\u0007��O`��?�ڰj�o\u001c>|�\t\u0013�3j�\be\u000fİa_3j�X|}�\n��QQь\u00181\u001ass36n\\�����k?_}5,O���]\u0000\u0000 \u0000IDAT���֬Y˭[�HKK#**��� *V�Ȗ-\u001b�A�6���9v�8�\u001b7�n�:\u0005j�6\u0014�y&&�{u\u0014�mDDD��Eh���s�\u001e��VFF\u0006�gϥJ����;���2e�0�\\�\u000f\u001fɀ\u0001��ԩ#VV5INN& �\bVV5ٻ�C�`R\u001b������\u0003�B\u0005�=�FFF���q�F\u0014��\u000f_ۻ)��?�\u0001|Ǎ\u001f?N\u0019��=|7p`�^�����$''�d�2,--�4�'��\u001fzzzt��Ȉ\u0011?\u0010\u0010p�\u000b\u0017.*�\u0015/^�\u0016-���\u0019\u0018\u00180h�\u0000lm��e�6��Ҕ��߿�ҥ�177�o�R\u0019~*W�\u001c#G\u000e/�6\u001e8p���t~��{��\u0011]�:�����On\"\"\"X�n=[�l#00\bss3�.]D�\u000e��>ǃ\u0007\u000fps�\u000e�ĉ�E��'##���X�0L���~��_Z�C�����ɞ={�<yR��/4iҤ1۷o�C������t�r6l�DLL\f���P�r�Bi�����O�B�B��(�����\u0016J��\u0010�I\u0000��kԨ�ڶ\n\u0015*`jZ���+�a��\\�t���X:u��p����ׯ��{��)��ax{���\u0007\u000f\u000fO<=�`hhHbb��0�ի� ;�z�����ոq#��j\u0016Z\u001bO��\u0013@cڈ\u0017����sikٲ%$$�q�N4g�\u0004һ�3���/�L��\u0003J�\u00023<�<3fL�U��\n�\u001em�\u001c��wI�\u0019^^�)_�2]�t��i\u001e��WV�����V���[L�6��\u001b�����?\u0000{��ԨQ���?�{�&׮E�e�F\u000e\u001d�W�>yZ\u0004��6��|�\u0010��!C�E��\u000f��������q���Q���*U�Dt��\\�+<x�\"����+Y�|e��&'�o�MVV\u0016�v�f��y�\u001e%M����Pbb\"@�=\nzzzԪUK\u0019(\u0016��YYY�;\u0017\u000e���zRc��RI\u0018\u001a\u001abjZ��cG���ǯ����ʊA�\u0006���d~�q\u0002��>L��\u0013Æ}](my\u001d\u0003\u0003\u0003�T�Bll,Ϟ�i<&-��<LKK\u000b\t\u0012�0+++V�^��[��;w>vv�\u00190�E�W\u0017�(�~˕+�c/zN�]����@:wv��m��W�T�R��w��ޣW�>̝;�m�6�+-������\u0011�4�Q\u0013�ߐ�.�\u0011B�\u0004�E��a������￤��\u0000P��zz��ŋ\u0017ʇ�b�Q�~���-s=���T�__?�\u000f\u001fE�N\u001dY��7���022R^ߏ?��i�\u0016�An^۝�6�\r�ڵ��_�\u0010\u0010p8�\u0000P�o�\u0017\u0013&�g���o4ЪWφ��X\u0012\u0013\u00135>a��Ç��d|Qtjִ�fMKΜ\ta���T�R�S\u0015�߿�޽�hڴ\t\u000b\u0017.V��n\f\u0000K�,�L\u0019#:u�H�֭\u00008z�\u0018\u0000\u001d;vи\"�Y��\u0018\u0018\u0018p��\u0011���T�R��'/��⋡b\u0005��RRR�\u000bEr�R'�(\u001c\u0012\u0000\u0016\u0001CCC�ճ��ܿ� �?��D����y^\t�\u0017�95��^���)rqM�:Yょ�ȫj�\u0014s����4�3++����Bi���\u001e\r\u001a��ԩ?IL|�'���v��7�0��ދzn�ּ\n;99�q�\\ٷϋ���1f̨7�l�Ʀ.��>DEEi|l�_�\u0000P�_*�}!!g\t\t9��~w�]\u0000ԯ_O�Mѻnh�yޝ��\u0001\u0015+V$&&��O��S{�z��o����G��7\u0001hݺ�,\u0000\u0011���\u001c�\"�X$p��\u001c�9}:\u0010��ݻj��7?ll�bll����C��R����M���\b�\u001fD��}^^�5�q\b\u000b;�6�[�6*z\u000b\u0015s\u0001_�������\u0015\u001a\u001a\n�|�*$''3v�x�\u0007�qcT\u0012�)vv�!;�W��*dffr����ys�7�6�wU�V%!!.��նAA��\u0010G߾}�e\u0015_�._�\u001ctݼy���\u0017=�y�\u0005��{�a�\u0006\u0018\u0019\u0019�k���\u0014Rǎ\u001d\u0007���^�v\b!�G\u0002�\"ңGw����3g\u001e\u0001\u0001�ՆI����7o\u0001��\u001f�P�\\9\\]$&&�i�fj�\u001f���B@�a�ĭ�`��?@����x�̙���ʕ+3|��ܸ\u0011�ڵ��Q|��q������.]:c``��U���Z\n\u0007\u000f\u001eb׮ݹ�3�\u0005\u0004\u001c���cj��������Ŵi3\u0001�޽��~Eo����<\u0007�֭g���\u001a{U�i�&8::����֭ە�_VV\u0016[�l# �0]�:Ѹ���\f�S˖-\u0000X�l\u0005��>*����?!\u0000�~���­������e˖e��Ѥ���p�b��T/\u000f�;9u.�u\u000b!r'C�E��҂�~[ɷ��@�~/R�ԫgC�bň�����'\u0000X�b�\u001b�\u0010\u001e<x \u000f\u001f>d���\u001c<x�\u001e=�S��'���\u0013\u001b{��� bcc�p!L�^�ť\u001f��\u0019>|\u0014Ǐ��ʪ&III��녽}G\u0006\r\u001a�L\"���ÿ'\"�\n�g�%((�\u0016-�x��\u0019�\u000eyӤIc\\\\�`۶\u001d��F\u000b\u000bs�.]��ߏ��щ�?�C��剌����\u001fs���ĉ?�齺s�.\u0013'����\t͛�bl�\u0001\t\t�ʕ�\u0000s��J۶mT�mݺ�}��\u0000���a��\t\u001a�oo߉�\u001d;�l������S4iҘZ��T��Y��k�^�����H�q��mƎ�QyL�^=i��N�Z__�iӦr��mƍ\u001b��\u0000�jY\u0011\u0019y\u0015??�ճ��mr��u\u0017.\\P9����\u00178Ŏ��?!qqq<|�\b���p�ﵩ������M����>ݍ)S�\u00184h(mڴ�ں6O�<�ر\u0013���кu+F��A�lN�eA���C\u0007s�r\u0004�����/вe\u000b\u0012\u0012\u0012ؾ}'FFF,[�X�\u0003,�\u001b \u0001`\u0011�ԩ#ǎ\u001d��!o���\u0010\u0010p��M��҂�~�����Ɣ(E�����\u0013]i׮-��\u0001����ĉ�|�qU>��\u0013���K�5kJŊ\u0015�e�֭C@�/[�n#44�s��accÔ)���Չɓ�j���\u000f?d���عs\u0017>>�lܸ�ڵk1l�7���+�r�i#@���|����ڵ\u001b�\u0000\f\r\riٲ\u0005�\u000e��WډN�:P��{�;\u0017NTT4�΅chX�z�l\u0018:�E\"�Ws\u000e�� [a�\u000e�\u001c�ߠ�����DEE�e�6�m���*�4�ܨ^�\u001a\u001e\u001e��ȑ���Ꭵ�\u0005ӦM�o��*�\u0016_\u0015\u001d}S9\u001fK�jժ��\u001a��\\�xI%\u0019��\u001bQʅ\u000f/���{��w�\r�q�F���s�l(;w����C�7��u����ّҥKk}����K�fٲŴk�\u0006oo_<=�R�b\u0005F�\u001aA���\u001a��\u0010�O/K�\u00123efjN�!�\u0010B\bݥ�_ts��E2\u0007P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001dS�m7@\u0017������S�=\u001b�͛7IKK��̌F�\u001aҲe\u000b�6mB����֕+��jՖo���\u00193�����G�^����'�O\u0007\u0012\u0017w�Z��hذ\u0001\u000e\u000e�ԩc��Lrr2��\u001f���\u0013DDDP�D\t,--iڴ\tݻw�|��yjCbb\"�vyp��Q�����0�m�6���̇\u001f~X��\u0010�Iz\u0000�Г'Opu�Hǎ\u000e̜�+���4n܈�m۠�����\u000b�֭'�\u0007ɓ'O�vs��i�΅��ԝ�K�S�lYz��N�r�X�~#��A\u001a�\\�\u0012I��\u00183f\u001caa簱����W���Ͽp���<����;8;�e��i�,Y\u0012g�\u0018\u0018\u00180e�\u001b}����ݻ�ZN\b���۩������\u000f#���kW'F�\u001c��M]�����$$$p�\u000fK�,����\u000f>x�m\u0016B�-]����$\u0016-Z@�������\u001e=���\u0007j����2dȗܽ\u001bÚ5���ّ�%K\u0002������al���tff&S��\u0011\u0011q�\u0005\u000b�1p`������b��͸�N��m\u0006k��F�b�\n\\N\b���A\u0011Y�f-~~�t�ލe�\u0016S���J�\u0007P�|y\u0006\u000f\u001e�޽\u001e�.]���U\b]���\u0003��}011�ٹ���j�r�]��Z��+W\u0013\u001d}�\u0015+�ҳg\u000fe�\u0007���G͚�T�XQ�6������\u0007\u0007\u0007{\u0006\fpQ�AOO��\u0003�ӡC{��?@hhX��\u0013B�6�\u0001,\u0002qqq�X�\n�q�Ƽ6��Q�������\u0013\u0018\u0018Dp�\u0019�������R��4n܈.]:ck�L�\u001c/ϋ�2�\u0017��?���/\u0017.\\��>eѢ\u00059����s:vt 6�\u001e�΅`hh��w�\\8�:9\u0002p��\u001f���(����ҰaS�W����\u0001e�Cp�\u0019Ξ\r��DEE������5�[��G�n\u0018\u001b\u001b��!55�#G����OTT\u0014��?�F��XX�ӤIc��{il{ff&\u0007\u000f\u001e���\u0000���Z�\n\u001d:�g�\u0000\u0017ʖ-���.�B||\u0002\u0000\r\u001a�W��s\u0012\u0013\u0013�ڵ`m]�Ν\u001d\u000b�\r�af'��j=u���t�ҙ���\u0004\u0005\u0005Ӵi�\u0002�\u0013B�6�\u0001,\u0002�΅�����}'��j�|@�\u0011�\r����X��jү��XY�d���89ug���9�MOO�_�0q�$��JӾ};ʔ)�k}Ŋ\u0015�}�v$&&\u0012\u0019yUe߅\u000b\u00175�\u001f 2�*����k�V�됖�F׮=pw�E���ao߉.]:������D\u0006\r\u001aJBB�Z�ǍseȐ��}�6�Z}���\u0003���͵k����9^���t��fP��\u0011]�8���Sf̘ň\u0011�IMM����Px��\u0019���0.]�\f@�N\u001d)^�8�O\u0007�z�\u001a\u0016-Z���;����s\u001b\u0014�433Ӹ���\u001c���+�RN\b�ۤ\u0007�\b\\��\u0017\u0000\r\u001b6�W�F�\u001a\u0012\u001e~��U��l\u001f7n\f�?�1c�Ѳe\u000b�W��Vv��88�s��\t*T�\u0000�󑴩\u0013���K*�\u000e\n\n�ή9ϟ?'((��\u0003�+�]�x\t�{M\u0014�\u0017/ξ}�4n�HeH,==�m�v0~�\u0004֮������\u0017\u0016v�ݻ=���/�>�MeEtVV�ZP���\u001f\u001b���\u0019?�C�kMNNf̘\u001fٿ�\u0000Ǐ�������.����!{�T\u001b��7\u0001([�,�G�e��]jǸ�M��i=����\u000b\u0000���hܯX�\u001b\u0011\u0011Q(�\u0010�Mz\u0000���Ǐ!��!?j׮�\u0016�\u0001|��ǌ\u001c��7,88Xc�\u0017�ic�\u0001\u0011Z~�)�8���199��{�Ѻu+ڴi���~�������^����\u0018ŋ\u0017�E\u000b;��\u000f����A�\u0006`kی-[�����R\u000f�\u0001��p���4ο\u0002022⧟\\U�����W\u0006��΅�����\u000f�=�t�rBC�ؾ}\u000b�\u0015IT�5v�܆��\u0005nn���ܣ��222���\u0005�d�\u0012\u001a�Ql�~�/嗺��\u0013B\b�\u0001|�ݺu�[�n���\u0013���\u0001�w/\u000e�;w4�uh��.ǀ)7U�T��O[�w�>�ϟ�\u0007\u001f|���/z\f\u001a6l@VV\u0016���DD\\�ys[���ٳg/mڴ�8���ӧDF^%>>���T�\u0007���!���$$$(�\\SSS\u0000~�}\u001d&&&4j���֊k���ն+�{���<�\u000fB�xy�端�)_������\u001e*�ܿ\u001f�����6E�abb\"+V,�]���}�ڵ�x��8;�eɒet�����U/\u0007f��B\u0016��\u0010BH\u0000X\u0004\u0014=�������a֬9xxx�xLJJ������\u0001i�u�V�:�'�/GТ��rh�N\u001dk�\u0007Mx�y�7�U�'j��3�sdee�k�nfϞ�����7?��܌�+�1a�����9\u0006\u0006\u0006�oߎ�M�вe\u000b�+�\u0001�U�D�\r\rK\u0001���o��\u0007�;���X�z\u0005�n�f�����5g�\u0000\u0017�c4\r�*\u0016v\u0019\u001b\u001bӺu+���~ڒj�>�������I�ZV������*U�\u0010\u001b\u001b˳gi\u001a�Q�ϖ�\u0016�߇��\u0013B\b\u0019\u0002.\u0002��\u0016��!ȴ�4F�\u001c���'���!,,�;w����GBB\u001cG�\u0006@.���Y��\u0013�\\>E�w�ԟ88���\u001fbbb��}'N�8�rL���T������ᣨS�\u001ao�\u0003\\�~�{�\u0010GBB\u001c�\u0006\r���>}z\u0013\u0012\u0012���\u001b\u0018=z$O�<aڴ\u0019t�`ϔ)ndff��Wr����Y�\u0012g�^|�iK��\twv��OS�T�r%��\u001d�w��{�����\bm��+V�'&&j����C\u0000�y\u000bZN\b���\u0013�\b4l�\u0000\u0003\u0003\u0003|}��z�Z��^�t�S�����eȐA|���\u0018\u001a\u001a*?��rXS1����S���s��\u0011�\u0007#ٽ\u001aG�\u001e�����:�'\u0000�ֵU�q��!\u0000�N�L�&�)[�,\u0006\u0006\u0006��9-� ;/���=��?�嵇��St�ԑ�~���G�\u0015��\n�_�i\u000bw�������\u0017�5��RfcS\u0017���(�����\u0006h���o9!�n�\u0000�\bT�\\��cG\u0003�p�b���\\��y�r�X1��R�J\u001a�\r\b8\\��U([�,NN]8z�\u0018~~/z\u001a\u0015\u001f./����\u0004\u0004\u001c�{w��~���\u0003��D�٣�/G\u0010\u0012rV��XX���\u0017}�U�B�\u000bll�bii��\u001bQ\\�v]mTT4���122R��\u0013;���%J1�PA��\u0012�ys�B)'��m\u0012\u0000\u0016�aþ�C������ȑc�x�ڰgBB\u0002\u001b7n�G\u000fg�>}\n/\u0005~��~<z�HylVV\u0016��{ذaS��[�a�t�2���Tz\r��kc``��%KU�}�\"�����x�̙��γgC5�P���T>��R%ퟨ DQ+Y�$�G�\u0004`Ѣ%*ï\u000f\u001f>d���\u0000�\u001c9���_��u�Y�p�ZoxӦMptt��Ǘ�[�+\u001f���زe\u001b\u0001\u0001���Չƍ\u001b\u0015J9!�n�E E�L�2�Z���3eӦ-xy��A��� *&&Vٛ���\\�Z��\u0015_~9�?�؀�Sw:wv�t�҄��\u0011\u001a\u001a���\u000b\u00193f\\��[1����;|�y\u001f���T��g�\u0017I�y�wP�ť\u001f��\u0019>|\u0014Ǐ��ʪ&III��녽}G\u0006\r\u001a��M[T�DD\\a��\t��5�q�F\u0018\u001b\u001b�����Ӂ\u0004\u0006\u0006ѵ�\u0013�۷+�k\u0016�k���������/[���\u001d���q���\f\u001f��ʶ\u001e=�s�J$+V������\u0005Q�N�ɍ\u001bQ����7�|�v.\u001f\u001f_N�<E�&�U\u0016����3m�Tn߾͸q���\u000f�V-+\"#����O�z6��M������\u0013B�6\t\u0000����1��ϥ_�/8q�$gφ\u0012\u001c|�g�Ұ��`��q|�٧4i�X9�\\OO�iӦҸq#||�سg/�*U�ή9ӦMU>���Ԯ]\u000b###RRR��U\u001f2��m���.���4>�n�:\u0004\u0004��u�6BC�8w�\u001c666L�2��]��<y�Z��m۰l�\u0012���\t\u000f?Ot�M>��*��f|��0Z�nE�R��욅�x�\u0012��~��7nDq��\\:�T��\u0015/^�ɓ'agל\u0003\u0007\u000er�t \u0019\u0019\u00194l�\u0010W�\u001fqttxm��WU�^\r\u000f\u000fw��ws��Qv�p��҂iӦҷooeR��*'��]zY:�\u001943Ss�\u0004!�\u0010B�.}��}a���1\u0001!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!tL�݀��bbb8p�\u0010AA�\\�v\r\u0000333>��c\u001a4�O�\u0006\r���P\u001e���\u0013�ͭ\u0000�q�*\u001f|�A�綰�ERR\u0012aa!|�����C�~́\u0003\u0007Վ���I�z�hӦ\u0015��\u000e\u0018\u001a\u001a*�}��\bv���ӵ}��PfϞ��->>\u001eoo_�����`ffF�fMi׮-��٨\u001c���S�W7�S�\u0000�W��ٹ��u\\\\\u001c66\r\u0001\u0018;v4?�4!ǲ/�����)S�L��\u0017����kxxxr�t qq��Uˊ�\r\u001b��`O�:ֹ����dĈ��߱��?177S;�/�s��\u001c���/?3jԈ<��ʕH�^��ի�\b\r\r�ԩ?\u0001\b\u000f?KժU5����c����=w�\u000e�پ}K��#�xwH\u0000XDN�8ɷ��@bb\"VV5iҤ\t��\u001f������\u0001��c\u0003\u0003\u0006��hт\"��W���/o\u0002�\u001f@�����\u000bw�]89ua��E���ʪ&\u0003\u0006���OK��]�v\u0003Я������73S�\u0000;x�\u0010\u0013'N���\u0007���Ѽ�-%J������={.�g�eԨ\u0011�\u001b7F\u0019|����\u000b\u0010\u001f������<�211Qy}��\t��7o��\u000f?|��￟��L\bMΝ\u000b�o�~$%%ѡC{�7����x֯��\u0007\u001f|��\u0000pϞ���큁�\u0001��鯭�o�>�(a���J�����%K��w�<�166��{�p�L\bׯ�E�fM��\u001e!ĻC\u0002�\"�����QcILLd��%��ѝ�%K*�?{����/\u0010\u0015\u0015]dm\u00182d��\u001f�[�n��\u000f#8p� �[�b���\u0000�\u001c9\\�|bb�2\u0000��י�.]:Ǻ����믿��ؘ�_�����z����t�23g��ҥ�INNf��Y���S�T)�\u0001�ɓ����A�\u0006�\r��?���'\u0000�}�)'O��ԩ?���Q��I��Y�t9III,Z��������\u0007��G���A�eo߾Ô)��嗟���ϥK�_[���S)W�\\���e�\u0016��w���\u0014S�\u001a�jՎ���\\���6�ֶ��}O�>�m�\u000e��\u0003(���9�E ,�\u001c���|�E_>���J�\u0007P�T)lm�����\u001bmW����曯 �[|a�s�.��O\u0004`���Ԃ]===ll�r�2�ճaÆM���P�\u0006�p�\"�N�I�\u000e���Ǳ\u0000���Uh�\u0017����\u0007x{�`bb��sOe�\u0007P�\\9j׮�cٌ�\f�̙���)C��~H�(\f\u001c؟�={P�~�B�\u0015\u000f\f\f\":�&\u001d:��V-�Bi�\u0010��\u0000�\b$%%\u0001P�J���\u00145��Sm����鹇��$��r\b�[������3~�8\u0000~�}]����\u001f\u0000@�^=hܸ\u0011\r\u001a���k?7nD\u0015���n��O\u0000�A��*�f��g�^<<<�嗟���5U�/~5\u0018\u0016B���\u0010p\u0011�P�\u0002\u0000\u0001\u0001�\u00192d����௿n\u0000`a���\u0017����R~ h3���-166&44�����k�6���ٲe\u001b\u0006\u0006\u0006�j�\u0019\u0006\u0006\u0006��ӛ���\u001c>|D�D{!��ٳg\u0000�.���֭�L�:��cG�8�����w����h\u000f�\u0000\u0000 \u0000IDAT\u0003�?N�J�hԨ!͚5U����ݽ{�\u001d;�122��˞\u0010�A\u0002�\"ЬYS��\u0013\u0018\u0018D�n=�۷\u000f66u155�j�*\u0014/�f����,\u001e?~̙3!̝;��U�ҳg�\u0002������9M�\u0004[��\u001emڴf��}DGG\u00178\u0000����<x��aþV�l�k�\u0016��;�\u00192d���\u0010y���sȞʠ���\ffϞK�*\u001f��w��\\�i3Զu�ލ�3�Q�b�<���\u001c>|\u0014��C\u0007\u0017�\u001cE!��#\u0001`\u0011(]�4�V-g���lٲ�Y�f+�U��\t]�:ѵ�\u0013���+�6t��M��/�\u001c�7�|��i�\u0002����)��k�CR���Ф�'\u0005�����\\B\u0007\u0007{�\u001a5�ӫWO<=�p�l(-[�(p=B䅇�g��;���Z��ԩ#cƌ�Դ\u0006\u001f|�\u0001�\u001f?�ʕH�,Yƾ}^�����\u001f���/5\u0019\u0019\u0019�Ea�:u|��\u000b!\n�\u0004�E�J�*,Z���#G\u0010\u001e\u001eNd�UBB�r�t ˗�d��̛7�!C\u0006\u0015I�}���B����\u000f\u001f>���Kl޼\u0015CCCƌ\u0019�VR�dee\u0015�y���ٳg/�ֵiܸ�ʾnݜ���áC�\u0012\u0000�|����W_���n�n\u000f�\\���Ǩ\r�޼y�i�f��w�h��<�9x�@��\u0015*T�B�\nԯ_�\u0001\u0003\u0006����ѣ�T��)��a���Ѵi\u0013\u001a6l���\u0017B\u0014>\t\u0000�X��ը^�\u001a=�G\\cbbضm\u0007\u000b\u0016,��u\"���(���<���@)###��\u0003\u0007�WK\u0003����֭ۙ8�g�݋c��\u0015\u0014+��u@e�\u0018)����\u0013�{�זQL�76�ۜ�W\u001d9�b8J�*�\u0016-�X�\"�6ma̘Q��\u001cL��`ee���+�u�6s���ή�Zn�Ww\u0014C��ʕ՘Z)�\u0014y����\u0010\u001a\u001a�V\u0002@??��b����\b!���&�aU�V���Gbbbعs\u0017�O\u0007*\u0003@\u0003��%UL>����%%���k�R�\u000f\u0007�,Y�!C\u0006)����j(M�4���T�X\u0011k��DD\\!**�ʕ+�z|jj*ǎ\u001d\u0007�F��\u000fA������\u000e@PP0����\u0014˔1���\u0007\u001c;v��}��.��jִ�fMK��*U��<}F����w�>�6m����߽�\"�ޒ%�(SƈN�:j��⣏^$�������\u0014ģG�ظq3\u0000�ڵy��\u000b!��\u0004�o���\u001e\r\u001b6d��]ʔ1\u0000���ԫgÅ\u000b\u0017��\u0001�*U�X^�|���8ϫ\u0013�\u0015+���\u0005��aܽ{�@\u0001`�b���Չ��+Z\r��:�'III4j԰@��Ϟ\rU.>�����X\u000f�=���[RV�7&$�,!!gs���\u000b Os�\u0015'�F:���O���\u0001.9>>N\b��#y\u0000�@ff�k��s�\u000ehx��\"��ɓ�r,{�t \u0000ݻw�����L�]�\u000e�\u0001gA���\u0003###֭[�k�\u001f>|ȢEK\u0000���/)Q�D��T\u0004}k֬\"!!N�\u0007\u000fbi���Oh��\u0005!\n�jժ9ޏ\t\tqԭ[\u0007��\u0005��\u0010�u�tff&\u0007\u000e\u001c\u0002�N�:Ez\r������c\u000f\u0000NN]�h�B��%\u0001`\u00118x�\u0010��/�ҥ�j��g����Ê\u0015� ;7��z�莑�\u0011s��# ��\\���`��{�x��\u000em>{����7\u0012\u0016v\u000ecc�BY�\\�z5\u0016.�\u0007��a�s��A�$�\u0011\u0011W\u0018>|\u0014aa�\u00188�?ݻk^�����D6l؄��\u0001�}�i��\u0015+VL��F�,Z�w��Ӂ�9\u0013BZZ�����8�O�ɞ={15�Aǎ�_[�n=\u000b\u0017.&2�j��+2�*\u0001\u0001�177�s>C!ĻM���@ff&��-`޼\u0005���ѬYS���y��\u0011���z�\u001a\u0000K�,R{����\u0005����o���~�\u0006`kیz�l(V�\u0018��W9~�\u0004\u0000+V,U[���\r\u001b6q��!��G�\u001es��E�^����\u0001K�,|�=m���\u0003}}}&N��С_ceU���m)Y�$׮]W��\u001b1�\u0007Ə\u001fW���ǎ\u001d'==���\u001a��{�*����[�3l��j�g�&M�qB��\u001f~ȤI?廝�m���������#\u0000���\u0019;�G��LMM\u0019>��\u0002�\u0017\u001d}��c��Ȉ�\r\u001bP��G���#((���t��j�t�b�����/'O��I��j�g;r�(�\u000ey+_?x�b�ȬYs04,\u0005�����\nd\u0005ŗ'\u0017�~�2b �xwH\u0000X\u0004:wv$ �����\\�t��wc8|�(e�\u0018Q�V-���Cǎ\u001d����X�S��\u001c;v�C��\t\u000e>C@�a��7\u001dKK\u000b~�i\u0002��\u000eXY�̵\r��{T^W�Z�Z��pv�C�<\t�eݺu�Y�����+{3�����\t\u0013�Ӿ}�\u0002�8�<\u001ceo������ʜ���Aj��v�pϱln������\u0017/���|}��ػ먨�7��_D�\u0015]\fD��\u0016\u0013s��\u0016\u0010,DŮ�\u00131�^;�s�Ɩ\u0010]\u0013\u0013\u0015\u0003\u0015\u0015��ce\u0015A\u0017\u0011V�!~�̏q\u0006\u0004��u��9�#o���a�y�[��}��\u0017�ҥS���ʪ.s��&0�\u001a�\u001f?�ĉS��kD�6\u000eXY��Ʀ�'ox������}�F������C�j�G����c�NH25E\b���KȨ���#��ާ��\u0010B\b!t���n=9J�\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c�~�\u0006|k�.]�̙��:u2C�\u000e�d�u�60a�Dƌ\u0019͸q�jyϞ=�J��\u0000�\u001e=�\t\u0013Ʃ�bbb(Q�t�۷z�\n\u001c\u001d;�X&**����\u0004\u0004\\&0�\u001a��!�ϟ��U�и�566�ȑ#G��#\"\"ؽۃ��Op��\u0003ʔ)M�&�qrr$��\u001a�\u0013\u0012\u0012���ˮ]{�}�\u000e5jT�g��4l�@����@�f-�7o6NN\u001d��\u001a\b��w����\u000f_��\\�v\r###*U�H�ڵqtlO�l��ʿ��Ç�p�/���d˖\rK�j���ҬYS����Վ�����'���\u0013\u001e\u001eNժUiժ\u0005\u000e\u000e�dϞ]���;w��?�͛7y��\u0011��? W��R�\n\r\u001aԧuk[��ɓ��E\b�m�KHHH�ҍ�7�Ž��㇄ܢQ�&�-[��Ǐ�\u0018()\u0014\n���r��U�\u001e=��e5����w2b�(\u0000\n\u0014(�ŋ�T�߽{�O?M�8�\u0017�\u001c9r�ҥKQ��\u000f\u001a�\u000e\u000e�X[7J�\u001a\\\\\\ٲe+\u00005jT�T�R<�\u001c?�3\u0000�jՒ�K\u0017�/_>���\u001f?�g��\u0004\u0007�мy3,,*\u0010\u0012r\u000b_�cT�Z��\u001b�Q�hQ�:��^\f\u001c8��\u0013'P�ZU�\u001c9ʺu\u001b��ܭ\u0011\u0004���1l�HbbbX�n-\u0006\u0006\u0006)^�\u0010i\u0011\u0017\u0017Ǹq\u0013ؼٝ�%ͩ_�\u001e�r����\u001b����޽�����U�cbbpu\u001dϞ=\u001e�.]�\u0006\rꓐ����\u0019\u001e<xȈ\u0011Ø0a\u001c���ijǩS�qv�B��sg'\n\u0016,ș3g\t\f���SG\u0016.�GΜ9�����:&N����\u0019�ʕ��ؘ��pΜ9�B��v�Z�]��\"E�d��%ķD__���[&=�\u0019�B��4o�\f_�c\\�\u0014�l/\u0016��+W�r�*��YQ�j\u0015����x<<<\u0001hذ\u0001~~g8s�,vv�\u0000�ȑ�E�\u0016j\u001c���\fG�\u001c���Rk~j�̙����Ҵi\u0013�\u0015��v��}&O����GX�l\u0005ӦMQ�\u0017\u0017\u0017ǔ)�\b\u000e\u000ea������\r===\u0012\u0012\u0012شi\u000bcǎgڴ\u0019���\u001a�d�0�����,\\��޽{2r�p\u0000���r�f0k�����\u001d<x�={<8u�\u0004\"�]�x�͛ݱ��˚5+155��^�W\u00035z�֮��={<��ё\u00193��z�������,]�\u001c\u000b�\n�o�.�m\b\u000b\u000bc��\u0011dϞ\u001d\u001f\u001f/jժ\t�۷o�:u:\u001b7n�r�J\f\u001c��Z�\u0006\r���\u0006s�\u0012d͚U�xnn�ٸq3�\u0016-I��\u0005!ķE�\u0000f0===:t������C)�=z�\u0017\u0000'����H���\u001b�9s��͛1f�h\u0000��}2��IM�2�޽{�\u0005\u0000�K�b�䉐�����\u001b��K�\u00028x�\u001066��޽�j�KOO�\u001e=�Ѽy3������WTu�?\u000f�޽���C\u001dUZ�l�hذ\u0001��ǈ��V�GDD0{�\\&O�HŊ\u0016�v�Bw\u0005\u0004\\��Ϥ2�#�=\\�Fu�^���(\u0016.\\\u0004��1�զ7\u0018\u001b\u001b����~ٲ\u0015(\u0014�T���g?aaa���R\u0005$ޘ�\u001e=\u0012\u0003\u0003\u0003��\u0016\u0013\u0015\u0015�V�B��)SZ-�\u0003011a��\u0000��o��۷�n�\u0010��%\u0001`&h��\u001aCCC�l�ʋ\u0017/���믿pwߖX^sHV\u0019\u001cv�Ў�5k`iY\r\u001f�}ܻw?�[�F/GRe˖���\u0000�B��ׯ�����\u0003`oo�\u0011����Ӻ�\u001d\u0000��_P����?\u0000\u001a�y�6$�?�z�Z����ݻ�g\\�\u0010�{��\t��͏6\u000f\u001e<D�PP�FuJ�4��/W�,�K�\"88��7�S݆\u0003\u0007\u000e\u0002ФIc��B�\nѹ�\u0013���\\�\u001a��c*��\r\r\r�<\u001c-��6I\u0000�\t���G�\u001e�P(\u0014�>������\u0019\"##�ݻ�ZO\u0003�=\u000b���000�Q��\u0018\u0018\u0018�\u0016;\u001c;v�_���|�\u0012�B�����\\(����\u0000�*UJk�2e>,Z\t\u000e\u000eQ�\u0015*d\u0002�\u000b;�\n\t�E�:�ɕ+\u0017\u0000\u0017.\\dٲ\u0015L�0�ܹsg�U\t�AL�ߐ8��S޽{\u0007�A�6zzz���\u000f\u001e<�Z�c����\u001b)s�\u0012Z�T�\\\u0019�|f�\u0013\u0015\u0015źu\u001b\u0000�ٳ{�7xB\b�!s\u00003I�V-Y�j\r\u001e\u001e^8:v�X\t��\u001f@5�/��g�\u0011\u0016\u0016ƀ\u0001�)P�\u0000\u0000M�6\u0001`��]���S�*��r\u0018z���\u001a�صk�!q��6�!�������Ν���ǲi�\u0016jժI���8u�4^^ެ]�\n\u0012'�ϙ3�����8�R��\u0015\u001f\u001f\u000f\u001f�<'G� ���\u001b���k�z���\u0012\u0018x\r�gϞ�����\u0011\u0000T�ZEc����q��c>Ӛ��=6l�HBB\u0002/_����\u000b���ѹ��j(X\b!$\u0000�$�a�\u0013'N\u0012\u0012rKm��ݻ�ؿ�7ʖ-C�:�5�*�C\u001b�V�4s�\u0012t��\u001eOO/\u0002\u0002.S�~��J����K���LJ�4�o��jy������\u0002�=��\u001e\u0006e��;wIHHP}���ߗ��pڶ���4�&���}k\u0000�m���'�f�J�����\u0005�B�*U��e�p��]Μ9K�F\r��O�<Edd$\u0000��w����U��w=)e�d���IEGG�z�����ˈ\u0011ô��\u0017B�&\u0019\u0002�$\u0006\u0006\u0006t��\u0004Z�m�?;;w�\u0018j��\u0001^^�T�hA͚5��ڴ��$s��M�o�a��\u0000,Z�Pc+���\t�u߳<y�0w�l�������wo1b�0\f\f\f�{�\u001eӦ�̤I\u0013055%>>��;wѪ�\u001dE���Ʀ5\u001e\u001e���nF\"�YZ����\u0014o�\u0000�ش���T�o׮�\u001au�gϮZ���O�8~�\u0004QQQ�~�\u001a_�cL�4E�\u001b����ǽ�i��j��?#,,�[��سg'��~\u001b;;\u0007.\\����\n!�-�\u0003���5k\n���;���~�̙���߫�L��I\u001d?~\u0002�Ν;i�nիg���\t�7�3j�\b\n\u0016,��\\�ݻ���ǁ<x�;�Q���F\u0019\u0003\u0003\u0003���\b\r\r��;�{-��a�Gٲe�~!\u0016,XP����X�p\u001166�h��\u0001\u0000o�\f\u001b6������39{�\u001c�\u0006\r%G�\u001c�E&B����?\u0011\u001f\u001fϦM[�x�\u0012�Ǐ�x�b�|\u000b\u000b���;th�_E2q�d:w׵k\u0017ʕ+ǔ)�R�\u0001����J�������0�ceɒ�\u0002\u0005\n`m݈ҥKѺu[\\\\\\9p`\u001fFFF�j�\u0010��%\u0001`&*^�\u0018NN\u001dٽ{\u000f\u0017.\\�qck._�Bpp\bvv��+WV��?���Ν� q�����s\u001b\u0012\u0016\u0016�ɓ�T=�����{���#!!�غu�j.�6U�V!44���\b��(_�|\t@Ŋ\u0015Su������\u001b?��d͚U\u0015\u0010v�څA�\u0006\u0000P��%��!,Z�\u0004;;�t?uA�6�>}G�\u001e\u0003�Q��\u001a=��dɒ�\u001f�G�V-\t\b\b�ŋpr�ȁ�E\u0005jժɜ9�\u0000��\u0012�F9����\u001b�}�V�<@�<��\u0017���H�\"4ib���6��C���\t!t�\u0004�����5�w����C4nl͡C�\u0001h׮�Fـ�˪����C���\u000b'���\u001a�$\r��l�H˖-R,_�Je\u000e\u001e<�����^�R��T�����\u000b�̙���S�P�<$n�{��}\u0006\r\u001a�V�V��xyy��_�\u001c'�E\u0014+VT��ݻw��R�o���\u0011VVu��?�Ç�����Q&((\b\u0012� ��r^�r^�\u0010B��\u001c�LV��\u0015E�\u0014aӦ-\u0004\u0005�dÆM\u0018\u0019\u0019iL\u0018'Iзv�*�ßi�\u0017\u0016\u0016J�zV�:uZ\u0015,f�����\u000bR�ceU\u0017���\u000f�VS*�����o\u0007\u0000�>��c+W���ؘ\u001e=��Ҕ����N��M!�-���FH�-\u0006\u000e��\u000b�����\r\u0000'N���{��9;w����H�MVr޼y�:^Zz\u000e�\u0010�.\t\u00003���!]�v\u0001`�(\u0014\nz��1\u0007'\"\"��\u001b7c``��V'Y�dI2\\�)mNO�\u0007P�v-lmm8t�0[�nW-�HHH��}\u001b���pp����ڹs��Z��\t\u0013Ʃ�s266�|�r\\�xI������\u000b\u0017�Q�:y��M�5\u000b�\u001eϟ?�޽�j�����\u001f���\u00191b4%K���+$\u0015\u0012r\u000b7��lذI#�M\u001b{LLLps[�z2\t���[�h\t\n��ѣG��+���a͚_x�����޽���S\t\t�E��ͨ\\�R\u0006]�\u0010�L���\u0005-Z4g޼\u0005��E�P�ɓ�P(\u0014���'�}����?<9d���Z���\\ӧ� $�\u0016%K���{\f_�cZ�\r\u001c8��e˨~���g���<~�\u0018\u0017\u0017W�\u001e��B��ܺ�;G�\u001c�j�*L�69�\u0015�111̝;��\u0003Ԙ��%K\u0016\\]]���GJ�(Nݺ?p��9�����[7g�+ tIP�M6n�\u0010�]��a/�\u0015+V�/��\r����Ǐ�кu\u001b*W�D�r����'  �\u0007\u000f\u001eR��\u0005�V�������\u000b�ΝO�fM�ӧ�Z^�B�X�|\t]�����\u001eg��\u0018\u001b\u001b��w���kt��H�^=�����3y�T&O�J͚5(]�\u0014\t\t���#�ߝ\u0006\r�3w�ly��\u0010\u0002$\u0000�wT�\\�ƍ�9y�\u0014�k��\u0018�IHH���\u000b\u00127���bŊ��\u0004��?�ɹyi�|V�\u0007\u000fy��a��w撚V�Dq<<v�k�\u001e�\u001f?��\u001d�([�\fӧO�S��j�K�f˖�<{��u��jͷ�oͺukٵk\u000f�6m�Ҳ\u001a�6��E��i�N!H�䝤��j�����y\tf������ܼy���X*U�İaC���Kq?��4nl���G������s����Ҳ\u001a������^c�����={v\u0012\u0018x����\u0004\u0007����sJ�4�O�^4hP��M�$���\u0010B��%��\u0006jqqڷ(\u0011B\b!����׭\u0007\u000b�\u001c@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!tL�/݀oILL\f%J�Ns�իW���A-�ŋ\u0017\u001c<x���/p��m���)U�\u0014u�Ԧi�&T�ZE����W��i��s�>}\u0002\u000b�\n��O�8I�N�\u0000��o�U����=�\u0002\u000e\u000e�h׮-���:��\u0016\"����m<<<9wΟgϞS�By�W��Ʀ\u0015�*UT+ۥK7�\u001d;��&M��\u0011#�}�qqq\f\u001b6�={<\u00008�,�K�Ju�\u0015\n\u0005W�\u0006r��\u0015\u0002\u0003�\u0011\u0014\u0014D\\\\\u001c�*U�A��88����8���߿g߾�\u001c:t�\u001b7n`llL���pt�@�reS�\u000e!�n�\u00000\u0003���ӽ{W��\u0017/�9r�(�K��n�\u001f4�\u000b\u0014(���o�\u001d`��������d˖�;w�2g�<�̙ǈ\u0011�pq\u0019EΜ9\u0001044�z�۷�p�R\u0000VVu)U��F�w�}�qn��{��\u0018\u0000\n�5�z5�N������y�fԭ�\u0003aa/ذa\u0013���F\u0000�ԩ�\u0013ٲ\u0019h���\u0015N�y���ٳ�\u0003\u0003\u0003\u0003\u0014\nE��������#\u0001(YҜjժ���;.^�ā\u0003\u0007ٰa#k׮�����\u0018\\\\���酥e5ڴq�ŋ\u0017,Y��u�6�y�\u0006\u001a6l��6\t!t�\u0004�\u0019(G�\u001c,Z�P#���\fG�\u001c���Rk~R{��п�@��������ڐ={v\u0000\u0012\u0012\u0012\b\n��̙�Y�t9QQQ̙3\u000b}}}ʗ/���˗��ҥ\u0000ڵkK�^=R<whh(���([�\fٳg��Ӌq�\\17/���B��ҥˉ��dѢ�t�挞�\u001e\u0000�^����d����T��˗�s>~��)S�3i�O���#(�f����\u0007��.���P�By���U�^�x)k��¸q\u0013��إ��Sڸq3��^��ӋiӦ��u�J�v�\f\u001f>\n_�C)� \n!t��\u0001��<y�\u0007���\u0001���5�k�V\u0015�\u0001���Q�JeV�\\FժUظq3���ϰ�8q\n�.]:ӹs'\u0000�\u001f?�a�\u0017\"����q��!\n\u0014(��c{U�\u0007�/_>��\r\u0019%66��s�S�TI�����oߎ�c�P�REU�Gb�Ǐ\u001fKŊ\u0016\\�\u0014�\u0011\\���_��-���Pm\u0014\u0000�N�ڌ\u001b�Jhh(��\u001f@\b!�#\u0001�W��Ӌ��H��퍵u�d�\u0019\u001b\u001b���\u0002�/��K����������\u0004�Y��4m�\u0004��;we���\f/^�\u0003`iYM��,�xyy���ɤI?�;w�t\u001f'[�l���ʕ�ڵk\u0001\u0010\u0019\u0019��w�j ���899R�`A���\u001b[\u0003p���t�M\b��!�DBB\u0002���\u0006����'�7hP\u001f###._��ݻ�>��#0�\u001a���iٲ\u0005�ʕEOO��m۰w�\u000f\u0001\u0001�����Y�\u0017\"3�{�\u000e���>�u�o�IXX\u0018���\u0014*T�\u001a5�S�Nm�޸�=z���Sf����C��j{J\u0012\u0012\u0012x��1\u0000y��U˻w�>\u0000\u0015+j��X��9\u0000�N��͛7�\u0015�\n!�]\u0012\u0000~%�?�\u001a�I�J����ƍ����˃\u0007\u000f>;\u0000<r�(\u0000�۷U\r��m��޽>\u001c:tX\u0002@�U������\u0011i5}�\f���m�0s�tLLL4�bcc�3g\u001eff�\u00194h@:[�:��_���SԬY�ʕ+�����\u0000\u0014,�}~���!�K��޽�DD��\u0000P\b��\f\u0001%޼�V�?��\u0019&&\u001f�\"#_ֹ���غu;\u0006\u0006\u00064j�P�ޠA}\n\u0014(���\u001b�����s\b�hٲ\u0005\u0007\u000e��֭ ���\t���ٳg'��Y�w�\u000f..cy���F=\u000f\u000fO����<y\"FFF�־��0�M�\u0019���ǒ#G\u000e����\u0018H\\t�\u001c��\u0002o߾ʹv\n!��$\u0000�\u000fKHHȐ�>�GDD\u0004���!����<y�н{W\u0014\n\u0005�N�ΐs\t�;�p�\u0000\u0000 \u0000IDAT\u0011||�allJ��m\u0000س�\u0003ccS�qqqZ���ՃڵkQ�@\u0001\f\f\f(X� �֍شi=?�P�#G�r��I�:\u000f\u001f>b���\f\u001a4@�&)��~���c'\u0010\u0018x�\u00193�k=WF}�\u0010�M\u0002��D�܆���~��\u001e=�\u0004x#���J����Jbm{��h�\u001c\u0000OOo��\u0011_���˳z�\nƍs\u0005�ʪ.�W�P��%K���\u0019\u0019\u0019��Ҽ|��*]9��/_^�\u000f\u001f��W�QQQ�\u00193��\u0007\u000f1q�\u0004\u0006\f诵��ᇿ\u0015����({����1B��\u001e�\u0003��011�bE\u000b��C��\u0001���)���-'O~ض���<��{�\u001e>>�\u0000صk7{�������\u0002p��qBBnQ��E��%DF)W�,�ʕ���K̛�\u0000333���G��\u001f6�~��*����x{�v�Z��-֨��\u001fO\u0001X�d\u0019�s\u001bҲe�\u0014W�k�\f����a�8W�\u000f\u001f��F��\u0006�\r�Ǣ��U\u000bE\n\u0014ȯ��\u0010BH\u0000��Ȓ%\u000b\u000e\u000e�\u0004\u0007�p��A�ׯ�b�3g�\u0012\u0019\u0019I�\u001a�)S&폟SJ�H���w�X��Q_\t\u0000�7M�劶�\u0013�.\u0005p�R@�uw��\r@�jU�tΨ�(\\\\Ʋw�\u000f��.�\u001a5\"��K��=88Xk��\u0007\u000f\u0001��n$\u000b@�\u0010ɒ!�H���044dݺ\r���I��˗/Y�h\t\u0000���Mq?������;w\u0001p��i�ßi�w��e\u0000�mۮ��.ķ&..N�yr�J�_y[�H�d?\u001b���T�tϟ?Kx�3:urJ�9���\u0018=�U\u0015����Jq\u001b\u001a���-144d�n\u000f��5{\u0001�#\u000366�R�\u000e!��\u0000�+R�Dq���\u00030`�`���Mc\u0013���\u0010�\u000e\u001d��+W�ѣ\u001bm۶I��.^�DH�-���133�sg'\u001e?~����t�O�/��9.^�����ٳg���L���)YҜ\u0016-�e�9׭ۀ��bn��]-]����/��\u001f��\u0002�\u001e=���h��\u0016���M:$noo�a� ����\u0010�W�}�v���3~�D���O���[�\u0007�g����wTw�Æ\r���%U_\u0018�9p� $���)vv��ܹ����ys�/��ׯ3z��d�ZY�͐�YB(-X�Ƴg�x��\u0015\u0000���Z߃%K�d�����\u001f<x���c044�zuK��\n\u0013\u001a�'��_@�PP�|9�.]��F%#\u001c:t\u0018?�3ԪU�\n\u0015ʫҷnݮ�s���S\\]�i�ߪUK�b,�>}zq�f0��o�ڵ�ԯ_���p�o߉��!˖-��\u0000\u000b!R$\u0001�W�M\u001b\u0007�ԩ���GU=\u0016QQo(S�4�ƹҬY�4�3�؋\u0017/ذa\u0013\u0000\r\u001b6�dy+��\u0014(P�\u001d;v���BѢEUy\u000f\u001e<T�;Ҧx���V!>v�F\u0010�\u000f\u001fQ�|��}���t����U]�ΝM`�5\u001e?~̉\u0013�ț׈6m\u001c�����M�\f\r�R��wǎ]ɖ����H˕+\u0017˖-�i��\u001c<x\u0018OOoLL\n2b�0:vtL�G_\b!\u0000�\u0012tlo��8�\r^�\u0010B\b������&��d\u000e�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:&�n�.\b\f����\u0019\u0002\u0002.���C޿O�R��Q�:��ףv�Zd���\u0015�v�f��\u0011�[��6m\u001c�ts��O{��\u001d>>���=εk�022�R��Ԯ]\u001bG��d˖MU���\f\u001d:8�x��7�abb���^�p\u0011{��\u0000\f\u001d:��S'�����'\u0017.\\���@�]����\u000f(Q�85jT�Ʀ\u0015VVu���K������Ós��\t\u000f\u000f�jժ�j�\u0002\u0007\u0007{�gϞ��\b!2ϗ�:�a�_�f֬9lܸ\u0019\u0000K�jԬY��ٳ��i(\u000b\u0016��`�\u001b-[�`��e|���_���+���#j׮K��]Y�h�n�H���8&M�����,iN�F\rɕ+\u0017ׯ�`۶\u001d��٨\u0005�Ju�Ԧl�2Z�i``���FEE1c�,\f\f\fP(\u0014in�B��j�\u001a����\u001bѤIc�߿�ڵ��v���\u001c9�q�\\�޴�:u\u001ag��(\u0014\n:wv�ʪ.gΜe��a�:���ș3g��%��x\u0012\u0000f���h�\f\u0019Α#Gqp�g��T�RY��9<<�\u0003\u0007\u000e�d�2޼y#\u0001�\u0010߈�\u0017/�y�;VVuY�f%���\u0000$$$p�j���\u000f��ΖA�\u0006���k��Bh�L�<�)S���\u0018\r\u001b6�W�\u001eԫgE�|�T���?ϐ!�Y�d\u0019�*U�\u0018%\b\u000b\u000bc��\u0011dϞ\u001d\u001f\u001f/jժ\t�۷o�:u:\u001b7n�r�J\f\u001c�c��O\b�qd\u000e`&Y��W�\u001c9J۶mX�l1U�V�\u00186166�W�\u001ex{{�+W�/�V!D�\n\b�\f��SGU�\u0007���G�\u001a�3�\u0017���\u000b,X�Ɣ)\u001317/��cd͚��;�ao�Z\u0015����z���8q<\u0000\u0007\u000f\u001e֨�㳟��0\\\\F��?��9s2z�H\f\f\fps[LTTT��&��X\u0012\u0000f�gϞ�b�*\u0000\\\\F}2�37/A޼yU??�\u001c//oƎ\u001dO�\u000eNT�V�V��4i\n\u0017.\\�z���[\u0018\u001b�2y�T\u0014\n\u0005��^���#5k�a��1�r������o�\u001f���E�6�Y�t9\u0011\u0011\u0011�V\u000f\u000fO��M���&<<��K�co�\u0016K�Z��7�\u0003\u0007\u000e\u0012\u0017\u0017�Q/&&\u0006_�c̜9\u001bg��ԬY�\u0006\r�\u0019>|$����\u0018�z��\u0005��e��i���Vll,�[��p�b<{�L�nllJ�2\u0015 q�հa#�[�>��mY�b��\u000b)66\u0016o���ӟ�5�о}G�nݞ��\u0012\u0012\u00128wΟɓ�Ҫ�\u001d�*U�ɩ\u000b�W�%<<\\k��m�p�\"..�ԫאF��0u�t�ݻ�V��m1�k�\u0005��}\u001b�Ʀ�}��O�w#��'O�\u0000P�X��|QQQ���L\u001c\u001d;|��]==�\u0014��-,,\u0000x���Fށ\u0003\u0007\u0001hҤ�F^�B���ى��H�^\rLw��\u0010\u0019G\u0002�Lp�j ��ѴjՒ��˥����q\u0006\f\u0018�ӧ��/_\u000eg�Δ/_�\r\u001b6aoߖ�[�'[W�P0i�\u0014Ə���a.�5kJ�ܹ!q^�̙���o\u0000w�����\u0011k�F�>�G��x�<,����i(]�����s4mڄ�\u001d;\u0010\u001c\u001cL�^}�;w>\t\t\tj��ܹ��sw.\\���Ya:ur�~�z\u0004\u0004\\�o�\u001f�8q2�����\u0005\u000b\u0016�o��\\�|%� ���K\\�x�~�����(m߾��=�\u0010\u001b\u001bG�\u0016�Q(\u0014L�>�1c����;�L�ƬYs02���͛���\u0013F�ra��\u001aǊ��e�카mہC�\u000eS�RE�us&gΜL�2�.]�q���d_�={<h߾#�_GѲe\u000bLLLX�j\r\u001d;v�ѣ��֯_�\u00193�C�����+T��t��ߎ�����\r@�\u001c9�T���`��_ȸq\u0013�5k\u000e{�x����O�[�z-���g�8W������OQ�ؘ����GFF��>1O{�c�ʕ\u0001R�\\\b!�=2\u00070\u0013ܹs\u0017���-�U�F��\u0004\u0006\u0006P�H\u0011�t\u0017�Q\f\u001e<�Q�\\�_�\u001e%J\u0014ר�e�VllZq��i\n\u0016,\b�=U\u0000�\u000e\u001df���88���6\u001f###\u0000�\f\u0019���bfΜ���\u0002̘1�\t\u0013�1|�P���\u0001\u0003�3l�H�,YF͚5hٲ��|�B&�8�K�J\u0015Նƣ���={.��o�qckllZ��ڴq`���xyyӠA}�6���\u0003����F^dd$۶m���\u0003�+W\u0016�7o�0r�\u000b��{���COO��\u0007��^���\u0007��؉9s������غu;K�,�w\u001b�J���U������ի/�'O��}��\u0017rdd$���\u001e_��T���G%..�ŋ�2o�\u0002�o��O?}\u0018j�S�6\u0005\u000b\u0016d��\u0014/^\fG�\u000e��\r�S||<$������{4�\f\r\rqs�O�������?��X�d�ֿ\t\u0019%..���w\u0002ЪU\u000b����\u000f#\bU�VIvx�ظ\u0000$��\b!�<�\u0001�\u0004��\u0017�ڰnZXXT�\b�\u0000�\u0016-���C\u0001�p�ֺ\n�\u0002\u0017�Q� �$_B���Æ\rQ\u0005\u0000ٲecР\u0001ZϙZe˖���j+\u0003���ϰaC\u0000ؼ�]����)�+W���̓'\u000fC�\u000e\u0006���\u0013jy�*U��Ζ�[����\u0001���\u001flڴ�ƍ��\r�G�\u001e�\n�\u0000r��M��\u001f�����f�8W�׭hѢt��\f@pp�*=**�%K�Q�l\u0019&N��\n�H|���l\u00196l\b��Ǹ~��ֶ�����?\u0000}}}z��\u0006�ѣ�\u001a=��ۖ7o^֬Y���\u0017y��.�\u001f��s�\u001b�Jtt4\u0003\u0006\f��<�d����\u0006''�Lm����x{��޾5�Z�T�{��\u001d@�\u000bٔ����љ�N!D�H\u000f�W�ѣ�<z�ׯ_����燻�'O��Z�^=+,,*h������w��U�P�ZU�|###:th�ҥ����6m\u001cTC�IթS\u001b333|}�\u0011\u0011\u0011A�\u0002\u0005����ùs�.�^���!!!A\u0015�ܼ\u0019�VVOO\u000fg��\u001c8p�\u0003\u0007\u000e2d� U�rRz�.�ȒE�}��e5�4�P��U]�CW�9\\/_�R�\u0005\u0005�$44�aÆ$��W�Fu\u0000�ܹ�5 U�'U�`AJ�4'88�w���v\u0019�A���x����g\u001b��j�+V,�S'���*W�D�ʕ��J�*ɘ1�)V�(C�\fg��EX[7R�Q^�r57n\u0004q���Tm\u0013�^\u0007\u000f\u001ebܸ\tXZV�矧&��_r�=!��G\u0002�L���S�\u0004��ӧO�5k.\u001e\u001e�ɖI�.�t�RZӕ\u0001L�r��I�6o.�\n\u0017.�5=K�,T�\\���P^��K\u0015\u0000��İ|�J��\u0016'{�Ǐ�h�5hP\u001f\u000b�\nl��NϞ�144��۷l�⎙�\u0019M�6�z,CCC�=��^���-)\u0017����?����\u000fs%�/_�u~`RQQoR�\u0016\u0012'�?x�Pm����<�'���ٴi\u000b\u0017/^b���\u0014/^L��\\D�\u0016m�80g�|._�£G�)U�$\u0000����h�\u0012�Ν�ֳ��|}�ѳg\u001f*V�`��ZG\n������){\t\r\r\r3��B�ԓ\u00000\u0013(7rM�j����3|�(Μ9���siڴ\t��\u0005ȑ#\u0007zzz\u0004\u0005ݤI���\u000e\u0011~��(�s�2R�s/]��ŋ�2x�@:w�D�\"f|��w���\u0013\u001b\u001b��iQ�APΜ9�ի'cǎ��i?��l9s�,w��姟Ɠ'O\u001e��Κ5k�מ��\u000b��.g��Z�\"&U�d�4�E�w)��\u001d=z\f�F�\u001aR�f�O�JY��٩P�<O�>���ת�s��\u0001�q�\u0006\u0013&LT���i���2o֬\u0019i���=��swʗ/ǯ��U\u0005�\u001fS��~�\u0006o߾��wH9O�sn4�\u0010\u0019G\u0002�LP��%\u0006\u0006\u0006\u001c>|�������AA7\u0013w�\u001fH��=5�S�\"P�|�>�8ݹs'�2�39;��\t\t\t��ܼy?�;���fŊU�/_�I�~�\u0018���5�jՂ�\u0013'�k�\u001elmmس�CO���m�۟\u0016�^���N\u0016e�L\u0017\u001f\u001fOh臀N[`�\\��M`�5\u0002\u0003�\u00010s��i:�ѣ�t�ڃ��˱n�/�)S:ٲFFFXY����<\u000f\u001f>�:\r%((\b\u0012���\u0010_�L��\u0004����\u001e=\u0012\u0012�q���S,���#�ЉrO�B�\ni-��{,]m*T�\u0010\r\u001a�'0�օ\t�_�V��M�}��k\u001d��x�\u0012O�>�Y�����͛7(\u0014\n��͵�[:{�\\��255e���\u001c:t�\u001d;v�w�\u000f\u001d;:&�\b��V�Je���8|���93e��aΗ\f\u000b릋\u0017/\u0011\u0012r\u000b\u0013\u0013\u0013�U�cǎ!<����� �Y�ʴ�l\u000fs��Q�v�AٲeX��T\r1���\u0000p��I���ϟ�s�n���ҽ;�\u0010\"cI\u0000�I\u0006\f�O���ػׇ��Gq�F�ưmxx8�6m�];Gbbb I�w��\u0011^�����\u0004<=�T+yӣg��\u0000�X�Jm(I�P�v��Z�ܥ���f���jAʫW�X�r5�j�+����\u0017/Ʊc�\t\n��v�\u001b7��7��ϻUnv;b�(\u0000\u001c\u001dۧ��i�/_>Ǝ\u001d�ӧO�>}�Ɗd\u0012{9}}�\u0011\u0019\u0019���S�\u0017\f\t���绊��?���֭����?�����9v�8c�~�\u0012h���\u0019�0($�\u0016nn�ٰa�F�ѣ�t��3q��u��_ئ�=&&&��-V=\t��G�-Z�\u0004�B���#���!��w�\u0010p&ɝ;7�V-g���l�쎏�>,-�Q��\u0005\u0006\u0006\u0006<}\u001a��ͳ��Q���P�<}��f����۷��Ζ\\�rq��\u0015._����n�\u001a咮6�nm���?�f�/ܹs\u0007[[\u001b�g�Ι3g���a��\u000f�Ϧ���\u0013ٷo?���ceU��o���o\u0007�s�.#F\fS�\u00030[�l�\u001d;�!C�Ӳ�-�z��P�B<z�\bw�m,_��a�F�x��U�`cӊC�\u000eS�r%�ճJW�ӫW�\u001e�|�\u00127�����\u0001ڵkK���P(\u0014������yBCC�~��ږ;�ahh�zO���#5jT'[�l�ϟ\u000f'��\u0019vM��\u0004\u0005�d��\u000f\u0001����!�fK9�\"��\u0003\u0007�z����U�����Q�\\9�f�����UO�\u0019:t��M��z��\u0005s�ΧY�����K����K�v�\u0001�7:k����1�Ν��L�B�\n�|�\u0012�v큭�=�Ν166���\f�����ё^�zd�5\b!>�\u0004����Ȉ\u0005\u000b���܅ӧ�\b\b�̅\u000b\u0017y��=e˖��Յ�\r\u001bP�VM�����\u001eӧO�f�\u001a\u001c:t\u0004//o\n\u0015*��U]�O��ZI�\u001e���L�2�\u001a5��w�>v��EѢEhҤ1ݺ9k\u001d�I�\"E�ؾ�\u001dw�m\u001c;v��OC�Q�:�Ǐ���Fc�yǎ�����{�\u001eΝ�GOO�ڵk��ㅕU�O\u0006�zzz4hP�C�\u000eӣG�d���,\u0006\u0006\u0006�\u001f?��M�p��/�.\u0005p��\u001fE�\u0016�X�b��ߗ:ujcbb�!�\u001b?~,����<y�5k~!\"\"\u0002{��\u0012\u0000~E���pwߦ��|<�Ǻw�0g``��\r�r�F\u0010��!ܾ}�����T�����Ҵi\u0013~��ο�p(i\u000f���y��=��={�FZ���\u001c?~\u0014OO/Ξ=���Y,-�ѿ_\u001c\u001c���ϩ\u0010\"yz\t:��l\\��/݄o���'�\u0006\re��U�>� 3���ҡ�\u0013\u0001\u0001��r墬,\u0014B\b�Y��u�\u0006E�\u0000��$_�c���gȐA\u0012�\t!�\u0010i$C��?#44�}�~#\"\"�\r\u001b6aff�Z�\"�\u0010B�ԓ\u0000P�gDF�fʔi\u0014)R�֭m�߿�g=�X\b!��U2\u0007P\b!�\u0010:O�\u0000\n!�\u0010B�o�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001�\u0010B\b!���\u0000P\b!�\u0010B�H\u0000(�\u0010B\b�c$\u0000\u0014B\b!��1\u0012\u0000\n!�\u0010B�\u0018\t\u0000�\u0010B\b!t�\u0004�B\b!�\u0010:F\u0002@!�\u0010B\b\u001d#\u0001`\u0006������4��<<<\u0001������\u0014//�/})�\n\t����)�'O��M�j\\�\u001a���8\u001a5j���>}��K7K\b!�HV�/݀o���>ݻw�H�\"�#G�R�t)���A#�@�\u0002�R\u000bEF��?�ѣ7\u0000�Ν���\u0019\u0000CC�/�2�o�9s6K�.���T�R�K7G\b!R$\u0001`\u0006ʑ#\u0007�\u0016-�H��;Ñ#G���Ԛ/��\u0002\u0002.\u0013\u0016\u0016���K�ܹӗn�\u0010B\b�*2\u0004,�gx�\"\u001c�B�\n}�\b!�\u0010�&\u0001�W***�_~YG��\u001d�V�&���ٵk7���\u001aecbb��=�̙�qv�N͚uh�����G�o�~\u0014\n�F��s�������G�>������}[�-[�_���6�z���\u0003�`ll���\u001bIHHH���e+066����ɖ9t�0�Ʀ,^�T-=!!\u0001?�3�\u001b7�&M�ciY�n�z�n�\u0006^�z�q���\b��M�ӧ���(\u0014\n��M�W�a��U9_S9\u0017�c�Ϊ�K�.W+{��\u001d�Ν��}[*U�F�6�?!����z�\t\u0013&bll���w�w�>�f���΁�q�FP�mJHH�ٹ;�Ʀ<x�0�r�g���ؔ\u0013'N���}�\u0016OO/\u0006\u000e\u001cBݺ��W�!�\u0007\u000f��g\u001f�߿�8���\u0019��M��uZ�s�F\u0010�Ʀ̜9[�k���Mdd$�W��c�Δ)S���w&��EDD�q�f�����u�ӨQ\u0013��\u001b��u\u001b\b\r\r��v\u0002ܽ{���\u0017���\u001dK�Z4k֒^���l�\n����?�T��7m�Bm����\u0017Ԏ�9�۷�0m��4k�\u0012k�L�:�G�\u001e�ʞ?\u0001\u0017\u0017W\u001a4��Y��,\\�H��A\b!$\u0000�\nED��w�~�޽����ѬY\u0013n�\bb��\u0011\u001a�\u0010��;wqv�΅\u000b\u001713+L�NNԯ_�������#\u0013'N�\u001a8�\u0018�L��3Ӧ� wnCZ��%&&�\u00193f1l�H޾}��6���\u001f��?�}���q�:��퍞�^�u��[\u0003�c�.��bBB\u0002�v�\u0001���V-}�\u00027:tp���CXYեK�N���\t\u0013&���=�\u0000(#XXX�z�\n:ur\u0002`���^��իW`eUWU���#4n�\f7�Ř���W�\u001e����`�\u001b͛����Sɞ�ʕ��۷% �2ժU�uk�\u0014�j===�v�\u0002������y��%\u001b7n�r�Jԫg�J��5C��`��!ܻw\u000f{�����\u0010\u001c\u001cL�~\u0003\u00185j\f����z����E8ݻ�b��\u001d�,i���\u001dY����Q�v�:��92v�x^�|��}kZ�l���>S�L���K�ݾ��/ШQ\u0013�,YF�¦��ٝ�͛���yX�|%׮]\u0003 w�ܬ^�\u0002[[\u001b\u0000&M�I�^X�z\u0005E�\u0016Q\u001d�s�\u000f�[��Ν�4hP�\u000b�j�\u001az��͟�ɮ]�����7o�iڴ\tٳgg޼\u0005�\u00181Zk\u0000/��m2\u0007�+4q�d&L\u0018ǠA\u0003ș3'\u0000�\u0006\r�ѱ\u0013��/�ɩ#ŋ\u0017S�/TȄ\u0013'|�T��Z�\u0015\u0015\u0015���sY�~#�\u001b[cc�J�\\��o�cGG�\u001c9@��\u0005U�F�\u001aþ}�9u��zIݼ\u0019�С�y�:\n/�=��C�T]��y\tz��Ɩ-[�q#��U���\u0007\u0007�p��A:vt�l�2��C�\u000e�`�\u001b\r\u001a�g��%���\u0001\u0010\u0017\u0017Ǻu\u001b�4i\n\u0013'Nf˖�\u0018\u0018\u0018��-ieaQ\u0001\u000b�\n��G\u0000P��\u0015�֍��<x�A���+W.�m�B�ڵTy]�t�S'g�\r\u001b��ÿQ�H\u0011�s�\u00193�5kVbo�Z�{�T���u#J�.���Vz�ꡱ\u0018���\u0018\u001b5�\f\u0000\u0000\u000ezIDAT���L�8��ٳ��W�Xž}��߿/\u0013'N W�\\\u0000\f\u001f>�ɓ��m�\u000eJ�.���#��zi���3\u00199r8Æ\rQ��?u}\u0000aaa\f\u001a4�{����k��o����*ƌi������[�~#\n��\u0013'|�\\��Zތ\u0019Ӊ����\u0000�ѱ\u0003��~\u001b�ƍ��.\u0002Ɉ�Ö-\u001bi֬)\u0000���,Y��9s�1}�L�޽���a*V�\u0000 ::\u001a\u0017��xyy��w��͛}�k\"��vH\u000f�W�qck�\u000e\u001d��R\u0004(U�$�{�\u0004��͛j�MMM�\\��F�[�<y\u0018:t0\u0000Ǐ��z.CCC&L\u0018�\n���z��\u0006�[�����\f�;w%k֬l����O�C��\u0000����F�o�\u001d\u0000�ѱ�Z���\u001b\u0001\u00185j�*�#q\u0015v�>�hР>ǎ\u001d�ҥ�4�%��۷���hF�\u0018��e\u000fРA}F�\u0018FXX\u0018��\u001f�Z�g��88ث�^?ի�+W.z����\u0007\u000f9}�O-/66�\u001d;va``@˖�U�ϟ?gɒe\u0014(P��#���?\u0012��ѣGa``���+3t8�¢\u0002C�\fR{���\u0000||�s��}&M���mۨ\u0005\u0000\u0005\u000b\u0016�ܼ�g���ӧ\u0014(P\u0000\u000b�\n\u001ayy���\u001a���s�\u000f..�T�\u001f@�,Yprr\u0004���\u001b\u0017�Q����϶�G�S�c!��\u0000�+dm݈lٲi��(Q\u001c��/�\t���s�?������\u0017\u001e\u001e���G7o\u0006k�S��\u0015E�\u0016�HW~�=�<�vzzzѡ�\u0013�+Wb��\rT�P>�W�u�Ԧ^=+֯�HDD�*�իW�_�Qc�2,,\f?�3����\r�*\u0019\u0018\u0018о};H���%�9s\u0016@�K;��-[@�P�6���i���p�Ν��z�\u0002\u0002.���~��`jj�JW�\\�o�V�F@�X��t�؁��hn��=]m����V-�L-�0i�V-3�-�XY�%\"\"\u00027��ܿ� U��)�������B�\n�z�--�i�+�aaa��r!ķH���B&&�_�$��8o/���\u0018�/_����d����\u0013��I���ʙ3\u0007\u0000����5��Ë5k~�l�2�\\��|��%{�(�N<wΟ�G����\u0019�cǎk\u001d�|����\u0014K�j\u001a=?J��\u001fV�&\r(�m\t\t\t�^��\u0005���Q�߾}[k����z�R�H\u0011���˯��'(�j8��{/\u0000\u000e\u000e�j�_�|����b�>�O2�\u0007P�{J���\u0004.\\�\b@�¦�,�9\u0006\f�Ͻ{�Y���\u0005\u000bܰ��@�zVԩS�F�\u001abdd��ce��!��\u001aiY�f��Ą�O�j�W~�߽�9�B\bu�\u0003�\u0015J�0XRK�.��m1�\u0007\u000f���$\u000f\u001e���󧄇?�ٳ? q�O�,Y��\u0016hڴ\tNN\u001d�s�.��mH���ѬYSLLLضm;\n����8�mۡ1TI�9b)�F�驉��OG�S'��~���z�S�]���dh��ӧlܸ�ƍ��^�2M�Hm��}�5M��e͚���ɵ��Ą�\u001b�q��A\u0016,���e5��}��o\u0000-[�r���t�/��O�]H�gY\b���/�\\tt4+V��|�rL��\u0013\u0015*�'w�ܪޱ��p?G޼F̟?��ݻ�`�\u001bs��׺�Lj|�����ׇK�\u0002�t) ١J���?�4޸\u0011D\\\\���=�a�+�\u0013V�ACdd��:\u0019�[����\n���^h-�\\@R�\\�\f=7@�\u001a�iҤ1��m \"\"�C��@�b��\u0003\u0005�����yI{z����k_p\u0011\u001e\u001e�\u0001W�NOO��5k\u0000��Y��۟�N}}}�W��W�\u001e,Y��˗/�l�\u0012\u001e<x���!~���\u0010B|L\u0002���7oޠP(077׺����s�v�\\�r1k�\f����ҥ˙>}F���h��\u000e\u0012'����\u0003Z�*I�iذ\u0001���Z�J)\u0014\n||�\u0001���̝;7fff\u0004\u0006^Ӻ����W���4hP\u001fRX���{\f@��\u0001?W�,Ypv�Ltt4{��c�\u0016w���hڴ�F���?\u0004\u001c^^{y�B38y��)�w{`hh�6�3o޼��\r�6���3���O����Q�T���v�ʕ�.]:aaQ�\u000b\u0017.��P(?�ݘ|���\u0010B|L\u0002������S�x1�\u001d;NP����\u001b7��7/s\u001f=�3gN~�y\u001aC�\fb��_�<yj��\u000eL�t�Rt�څ-[�����x�R�O�^\u0000,^��gϞ�����qw�ƩS�i֬��JK}}}Z��%::�m�v�\r�\u0005\u0006^c��Ein�88�chhȊ\u0015�4Va�?�ŋ�bbb���]��\u001b�I��\u0014/^�\t\u0013&����ٳ;y���(W�P!F�\u001cNDD\u0004˗�T����İt�r\u0014\n\u0005Æ\rQ�\u0001,Y�\u001c\u000b�\n�����s�����x���Y�bU�\\W۶\u000e�.]���gp��A��ӈ�\b�͑������s��\u0011޼y��w��\u001dBBnaaQAm�\u001d�\u0002�?��Ck����A\b!��E �qٲec��1\f\u00192��-m�ի\u0007�\n\u0015�ѣG��oc��%\f\u001b�q{�%׆�\u0013'�-[6\u0016/^�?��ìY3Ҽ³cGG�m�\u0001�\fU*������\u0005n��:ж�\u0003�s����+��\u001e�Ҳ\u001a�f���\u0011�޽\u001b{��cҤ)�>�G���x��\t���g͚�\f\u001c8�3^\u0005M%K��j�r�����-m�ѣ\u001bE�\u0016�ѣGl۶\u0003CCC�-[���DR+w����ӛ�S��G�il���<x�5k~���+4nlMBB\u0002��Ǹ~�\u0006\u001d;:�����dϞ\u001d\u0017�Q���#m�v�S''\n\u0014�ύ\u001bA<|�(��{&&&�X���C�ӫW_\u001a7�V\r\u000b?~�\u0004oｬX�T�j>=팍��{�^\u0018\u0019\u0019acӒ\u0012%J���Ohh({�xb``��)���#֩S\u001b�q�~�ƍ ��ˇ��\u001e-[��dI�/�~\u0010B��$\u0000�\u0006t�舙�\u0019�w���9����]�\u0016>>^XY���\u0000���q�\\ɞ=;s���\u0014̝;Kk�Sr���&7T�������\u000b?�P��~;�ɓ���|��E\u0005�̙E��m��J.W�,\u001e\u001e�pwߊ��\u0019\u001e?~Lݺ?p��~�U���\u0001 ��M+N����{/���s��aJ�.���\u000b�ڵ�L��\u0019~Τ���\u001fo������\u0015+�bkۊ�G����X�:C�\u000e�Ʀ��jl%\u0007\u0007{v�����\u001fz׌�\u000bи�5K�,Jv�eF�Q�:{�z��\u0001N��cǎ]|�}\u001eʔ)��ڻC���0��\u000f�\\$\u0012,BA�\u0004�D�2N�\u0003�?�2\u0002Ch��ܘ\u001540��1(\bN\u001b&�:��G\u0000�v&os$��\u000e>�W��\t\u0017޿��������\u000b+S�t�F�Q[[o���o������?����\u001a\u0019\u0019�'O\u001eU�9U��C��ft�F��n���n\u001d\u001c|�\\�66v����W���\u0001�����.��dZ-�\u0010z�Ǐ�jv�a��<�����\u001e�JX]}Qkk/k{�]ML���8\u0000=����C�U�\u001b@z���y熏����\u001e�J8>>���םe�\u0000��#`�jo�}\u001d\u001f���ї:<�\\��K��\u001a�T�v���_���Y�걅����)\b���\b��Z\\\\���75>~��ͩ����F����.�V�U���j``�n߾U33\u000fjr�^��\u0002�yiG�\u0002\u0010\u0000��\u0016��\u0001\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0}�v���!\u0000\u0000��\u0001\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0\u0002\u0010\u0000 �\u0000\u0004\u0000\b#\u0000\u0001\u0000�\b@\u0000�0?\u0001��.Y\u0004b�\u001d\u0000\u0000\u0000\u0000IEND�B`�"
+   }
+  },
+  {
+   "name": "imports: upload",
+   "status": 201,
+   "body": {
+    "balanceCheck": {
+     "message": "Every running balance agrees with the amounts read.",
+     "ok": true
+    },
+    "closingBalance": null,
+    "createdAt": "<ts>",
+    "documentId": "<id25>",
+    "id": "<id26>",
+    "openingBalance": null,
+    "rowCount": 4,
+    "rows": [
+     {
+      "allowable": null,
+      "balance": 812.4,
+      "category": "Platform earnings",
+      "confidence": 0.98,
+      "date": "2025-05-02",
+      "decision": "skip",
+      "description": "UBER EATS PAYOUT",
+      "duplicateOfTransactionId": "<id6>",
+      "duplicateReason": "Same amount within 3 days of an existing record",
+      "id": "<id27>",
+      "issues": [],
+      "kind": "income",
+      "moneyIn": 312.4,
+      "moneyOut": null,
+      "rowIndex": 0,
+      "suggestedCategory": "Platform earnings",
+      "transactionId": null
+     },
+     {
+      "allowable": true,
+      "balance": 767.3,
+      "category": "Vehicle fuel and charging",
+      "confidence": 0.98,
+      "date": "2025-05-05",
+      "decision": "skip",
+      "description": "SHELL FUEL",
+      "duplicateOfTransactionId": "<id7>",
+      "duplicateReason": "Same amount within 3 days of an existing record",
+      "id": "<id28>",
+      "issues": [],
+      "kind": "expense",
+      "moneyIn": null,
+      "moneyOut": 45.1,
+      "rowIndex": 1,
+      "suggestedCategory": "Vehicle fuel and charging",
+      "transactionId": null
+     },
+     {
+      "allowable": true,
+      "balance": 745.3,
+      "category": "Phone, internet & office costs",
+      "confidence": 0.98,
+      "date": "2025-05-09",
+      "decision": "pending",
+      "description": "VODAFONE",
+      "duplicateOfTransactionId": null,
+      "duplicateReason": null,
+      "id": "<id29>",
+      "issues": [],
+      "kind": "expense",
+      "moneyIn": null,
+      "moneyOut": 22,
+      "rowIndex": 2,
+      "suggestedCategory": "Phone, internet & office costs",
+      "transactionId": null
+     },
+     {
+      "allowable": null,
+      "balance": 944.05,
+      "category": "Platform earnings",
+      "confidence": 0.98,
+      "date": "2025-05-14",
+      "decision": "pending",
+      "description": "DELIVEROO PAYOUT",
+      "duplicateOfTransactionId": null,
+      "duplicateReason": null,
+      "id": "<id30>",
+      "issues": [],
+      "kind": "income",
+      "moneyIn": 198.75,
+      "moneyOut": null,
+      "rowIndex": 3,
+      "suggestedCategory": "Platform earnings",
+      "transactionId": null
+     }
+    ],
+    "sourceType": "csv",
+    "status": "review",
+    "warnings": [
+     "1 line(s) without an amount (for example opening or closing balance lines) were skipped."
+    ]
+   }
+  },
+  {
+   "name": "imports: phone upload",
+   "status": 201,
+   "body": {
+    "balanceCheck": {
+     "message": "Every running balance agrees with the amounts read.",
+     "ok": true
+    },
+    "closingBalance": null,
+    "createdAt": "<ts>",
+    "documentId": "<id31>",
+    "id": "<id32>",
+    "openingBalance": null,
+    "rowCount": 5,
+    "rows": [
+     {
+      "allowable": null,
+      "balance": 812.4,
+      "category": "Platform earnings",
+      "confidence": 0.98,
+      "date": "2025-05-02",
+      "decision": "skip",
+      "description": "UBER EATS PAYOUT",
+      "duplicateOfTransactionId": "<id6>",
+      "duplicateReason": "Same amount within 3 days of an existing record",
+      "id": "<id33>",
+      "issues": [],
+      "kind": "income",
+      "moneyIn": 312.4,
+      "moneyOut": null,
+      "rowIndex": 0,
+      "suggestedCategory": "Platform earnings",
+      "transactionId": null
+     },
+     {
+      "allowable": true,
+      "balance": 767.3,
+      "category": "Vehicle fuel and charging",
+      "confidence": 0.98,
+      "date": "2025-05-05",
+      "decision": "skip",
+      "description": "SHELL FUEL",
+      "duplicateOfTransactionId": "<id7>",
+      "duplicateReason": "Same amount within 3 days of an existing record",
+      "id": "<id34>",
+      "issues": [],
+      "kind": "expense",
+      "moneyIn": null,
+      "moneyOut": 45.1,
+      "rowIndex": 1,
+      "suggestedCategory": "Vehicle fuel and charging",
+      "transactionId": null
+     },
+     {
+      "allowable": true,
+      "balance": 745.3,
+      "category": "Phone, internet & office costs",
+      "confidence": 0.98,
+      "date": "2025-05-09",
+      "decision": "pending",
+      "description": "VODAFONE",
+      "duplicateOfTransactionId": null,
+      "duplicateReason": null,
+      "id": "<id35>",
+      "issues": [],
+      "kind": "expense",
+      "moneyIn": null,
+      "moneyOut": 22,
+      "rowIndex": 2,
+      "suggestedCategory": "Phone, internet & office costs",
+      "transactionId": null
+     },
+     {
+      "allowable": null,
+      "balance": 944.05,
+      "category": "Platform earnings",
+      "confidence": 0.98,
+      "date": "2025-05-14",
+      "decision": "pending",
+      "description": "DELIVEROO PAYOUT",
+      "duplicateOfTransactionId": null,
+      "duplicateReason": null,
+      "id": "<id36>",
+      "issues": [],
+      "kind": "income",
+      "moneyIn": 198.75,
+      "moneyOut": null,
+      "rowIndex": 3,
+      "suggestedCategory": "Platform earnings",
+      "transactionId": null
+     },
+     {
+      "allowable": null,
+      "balance": 931.75,
+      "category": null,
+      "confidence": 0.98,
+      "date": "2025-05-20",
+      "decision": "pending",
+      "description": "TESCO",
+      "duplicateOfTransactionId": null,
+      "duplicateReason": null,
+      "id": "<id37>",
+      "issues": [],
+      "kind": "expense",
+      "moneyIn": null,
+      "moneyOut": 12.3,
+      "rowIndex": 4,
+      "suggestedCategory": null,
+      "transactionId": null
+     }
+    ],
+    "sourceType": "csv",
+    "status": "review",
+    "warnings": [
+     "1 line(s) without an amount (for example opening or closing balance lines) were skipped."
+    ]
+   }
+  },
+  {
+   "name": "imports: same file",
+   "status": 409,
+   "body": {
+    "details": {
+     "batchId": "<id26>"
+    },
+    "error": "duplicate_file",
+    "message": "This statement file has already been uploaded."
+   }
+  },
+  {
+   "name": "imports: choices",
+   "status": 200,
+   "body": {
+    "balanceCheck": {
+     "message": "Every running balance agrees with the amounts read.",
+     "ok": true
+    },
+    "closingBalance": null,
+    "createdAt": "<ts>",
+    "documentId": "<id25>",
+    "id": "<id26>",
+    "openingBalance": null,
+    "rowCount": 4,
+    "rows": [
+     {
+      "allowable": null,
+      "balance": 812.4,
+      "category": "Platform earnings",
+      "confidence": 0.98,
+      "date": "2025-05-02",
+      "decision": "skip",
+      "description": "UBER EATS PAYOUT",
+      "duplicateOfTransactionId": "<id6>",
+      "duplicateReason": "Same amount within 3 days of an existing record",
+      "id": "<id27>",
+      "issues": [],
+      "kind": "income",
+      "moneyIn": 312.4,
+      "moneyOut": null,
+      "rowIndex": 0,
+      "suggestedCategory": "Platform earnings",
+      "transactionId": null
+     },
+     {
+      "allowable": true,
+      "balance": 767.3,
+      "category": "Fuel",
+      "confidence": 0.98,
+      "date": "2025-05-05",
+      "decision": "import",
+      "description": "Shell fuel (edited)",
+      "duplicateOfTransactionId": "<id7>",
+      "duplicateReason": "Same amount within 3 days of an existing record",
+      "id": "<id28>",
+      "issues": [],
+      "kind": "expense",
+      "moneyIn": null,
+      "moneyOut": 45.1,
+      "rowIndex": 1,
+      "suggestedCategory": "Vehicle fuel and charging",
+      "transactionId": null
+     },
+     {
+      "allowable": true,
+      "balance": 745.3,
+      "category": "Phone, internet & office costs",
+      "confidence": 0.98,
+      "date": "2025-05-09",
+      "decision": "pending",
+      "description": "VODAFONE",
+      "duplicateOfTransactionId": null,
+      "duplicateReason": null,
+      "id": "<id29>",
+      "issues": [],
+      "kind": "expense",
+      "moneyIn": null,
+      "moneyOut": 22,
+      "rowIndex": 2,
+      "suggestedCategory": "Phone, internet & office costs",
+      "transactionId": null
+     },
+     {
+      "allowable": null,
+      "balance": 944.05,
+      "category": "Platform earnings",
+      "confidence": 0.98,
+      "date": "2025-05-14",
+      "decision": "pending",
+      "description": "DELIVEROO PAYOUT",
+      "duplicateOfTransactionId": null,
+      "duplicateReason": null,
+      "id": "<id30>",
+      "issues": [],
+      "kind": "income",
+      "moneyIn": 198.75,
+      "moneyOut": null,
+      "rowIndex": 3,
+      "suggestedCategory": "Platform earnings",
+      "transactionId": null
+     }
+    ],
+    "sourceType": "csv",
+    "status": "review",
+    "warnings": [
+     "1 line(s) without an amount (for example opening or closing balance lines) were skipped."
+    ]
+   }
+  },
+  {
+   "name": "imports: bad choice",
+   "status": 400,
+   "body": {
+    "error": "bad_request",
+    "message": "A row does not belong to this import"
+   }
+  },
+  {
+   "name": "imports: get",
+   "status": 200,
+   "body": {
+    "balanceCheck": {
+     "message": "Every running balance agrees with the amounts read.",
+     "ok": true
+    },
+    "closingBalance": null,
+    "createdAt": "<ts>",
+    "documentId": "<id25>",
+    "id": "<id26>",
+    "openingBalance": null,
+    "rowCount": 4,
+    "rows": [
+     {
+      "allowable": null,
+      "balance": 812.4,
+      "category": "Platform earnings",
+      "confidence": 0.98,
+      "date": "2025-05-02",
+      "decision": "skip",
+      "description": "UBER EATS PAYOUT",
+      "duplicateOfTransactionId": "<id6>",
+      "duplicateReason": "Same amount within 3 days of an existing record",
+      "id": "<id27>",
+      "issues": [],
+      "kind": "income",
+      "moneyIn": 312.4,
+      "moneyOut": null,
+      "rowIndex": 0,
+      "suggestedCategory": "Platform earnings",
+      "transactionId": null
+     },
+     {
+      "allowable": true,
+      "balance": 767.3,
+      "category": "Fuel",
+      "confidence": 0.98,
+      "date": "2025-05-05",
+      "decision": "import",
+      "description": "Shell fuel (edited)",
+      "duplicateOfTransactionId": "<id7>",
+      "duplicateReason": "Same amount within 3 days of an existing record",
+      "id": "<id28>",
+      "issues": [],
+      "kind": "expense",
+      "moneyIn": null,
+      "moneyOut": 45.1,
+      "rowIndex": 1,
+      "suggestedCategory": "Vehicle fuel and charging",
+      "transactionId": null
+     },
+     {
+      "allowable": true,
+      "balance": 745.3,
+      "category": "Phone, internet & office costs",
+      "confidence": 0.98,
+      "date": "2025-05-09",
+      "decision": "pending",
+      "description": "VODAFONE",
+      "duplicateOfTransactionId": null,
+      "duplicateReason": null,
+      "id": "<id29>",
+      "issues": [],
+      "kind": "expense",
+      "moneyIn": null,
+      "moneyOut": 22,
+      "rowIndex": 2,
+      "suggestedCategory": "Phone, internet & office costs",
+      "transactionId": null
+     },
+     {
+      "allowable": null,
+      "balance": 944.05,
+      "category": "Platform earnings",
+      "confidence": 0.98,
+      "date": "2025-05-14",
+      "decision": "pending",
+      "description": "DELIVEROO PAYOUT",
+      "duplicateOfTransactionId": null,
+      "duplicateReason": null,
+      "id": "<id30>",
+      "issues": [],
+      "kind": "income",
+      "moneyIn": 198.75,
+      "moneyOut": null,
+      "rowIndex": 3,
+      "suggestedCategory": "Platform earnings",
+      "transactionId": null
+     }
+    ],
+    "sourceType": "csv",
+    "status": "review",
+    "warnings": [
+     "1 line(s) without an amount (for example opening or closing balance lines) were skipped."
+    ]
+   }
+  },
+  {
+   "name": "imports: export csv",
+   "status": 200,
+   "file": {
+    "name": "lecova-statement-<batch>.csv",
+    "type": "text/csv",
+    "kind": "csv",
+    "text": "﻿Date,Description,Money in (£),Money out (£),Balance (£),Confidence,Issues\r\n2025-05-02,UBER EATS PAYOUT,312.4,,812.4,0.98,\r\n2025-05-05,Shell fuel (edited),,45.1,767.3,0.98,\r\n2025-05-09,VODAFONE,,22,745.3,0.98,\r\n2025-05-14,DELIVEROO PAYOUT,198.75,,944.05,0.98,\r\n"
+   }
+  },
+  {
+   "name": "imports: export xlsx",
+   "status": 200,
+   "file": {
+    "name": "lecova-statement-<batch>.xlsx",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "kind": "xlsx",
+    "text": "Statement\n[null,\"Date\",\"Description\",\"Money in (£)\",\"Money out (£)\",\"Balance (£)\",\"Confidence\",\"Issues\"]\n[null,\"2025-05-02\",\"UBER EATS PAYOUT\",312.4,null,812.4,0.98,\"\"]\n[null,\"2025-05-05\",\"Shell fuel (edited)\",null,45.1,767.3,0.98,\"\"]\n[null,\"2025-05-09\",\"VODAFONE\",null,22,745.3,0.98,\"\"]\n[null,\"2025-05-14\",\"DELIVEROO PAYOUT\",198.75,null,944.05,0.98,\"\"]\ncol0::12\ncol1::44\ncol2:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol3:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol4:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol5::11\ncol6::40"
+   }
+  },
+  {
+   "name": "imports: commit",
+   "status": 200,
+   "body": {
+    "batch": {
+     "balanceCheck": {
+      "message": "Every running balance agrees with the amounts read.",
+      "ok": true
+     },
+     "closingBalance": null,
+     "createdAt": "<ts>",
+     "documentId": "<id25>",
+     "id": "<id26>",
+     "openingBalance": null,
+     "rowCount": 4,
+     "rows": [
+      {
+       "allowable": null,
+       "balance": 812.4,
+       "category": "Platform earnings",
+       "confidence": 0.98,
+       "date": "2025-05-02",
+       "decision": "skip",
+       "description": "UBER EATS PAYOUT",
+       "duplicateOfTransactionId": "<id6>",
+       "duplicateReason": "Same amount within 3 days of an existing record",
+       "id": "<id27>",
+       "issues": [],
+       "kind": "income",
+       "moneyIn": 312.4,
+       "moneyOut": null,
+       "rowIndex": 0,
+       "suggestedCategory": "Platform earnings",
+       "transactionId": null
+      },
+      {
+       "allowable": true,
+       "balance": 767.3,
+       "category": "Fuel",
+       "confidence": 0.98,
+       "date": "2025-05-05",
+       "decision": "import",
+       "description": "Shell fuel (edited)",
+       "duplicateOfTransactionId": "<id7>",
+       "duplicateReason": "Same amount within 3 days of an existing record",
+       "id": "<id28>",
+       "issues": [],
+       "kind": "expense",
+       "moneyIn": null,
+       "moneyOut": 45.1,
+       "rowIndex": 1,
+       "suggestedCategory": "Vehicle fuel and charging",
+       "transactionId": "<id38>"
+      },
+      {
+       "allowable": true,
+       "balance": 745.3,
+       "category": "Phone, internet & office costs",
+       "confidence": 0.98,
+       "date": "2025-05-09",
+       "decision": "pending",
+       "description": "VODAFONE",
+       "duplicateOfTransactionId": null,
+       "duplicateReason": null,
+       "id": "<id29>",
+       "issues": [],
+       "kind": "expense",
+       "moneyIn": null,
+       "moneyOut": 22,
+       "rowIndex": 2,
+       "suggestedCategory": "Phone, internet & office costs",
+       "transactionId": null
+      },
+      {
+       "allowable": null,
+       "balance": 944.05,
+       "category": "Platform earnings",
+       "confidence": 0.98,
+       "date": "2025-05-14",
+       "decision": "pending",
+       "description": "DELIVEROO PAYOUT",
+       "duplicateOfTransactionId": null,
+       "duplicateReason": null,
+       "id": "<id30>",
+       "issues": [],
+       "kind": "income",
+       "moneyIn": 198.75,
+       "moneyOut": null,
+       "rowIndex": 3,
+       "suggestedCategory": "Platform earnings",
+       "transactionId": null
+      }
+     ],
+     "sourceType": "csv",
+     "status": "review",
+     "warnings": [
+      "1 line(s) without an amount (for example opening or closing balance lines) were skipped."
+     ]
+    },
+    "created": 1
+   }
+  },
+  {
+   "name": "imports: commit again",
+   "status": 200,
+   "body": {
+    "batch": {
+     "balanceCheck": {
+      "message": "Every running balance agrees with the amounts read.",
+      "ok": true
+     },
+     "closingBalance": null,
+     "createdAt": "<ts>",
+     "documentId": "<id25>",
+     "id": "<id26>",
+     "openingBalance": null,
+     "rowCount": 4,
+     "rows": [
+      {
+       "allowable": null,
+       "balance": 812.4,
+       "category": "Platform earnings",
+       "confidence": 0.98,
+       "date": "2025-05-02",
+       "decision": "skip",
+       "description": "UBER EATS PAYOUT",
+       "duplicateOfTransactionId": "<id6>",
+       "duplicateReason": "Same amount within 3 days of an existing record",
+       "id": "<id27>",
+       "issues": [],
+       "kind": "income",
+       "moneyIn": 312.4,
+       "moneyOut": null,
+       "rowIndex": 0,
+       "suggestedCategory": "Platform earnings",
+       "transactionId": null
+      },
+      {
+       "allowable": true,
+       "balance": 767.3,
+       "category": "Fuel",
+       "confidence": 0.98,
+       "date": "2025-05-05",
+       "decision": "import",
+       "description": "Shell fuel (edited)",
+       "duplicateOfTransactionId": "<id7>",
+       "duplicateReason": "Same amount within 3 days of an existing record",
+       "id": "<id28>",
+       "issues": [],
+       "kind": "expense",
+       "moneyIn": null,
+       "moneyOut": 45.1,
+       "rowIndex": 1,
+       "suggestedCategory": "Vehicle fuel and charging",
+       "transactionId": "<id38>"
+      },
+      {
+       "allowable": true,
+       "balance": 745.3,
+       "category": "Phone, internet & office costs",
+       "confidence": 0.98,
+       "date": "2025-05-09",
+       "decision": "pending",
+       "description": "VODAFONE",
+       "duplicateOfTransactionId": null,
+       "duplicateReason": null,
+       "id": "<id29>",
+       "issues": [],
+       "kind": "expense",
+       "moneyIn": null,
+       "moneyOut": 22,
+       "rowIndex": 2,
+       "suggestedCategory": "Phone, internet & office costs",
+       "transactionId": null
+      },
+      {
+       "allowable": null,
+       "balance": 944.05,
+       "category": "Platform earnings",
+       "confidence": 0.98,
+       "date": "2025-05-14",
+       "decision": "pending",
+       "description": "DELIVEROO PAYOUT",
+       "duplicateOfTransactionId": null,
+       "duplicateReason": null,
+       "id": "<id30>",
+       "issues": [],
+       "kind": "income",
+       "moneyIn": 198.75,
+       "moneyOut": null,
+       "rowIndex": 3,
+       "suggestedCategory": "Platform earnings",
+       "transactionId": null
+      }
+     ],
+     "sourceType": "csv",
+     "status": "review",
+     "warnings": [
+      "1 line(s) without an amount (for example opening or closing balance lines) were skipped."
+     ]
+    },
+    "created": 0
+   }
+  },
+  {
+   "name": "imports: list",
+   "status": 200,
+   "body": [
+    {
+     "balanceCheck": {
+      "message": "Every running balance agrees with the amounts read.",
+      "ok": true
+     },
+     "closingBalance": null,
+     "createdAt": "<ts>",
+     "documentId": "<id31>",
+     "id": "<id32>",
+     "openingBalance": null,
+     "rowCount": 5,
+     "sourceType": "csv",
+     "status": "review",
+     "warnings": [
+      "1 line(s) without an amount (for example opening or closing balance lines) were skipped."
+     ]
+    },
+    {
+     "balanceCheck": {
+      "message": "Every running balance agrees with the amounts read.",
+      "ok": true
+     },
+     "closingBalance": null,
+     "createdAt": "<ts>",
+     "documentId": "<id25>",
+     "id": "<id26>",
+     "openingBalance": null,
+     "rowCount": 4,
+     "sourceType": "csv",
+     "status": "review",
+     "warnings": [
+      "1 line(s) without an amount (for example opening or closing balance lines) were skipped."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "reports: dashboard",
+   "status": 200,
+   "body": {
+    "businessType": "sole_trader",
+    "expenses": 0,
+    "filingDeadline": "2028-01-31",
+    "income": 0,
+    "mileageClaimEstimate": 0,
+    "mileageMiles": 0,
+    "outstandingInvoices": {
+     "count": 1,
+     "overdueCount": 1,
+     "overdueTotal": 62.99,
+     "total": 62.99
+    },
+    "pendingReview": {
+     "documents": 1,
+     "importRows": 5
+    },
+    "periodEnd": "2027-04-05",
+    "periodStart": "2026-04-06",
+    "platform": null,
+    "profit": 0,
+    "recent": [
+     {
+      "allowable": true,
+      "amount": 15,
+      "businessUsePercent": 100,
+      "category": "Phone and internet",
+      "contactId": null,
+      "createdAt": "<ts>",
+      "date": "2025-06-10",
+      "description": "Phone contract",
+      "documentId": null,
+      "excludedFromTotals": false,
+      "exclusionReason": null,
+      "id": "<id19>",
+      "invoiceId": null,
+      "kind": "expense",
+      "netAmount": null,
+      "notes": null,
+      "paymentMethod": null,
+      "source": null,
+      "taxYear": "2025-26",
+      "vatAmount": null,
+      "vatRate": null,
+      "vehicleId": null
+     },
+     {
+      "allowable": false,
+      "amount": 50,
+      "businessUsePercent": 100,
+      "category": "Sales",
+      "contactId": null,
+      "createdAt": "<ts>",
+      "date": "2025-05-20",
+      "description": "Payment for invoice PAR-0001 (Dummy Customer Ltd)",
+      "documentId": null,
+      "excludedFromTotals": false,
+      "exclusionReason": null,
+      "id": "<id13>",
+      "invoiceId": "<id12>",
+      "kind": "income",
+      "netAmount": null,
+      "notes": null,
+      "paymentMethod": "bank_transfer",
+      "source": "Invoice payment",
+      "taxYear": "2025-26",
+      "vatAmount": null,
+      "vatRate": null,
+      "vehicleId": null
+     },
+     {
+      "allowable": true,
+      "amount": 54.2,
+      "businessUsePercent": 100,
+      "category": "Fuel",
+      "contactId": null,
+      "createdAt": "<ts>",
+      "date": "2025-05-16",
+      "description": "Dummy fuel",
+      "documentId": "<id20>",
+      "excludedFromTotals": false,
+      "exclusionReason": null,
+      "id": "<id24>",
+      "invoiceId": null,
+      "kind": "expense",
+      "netAmount": 45.17,
+      "notes": null,
+      "paymentMethod": null,
+      "source": null,
+      "taxYear": "2025-26",
+      "vatAmount": 9.03,
+      "vatRate": null,
+      "vehicleId": null
+     },
+     {
+      "allowable": true,
+      "amount": 15,
+      "businessUsePercent": 100,
+      "category": "Phone and internet",
+      "contactId": null,
+      "createdAt": "<ts>",
+      "date": "2025-05-10",
+      "description": "Phone contract",
+      "documentId": null,
+      "excludedFromTotals": false,
+      "exclusionReason": null,
+      "id": "<id18>",
+      "invoiceId": null,
+      "kind": "expense",
+      "netAmount": null,
+      "notes": null,
+      "paymentMethod": null,
+      "source": null,
+      "taxYear": "2025-26",
+      "vatAmount": null,
+      "vatRate": null,
+      "vehicleId": null
+     },
+     {
+      "allowable": true,
+      "amount": 24.5,
+      "businessUsePercent": 50,
+      "category": "Phone and internet",
+      "contactId": null,
+      "createdAt": "<ts>",
+      "date": "2025-05-09",
+      "description": "Phone bill",
+      "documentId": "<id21>",
+      "excludedFromTotals": false,
+      "exclusionReason": null,
+      "id": "<id8>",
+      "invoiceId": null,
+      "kind": "expense",
+      "netAmount": null,
+      "notes": "Corrected amount",
+      "paymentMethod": null,
+      "source": null,
+      "taxYear": "2025-26",
+      "vatAmount": null,
+      "vatRate": null,
+      "vehicleId": null
+     },
+     {
+      "allowable": true,
+      "amount": 45.1,
+      "businessUsePercent": 80,
+      "category": "Fuel",
+      "contactId": "<id3>",
+      "createdAt": "<ts>",
+      "date": "2025-05-06",
+      "description": "Fuel",
+      "documentId": null,
+      "excludedFromTotals": false,
+      "exclusionReason": null,
+      "id": "<id7>",
+      "invoiceId": null,
+      "kind": "expense",
+      "netAmount": 37.58,
+      "notes": null,
+      "paymentMethod": null,
+      "source": null,
+      "taxYear": "2025-26",
+      "vatAmount": 7.52,
+      "vatRate": null,
+      "vehicleId": "<id5>"
+     }
+    ],
+    "taxYear": "2026-27",
+    "vatThreshold": {
+     "percent": 0,
+     "rolling12MonthTurnover": 0,
+     "threshold": 90000
+    }
+   }
+  },
+  {
+   "name": "reports: legacy dashboard",
+   "status": 200,
+   "body": {
+    "deadlineDays": 400,
+    "expenses": 0,
+    "mileageClaim": 0,
+    "mileageMiles": 0,
+    "profit": 0,
+    "recentActivity": [
+     {
+      "amount": 15,
+      "date": "2025-06-10",
+      "detail": "Phone and internet",
+      "id": "<id19>",
+      "kind": "expense",
+      "label": "Phone contract"
+     },
+     {
+      "amount": 50,
+      "date": "2025-05-20",
+      "detail": "Sales",
+      "id": "<id13>",
+      "kind": "income",
+      "label": "Payment for invoice PAR-0001 (Dummy Customer Ltd)"
+     },
+     {
+      "amount": 54.2,
+      "date": "2025-05-16",
+      "detail": "Fuel",
+      "id": "<id24>",
+      "kind": "expense",
+      "label": "Dummy fuel"
+     },
+     {
+      "amount": 15,
+      "date": "2025-05-10",
+      "detail": "Phone and internet",
+      "id": "<id18>",
+      "kind": "expense",
+      "label": "Phone contract"
+     },
+     {
+      "amount": 24.5,
+      "date": "2025-05-09",
+      "detail": "Phone and internet",
+      "id": "<id8>",
+      "kind": "expense",
+      "label": "Phone bill"
+     }
+    ],
+    "taxYear": "2026-27",
+    "turnover": 0,
+    "vatProgress": 0
+   }
+  },
+  {
+   "name": "reports: P&L",
+   "status": 200,
+   "body": {
+    "basis": "Cash basis, from confirmed records only",
+    "disallowedExpenses": 21.27,
+    "expenses": [
+     {
+      "amount": 135.38,
+      "group": "Other allowable business expenses",
+      "label": "Fuel"
+     },
+     {
+      "amount": 57.25,
+      "group": "Other allowable business expenses",
+      "label": "Phone and internet"
+     },
+     {
+      "amount": 18,
+      "group": "Bank, credit card and other financial charges",
+      "label": "Platform fees and commissions"
+     }
+    ],
+    "from": "2025-04-06",
+    "income": [
+     {
+      "amount": 312.4,
+      "label": "Platform payouts"
+     },
+     {
+      "amount": 300,
+      "label": "Platform earnings (gross)"
+     },
+     {
+      "amount": 50,
+      "label": "Sales"
+     },
+     {
+      "amount": 20.4,
+      "label": "Platform tips"
+     },
+     {
+      "amount": 10,
+      "label": "Platform bonuses"
+     }
+    ],
+    "mileageClaimEstimate": 0.72,
+    "netProfit": 481.45,
+    "notes": [
+     "The mileage claim is an estimate using HMRC simplified rates for each vehicle type and tax year. See the mileage report for the calculation."
+    ],
+    "to": "2026-04-05",
+    "totalAllowableExpenses": 210.63,
+    "totalIncome": 692.8
+   }
+  },
+  {
+   "name": "reports: P&L range",
+   "status": 200,
+   "body": {
+    "basis": "Cash basis, from confirmed records only",
+    "disallowedExpenses": 21.27,
+    "expenses": [
+     {
+      "amount": 135.38,
+      "group": "Other allowable business expenses",
+      "label": "Fuel"
+     },
+     {
+      "amount": 27.25,
+      "group": "Other allowable business expenses",
+      "label": "Phone and internet"
+     },
+     {
+      "amount": 18,
+      "group": "Bank, credit card and other financial charges",
+      "label": "Platform fees and commissions"
+     }
+    ],
+    "from": "2025-05-01",
+    "income": [
+     {
+      "amount": 312.4,
+      "label": "Platform payouts"
+     },
+     {
+      "amount": 300,
+      "label": "Platform earnings (gross)"
+     },
+     {
+      "amount": 50,
+      "label": "Sales"
+     },
+     {
+      "amount": 20.4,
+      "label": "Platform tips"
+     },
+     {
+      "amount": 10,
+      "label": "Platform bonuses"
+     }
+    ],
+    "mileageClaimEstimate": 0.72,
+    "netProfit": 511.45,
+    "notes": [
+     "The mileage claim is an estimate using HMRC simplified rates for each vehicle type and tax year. See the mileage report for the calculation."
+    ],
+    "to": "2025-05-31",
+    "totalAllowableExpenses": 180.63,
+    "totalIncome": 692.8
+   }
+  },
+  {
+   "name": "reports: P&L bad",
+   "status": 400,
+   "body": {
+    "error": "bad_request",
+    "message": "taxYear must look like 2025-26"
+   }
+  },
+  {
+   "name": "reports: cash flow",
+   "status": 200,
+   "body": {
+    "from": "2025-04-06",
+    "months": [
+     {
+      "moneyIn": 0,
+      "moneyOut": 15,
+      "month": "2025-04",
+      "net": -15
+     },
+     {
+      "moneyIn": 674.8,
+      "moneyOut": 183.9,
+      "month": "2025-05",
+      "net": 490.9
+     },
+     {
+      "moneyIn": 0,
+      "moneyOut": 15,
+      "month": "2025-06",
+      "net": -15
+     }
+    ],
+    "net": 460.9,
+    "notes": [
+     "Cash flow shows money actually moving in and out on the dates recorded, including private or non-business items.",
+     "1 platform payout(s) are not matched to a bank deposit and are counted on their payout date."
+    ],
+    "to": "2025-06-30",
+    "totalIn": 674.8,
+    "totalOut": 213.9
+   }
+  },
+  {
+   "name": "reports: tax summary",
+   "status": 200,
+   "body": {
+    "allowableExpenses": 210.63,
+    "businessType": "sole_trader",
+    "disclaimer": "These figures are calculated from the confirmed records in LECOVA and are estimates to help you prepare. LECOVA does not submit anything to HMRC, is not HMRC-recognised MTD software, and this is not tax advice. Check the figures, then enter them yourself or give them to your accountant.",
+    "estimate": {
+     "assumptions": [
+      "Assumes this business profit is your only income, with no other income, pension contributions, Gift Aid, student loan, Marriage Allowance or losses brought forward.",
+      "Payments on account, Class 2 voluntary contributions and any High Income Child Benefit Charge are not included.",
+      "Rates last checked 2026-12-21. This is an estimate to help you plan, not your actual tax bill."
+     ],
+     "available": true,
+     "label": "Estimated income tax and Class 4 National Insurance",
+     "lines": [
+      {
+       "amount": 481.45,
+       "label": "Personal allowance used"
+      },
+      {
+       "amount": 0,
+       "label": "Income tax (estimate)"
+      },
+      {
+       "amount": 0,
+       "label": "Class 4 National Insurance (estimate)"
+      }
+     ],
+     "total": 0
+    },
+    "expensesByGroup": [
+     {
+      "amount": 192.63,
+      "label": "Other allowable business expenses"
+     },
+     {
+      "amount": 18,
+      "label": "Bank, credit card and other financial charges"
+     }
+    ],
+    "filingDeadline": "2027-01-31",
+    "mileage": {
+     "businessMiles": 15,
+     "estimatedClaim": 0.72,
+     "lines": [
+      {
+       "businessMiles": 3,
+       "claimable": true,
+       "estimatedClaim": 0.72,
+       "explanation": "24p per business mile for motorcycles.",
+       "method": "simplified_mileage",
+       "vehicleId": "<id5>",
+       "vehicleName": "Dummy scooter",
+       "vehicleType": "motorcycle"
+      },
+      {
+       "businessMiles": 12,
+       "claimable": false,
+       "estimatedClaim": 0,
+       "explanation": "No vehicle is linked to these journeys, so no rate can be applied. Link journeys to a vehicle to see an estimate.",
+       "method": "none",
+       "vehicleId": null,
+       "vehicleName": "No vehicle linked",
+       "vehicleType": "unspecified"
+      }
+     ],
+     "notes": [
+      "When you use simplified mileage for a vehicle you cannot also claim its fuel, repairs, insurance or road tax. LECOVA treats those costs as not allowable for that vehicle. Parking and tolls can still be claimed.",
+      "Once you use simplified mileage or capital allowances for a vehicle, HMRC expects you to keep the same method while you use that vehicle in the business.",
+      "Some vehicles have no claim method chosen yet (simplified mileage or actual costs). The mileage estimate assumes simplified mileage until you choose."
+     ],
+     "privateMiles": 0,
+     "rulesVerifiedAt": "2026-12-21",
+     "taxYear": "2025-26"
+    },
+    "netProfit": 481.45,
+    "periodEnd": "2026-04-05",
+    "periodStart": "2025-04-06",
+    "taxYear": "2025-26",
+    "turnover": 692.8
+   }
+  },
+  {
+   "name": "reports: self assessment",
+   "status": 200,
+   "body": {
+    "boxMappings": [
+     {
+      "amount": 692.8,
+      "box": "Turnover",
+      "label": "Your turnover (SA103)"
+     },
+     {
+      "amount": 211.35,
+      "box": "Expenses",
+      "label": "Total allowable expenses (SA103)"
+     },
+     {
+      "amount": 481.45,
+      "box": "Profit",
+      "label": "Net profit (SA103)"
+     }
+    ],
+    "disclaimer": "These figures are calculated from the confirmed records in LECOVA and are estimates to help you prepare. LECOVA does not submit anything to HMRC, is not HMRC-recognised MTD software, and this is not tax advice. Check the figures, then enter them yourself or give them to your accountant.",
+    "expenseBreakdown": [
+     {
+      "amount": 192.63,
+      "category": "Other allowable business expenses"
+     },
+     {
+      "amount": 18,
+      "category": "Bank, credit card and other financial charges"
+     },
+     {
+      "amount": 0.72,
+      "category": "Car, van and travel expenses (simplified mileage, estimate)"
+     }
+    ],
+    "periodEnd": "05/04/2026",
+    "periodStart": "06/04/2025",
+    "profit": 481.45,
+    "taxYear": "2025-26",
+    "totalExpenses": 211.35,
+    "turnover": 692.8
+   }
+  },
+  {
+   "name": "assistant: fuel",
+   "status": 200,
+   "body": {
+    "answer": "You recorded 3 fuel or charging expense(s) totalling £144.40 for the 2025-26 tax year.",
+    "dataNotes": [
+     "This is the amount spent, before business-use percentage. If a vehicle uses simplified mileage, its fuel is not an allowable expense.",
+     "1 scanned document(s) are waiting for your review and are not included.",
+     "5 bank statement row(s) are waiting for review and are not included."
+    ],
+    "figures": [
+     {
+      "amount": 144.4,
+      "label": "Fuel and charging spend",
+      "status": "confirmed"
+     }
+    ],
+    "intent": "fuel_spend",
+    "period": {
+     "from": "2025-04-06",
+     "label": "the 2025-26 tax year",
+     "to": "2026-04-05"
+    },
+    "suggestions": [
+     "How much income did I record this month?",
+     "What were my biggest expenses this tax year?",
+     "Which invoices are overdue?",
+     "What were my delivery earnings last month?"
+    ],
+    "supported": true
+   }
+  },
+  {
+   "name": "assistant: empty",
+   "status": 400,
+   "body": {
+    "details": {
+     "fieldErrors": {
+      "question": [
+       "String must contain at least 2 character(s)"
+      ]
+     },
+     "formErrors": []
+    },
+    "error": "validation_error",
+    "message": "Some details need attention"
+   }
+  },
+  {
+   "name": "export transactions csv",
+   "status": 200,
+   "file": {
+    "name": "lecova-transactions-2025-04-06_to_2026-04-05.csv",
+    "type": "text/csv",
+    "kind": "csv",
+    "text": "﻿Date,Type,Description,Category,Gross (£),VAT (£),Net (£),Allowable,Business use %,Payment method,Excluded from totals,Tax year,Notes,LECOVA id\r\n2025-04-10,expense,Phone contract,Phone and internet,15,,,Yes,100,,,2025-26,,<id17>\r\n2025-05-03,income,Uber Eats weekly payout,Platform payouts,312.4,,,,100,,,2025-26,,<id6>\r\n2025-05-05,expense,Shell fuel (edited),Fuel,45.1,,,Yes,100,bank_transfer,,2025-26,,<id38>\r\n2025-05-06,expense,Fuel,Fuel,45.1,7.52,37.58,Yes,80,,,2025-26,,<id7>\r\n2025-05-09,expense,Phone bill,Phone and internet,24.5,,,Yes,50,,,2025-26,Corrected amount,<id8>\r\n2025-05-10,expense,Phone contract,Phone and internet,15,,,Yes,100,,,2025-26,,<id18>\r\n2025-05-16,expense,Dummy fuel,Fuel,54.2,9.03,45.17,Yes,100,,,2025-26,,<id24>\r\n2025-05-20,income,Payment for invoice PAR-0001 (Dummy Customer Ltd),Sales,50,,,,100,bank_transfer,,2025-26,,<id13>\r\n2025-06-10,expense,Phone contract,Phone and internet,15,,,Yes,100,,,2025-26,,<id19>\r\n"
+   }
+  },
+  {
+   "name": "export transactions xlsx",
+   "status": 200,
+   "file": {
+    "name": "lecova-transactions-2025-05-01_to_2025-05-31.xlsx",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "kind": "xlsx",
+    "text": "Transactions\n[null,\"Date\",\"Type\",\"Description\",\"Category\",\"Gross (£)\",\"VAT (£)\",\"Net (£)\",\"Allowable\",\"Business use %\",\"Payment method\",\"Excluded from totals\",\"Tax year\",\"Notes\",\"LECOVA id\"]\n[null,\"2025-05-03\",\"income\",\"Uber Eats weekly payout\",\"Platform payouts\",312.4,null,null,\"\",100,null,\"\",\"2025-26\",null,\"<id6>\"]\n[null,\"2025-05-05\",\"expense\",\"Shell fuel (edited)\",\"Fuel\",45.1,null,null,\"Yes\",100,\"bank_transfer\",\"\",\"2025-26\",null,\"<id38>\"]\n[null,\"2025-05-06\",\"expense\",\"Fuel\",\"Fuel\",45.1,7.52,37.58,\"Yes\",80,null,\"\",\"2025-26\",null,\"<id7>\"]\n[null,\"2025-05-09\",\"expense\",\"Phone bill\",\"Phone and internet\",24.5,null,null,\"Yes\",50,null,\"\",\"2025-26\",\"Corrected amount\",\"<id8>\"]\n[null,\"2025-05-10\",\"expense\",\"Phone contract\",\"Phone and internet\",15,null,null,\"Yes\",100,null,\"\",\"2025-26\",null,\"<id18>\"]\n[null,\"2025-05-16\",\"expense\",\"Dummy fuel\",\"Fuel\",54.2,9.03,45.17,\"Yes\",100,null,\"\",\"2025-26\",null,\"<id24>\"]\n[null,\"2025-05-20\",\"income\",\"Payment for invoice PAR-0001 (Dummy Customer Ltd)\",\"Sales\",50,null,null,\"\",100,\"bank_transfer\",\"\",\"2025-26\",null,\"<id13>\"]\ncol0::12\ncol1::\ncol2::36\ncol3::28\ncol4:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol5:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol6:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol7::10\ncol8::14\ncol9::18\ncol10::20\ncol11::10\ncol12::30\ncol13::38"
+   }
+  },
+  {
+   "name": "export mileage csv",
+   "status": 200,
+   "file": {
+    "name": "lecova-mileage-2025-04-06_to_2026-04-05.csv",
+    "type": "text/csv",
+    "kind": "csv",
+    "text": "﻿Date,Vehicle,Vehicle type,Purpose,From,To,Odometer start,Odometer end,Miles,Business,Tax year\r\n2025-05-11,Dummy scooter,motorcycle,Retry,,,,,3,Yes,2025-26\r\n2025-05-12,,,Old app journey,,,,,12,Yes,2025-26\r\n"
+   }
+  },
+  {
+   "name": "export mileage xlsx",
+   "status": 200,
+   "file": {
+    "name": "lecova-mileage-2025-05-01_to_2025-05-31.xlsx",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "kind": "xlsx",
+    "text": "Mileage log\n[null,\"Date\",\"Vehicle\",\"Vehicle type\",\"Purpose\",\"From\",\"To\",\"Odometer start\",\"Odometer end\",\"Miles\",\"Business\",\"Tax year\"]\n[null,\"2025-05-11\",\"Dummy scooter\",\"motorcycle\",\"Retry\",null,null,null,null,3,\"Yes\",\"2025-26\"]\n[null,\"2025-05-12\",\"\",\"\",\"Old app journey\",null,null,null,null,12,\"Yes\",\"2025-26\"]\ncol0::12\ncol1::20\ncol2::14\ncol3::34\ncol4::20\ncol5::20\ncol6::18\ncol7::18\ncol8::10\ncol9::10\ncol10::10"
+   }
+  },
+  {
+   "name": "export invoices csv",
+   "status": 200,
+   "file": {
+    "name": "lecova-invoices-2025-04-06_to_2026-04-05.csv",
+    "type": "text/csv",
+    "kind": "csv",
+    "text": "﻿Invoice number,Customer,Issue date,Due date,Status,Subtotal (£),Discount (£),VAT (£),Total (£),Paid (£)\r\nPAR-0001,Dummy Customer Ltd,2025-05-15,2025-05-29,overdue,117.99,5,0,112.99,50\r\n"
+   }
+  },
+  {
+   "name": "export invoices xlsx",
+   "status": 200,
+   "file": {
+    "name": "lecova-invoices-2025-05-01_to_2025-05-31.xlsx",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "kind": "xlsx",
+    "text": "Invoices\n[null,\"Invoice number\",\"Customer\",\"Issue date\",\"Due date\",\"Status\",\"Subtotal (£)\",\"Discount (£)\",\"VAT (£)\",\"Total (£)\",\"Paid (£)\"]\n[null,\"PAR-0001\",\"Dummy Customer Ltd\",\"2025-05-15\",\"2025-05-29\",\"overdue\",117.99,5,0,112.99,50]\ncol0::18\ncol1::28\ncol2::12\ncol3::12\ncol4::12\ncol5:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol6:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol7:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol8:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol9:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18"
+   }
+  },
+  {
+   "name": "export platform-earnings csv",
+   "status": 200,
+   "file": {
+    "name": "lecova-platform-earnings-2025-04-06_to_2026-04-05.csv",
+    "type": "text/csv",
+    "kind": "csv",
+    "text": "﻿Platform,Period start,Period end,Gross earnings (£),Tips (£),Bonuses (£),Fees (£),Adjustments (£),Refunds/deductions (£),Payout (£),Payout date,Matched to bank deposit\r\nuber_eats,2025-04-28,2025-05-04,300,20.4,10,18,0,0,312.4,2025-05-03,No\r\n"
+   }
+  },
+  {
+   "name": "export platform-earnings xlsx",
+   "status": 200,
+   "file": {
+    "name": "lecova-platform-earnings-2025-05-01_to_2025-05-31.xlsx",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "kind": "xlsx",
+    "text": "Platform earnings\n[null,\"Platform\",\"Period start\",\"Period end\",\"Gross earnings (£)\",\"Tips (£)\",\"Bonuses (£)\",\"Fees (£)\",\"Adjustments (£)\",\"Refunds/deductions (£)\",\"Payout (£)\",\"Payout date\",\"Matched to bank deposit\"]\n[null,\"uber_eats\",\"2025-04-28\",\"2025-05-04\",300,20.4,10,18,0,0,312.4,\"2025-05-03\",\"No\"]\ncol0::18\ncol1::12\ncol2::12\ncol3:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol4:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol5:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol6:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol7:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol8:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol9:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18\ncol10::12\ncol11::18"
+   }
+  },
+  {
+   "name": "export profit-and-loss csv",
+   "status": 200,
+   "file": {
+    "name": "lecova-profit-and-loss-2025-04-06_to_2026-04-05.csv",
+    "type": "text/csv",
+    "kind": "csv",
+    "text": "﻿Section,Line,Amount (£)\r\nIncome,Platform payouts,312.4\r\nIncome,Platform earnings (gross),300\r\nIncome,Sales,50\r\nIncome,Platform tips,20.4\r\nIncome,Platform bonuses,10\r\nIncome,Total income,692.8\r\nAllowable expenses,Fuel,135.38\r\nAllowable expenses,Phone and internet,57.25\r\nAllowable expenses,Platform fees and commissions,18\r\nAllowable expenses,Total allowable expenses,210.63\r\nEstimate,Simplified mileage claim (estimate),0.72\r\nResult,Net profit (estimate),481.45\r\nMemo,Recorded but not allowable,21.27\r\nNote,The mileage claim is an estimate using HMRC simplified rates for each vehicle type and tax year. See the mileage report for the calculation.,\r\n"
+   }
+  },
+  {
+   "name": "export profit-and-loss xlsx",
+   "status": 200,
+   "file": {
+    "name": "lecova-profit-and-loss-2025-05-01_to_2025-05-31.xlsx",
+    "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "kind": "xlsx",
+    "text": "Profit and loss\n[null,\"Section\",\"Line\",\"Amount (£)\"]\n[null,\"Income\",\"Platform payouts\",312.4]\n[null,\"Income\",\"Platform earnings (gross)\",300]\n[null,\"Income\",\"Sales\",50]\n[null,\"Income\",\"Platform tips\",20.4]\n[null,\"Income\",\"Platform bonuses\",10]\n[null,\"Income\",\"Total income\",692.8]\n[null,\"Allowable expenses\",\"Fuel\",135.38]\n[null,\"Allowable expenses\",\"Phone and internet\",27.25]\n[null,\"Allowable expenses\",\"Platform fees and commissions\",18]\n[null,\"Allowable expenses\",\"Total allowable expenses\",180.63]\n[null,\"Estimate\",\"Simplified mileage claim (estimate)\",0.72]\n[null,\"Result\",\"Net profit (estimate)\",511.45]\n[null,\"Memo\",\"Recorded but not allowable\",21.27]\n[null,\"Note\",\"The mileage claim is an estimate using HMRC simplified rates for each vehicle type and tax year. See the mileage report for the calculation.\"]\ncol0::20\ncol1::60\ncol2:\"£\"#,##0.00;[Red]-\"£\"#,##0.00:18"
+   }
+  },
+  {
+   "name": "export unknown",
+   "status": 400,
+   "body": {
+    "error": "bad_request",
+    "message": "Unknown export. Use transactions, mileage, invoices, platform-earnings or profit-and-loss."
+   }
+  },
+  {
+   "name": "unknown business header",
+   "status": 400,
+   "body": {
+    "error": "bad_business",
+    "message": "Invalid business id."
+   }
+  }
+ ]
+}

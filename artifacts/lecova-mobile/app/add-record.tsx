@@ -24,7 +24,7 @@ import {
 } from '@/lib/finance';
 import { useAuth } from '@/providers/auth-provider';
 import type { VehicleDto } from '@workspace/contracts';
-import { ApiError, api, apiMode, newClientRef } from '@/lib/api';
+import { ApiError, api, newClientRef } from '@/lib/api';
 import { Chips } from '@/components/api-ui';
 import { useColors } from '@/hooks/useColors';
 
@@ -60,7 +60,7 @@ export default function AddRecordScreen() {
   const vehiclesQuery = useQuery({
     queryKey: ['api', '/vehicles'],
     queryFn: () => api<VehicleDto[]>('/vehicles'),
-    enabled: apiMode && recordType === 'mileage',
+    enabled: recordType === 'mileage',
   });
   const activeVehicles = (vehiclesQuery.data ?? []).filter((v) => v.active);
 
@@ -275,23 +275,21 @@ export default function AddRecordScreen() {
               autoCapitalize="sentences"
               testID="input-mileage-purpose"
             />
-            {apiMode ? (
-              activeVehicles.length ? (
-                <>
-                  <Text style={{ color: colors.foreground, fontFamily: 'DMSans_600SemiBold', fontSize: 12 }}>Vehicle</Text>
-                  <Chips
-                    options={[{ value: '', label: 'Not set' }, ...activeVehicles.map((v) => ({ value: v.id, label: v.name }))]}
-                    value={vehicleId}
-                    onChange={setVehicleId}
-                  />
-                  <Text style={{ color: colors.mutedForeground, fontFamily: 'DMSans_400Regular', fontSize: 11, lineHeight: 16 }}>
-                    The claim follows the HMRC rule for the vehicle type. Bicycles get no simplified mileage deduction for the self-employed.
-                  </Text>
-                </>
-              ) : (
-                <ActionButton title="Add a vehicle first (optional)" icon="truck" tone="secondary" onPress={() => router.push('/vehicles')} />
-              )
-            ) : null}
+            {activeVehicles.length ? (
+              <>
+                <Text style={{ color: colors.foreground, fontFamily: 'DMSans_600SemiBold', fontSize: 12 }}>Vehicle</Text>
+                <Chips
+                  options={[{ value: '', label: 'Not set' }, ...activeVehicles.map((v) => ({ value: v.id, label: v.name }))]}
+                  value={vehicleId}
+                  onChange={setVehicleId}
+                />
+                <Text style={{ color: colors.mutedForeground, fontFamily: 'DMSans_400Regular', fontSize: 11, lineHeight: 16 }}>
+                  The claim follows the HMRC rule for the vehicle type. Bicycles get no simplified mileage deduction for the self-employed.
+                </Text>
+              </>
+            ) : (
+              <ActionButton title="Add a vehicle first (optional)" icon="truck" tone="secondary" onPress={() => router.push('/vehicles')} />
+            )}
             <Field
               label="Business miles"
               value={miles}
@@ -339,9 +337,7 @@ export default function AddRecordScreen() {
                   fontSize: 11,
                 }}
               >
-                {apiMode
-                  ? 'Car and van rate shown. The final claim is worked out from the vehicle type and your other journeys this tax year.'
-                  : 'The final claim uses your other journeys in this tax year.'}
+                Car and van rate shown. The final claim is worked out from the vehicle type and your other journeys this tax year.
               </Text>
             </Card>
           </>

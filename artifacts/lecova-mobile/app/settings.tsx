@@ -17,7 +17,6 @@ import {
   updateBusinessName,
 } from '@/lib/finance';
 import { useAuth } from '@/providers/auth-provider';
-import { apiMode } from '@/lib/api';
 import { useColors } from '@/hooks/useColors';
 
 export default function SettingsScreen() {
@@ -119,9 +118,7 @@ export default function SettingsScreen() {
             />
           </Card>
           <Notice>
-            {apiMode
-              ? 'Your records are stored in the shared LECOVA service, so the web app and this phone show the same books. Sign in to the web app with the same email to use exports, PDFs and settings for recurring items.'
-              : 'Your records on this phone are kept in your private Firebase account. They are not yet shared with the web app; that move needs a planned, approved migration.'}
+            Your records are stored in the shared LECOVA service, so the web app and this phone show the same books. Sign in to the web app with the same email to use exports, PDFs and settings for recurring items.
           </Notice>
         </>
       )}

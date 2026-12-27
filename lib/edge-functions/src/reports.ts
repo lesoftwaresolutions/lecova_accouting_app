@@ -16,11 +16,11 @@
  * Header X-Business-Id picks the business, as with the API server.
  */
 import { AssistantQuestion } from "@workspace/contracts";
-import { cashFlow, dashboard, mileageSummary, profitAndLoss, taxSummary } from "../../../artifacts/api-server/src/services/ledger-core";
-import { answerQuestion } from "../../../artifacts/api-server/src/services/assistant-core";
-import { legacyDashboard, legacySelfAssessment } from "../../../artifacts/api-server/src/services/legacy-reports";
-import { isTaxYear, taxYearRange } from "../../../artifacts/api-server/src/lib/periods";
-import type { Mileage } from "@workspace/db";
+import { cashFlow, dashboard, mileageSummary, profitAndLoss, taxSummary } from "@workspace/accounting-core/ledger-core";
+import { answerQuestion } from "@workspace/accounting-core/assistant-core";
+import { legacyDashboard, legacySelfAssessment } from "@workspace/accounting-core/legacy-reports";
+import { isTaxYear, taxYearRange } from "@workspace/accounting-core/periods";
+import type { Mileage } from "@workspace/accounting-core/records";
 import { userClient } from "./shared/auth";
 import { HttpError, badRequest, json, serveWith } from "./shared/http";
 import { range, taxYearParam } from "./shared/params";

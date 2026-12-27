@@ -2,7 +2,7 @@
  * The LECOVA API on Supabase.
  *
  * Answers the same paths, with the same response shapes and error format, as
- * the API server (artifacts/api-server), so the apps' screens work unchanged:
+ * the old API server (removed in stage 11), so the apps' screens work unchanged:
  *
  *   api.request('/transactions?taxYear=2025-26')         -> TransactionDto[]
  *   api.request('/transactions', { body: {...} })         -> TransactionDto
@@ -53,7 +53,7 @@ import {
   unsupportedMessage,
   type ParsedStatement,
 } from "@workspace/doc-parsing";
-import type { Business, DocumentRecord, Invoice, Mileage, PlatformEarning, Transaction, Vehicle } from "@workspace/db";
+import type { Business, DocumentRecord, Invoice, Mileage, PlatformEarning, Transaction, Vehicle } from "@workspace/accounting-core/records";
 import {
   businessDto,
   contactDto,
@@ -64,8 +64,8 @@ import {
   platformDto,
   transactionDto,
   vehicleDto,
-} from "../../../artifacts/api-server/src/lib/dto";
-import { isTaxYear, taxYearRange, todayISO } from "../../../artifacts/api-server/src/lib/periods";
+} from "@workspace/accounting-core/dto";
+import { isTaxYear, taxYearRange, todayISO } from "@workspace/accounting-core/periods";
 // The API server's own schema for the original POST /mileage body.
 import { CreateMileageBody as LegacyJourney } from "@workspace/api-zod";
 import { SupabaseApiError, badRequest, fromPostgrest, notFound, type PostgrestLikeError } from "./errors";

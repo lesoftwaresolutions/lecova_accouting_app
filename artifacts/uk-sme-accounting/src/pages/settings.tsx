@@ -117,7 +117,7 @@ export default function Settings() {
       <Recurring writable={canWrite(business)} />
       <Section label="Account" title="Your login" className="span-12" action={<button className="button button-ghost button-small" onClick={() => void signOut()} data-testid="button-settings-sign-out"><LogOut /> Sign out</button>}>
         <div className="kv"><span>Email</span><span>{me?.profile.email}</span><span>Your role in {business.name}</span><span>{business.role}</span></div>
-        <p className="subhead" style={{ marginTop: 10, fontSize: 11 }}>Your password is managed by Firebase Authentication, the same login as the LECOVA mobile app. LECOVA never stores bank passwords. The beta is free; no payment details are collected.</p>
+        <p className="subhead" style={{ marginTop: 10, fontSize: 11 }}>Your password is managed by Supabase Auth, the same login as the LECOVA mobile app. LECOVA never stores bank passwords. The beta is free; no payment details are collected.</p>
       </Section>
       {isAdmin && <Invites />}
     </div>
