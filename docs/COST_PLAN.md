@@ -1,24 +1,25 @@
-# LECOVA £0/month pre-launch cost plan
+# LECOVA £0/month cost plan
 
-The software itself needs no paid service: OCR (Tesseract), PDF reading and writing, spreadsheet import and export, encryption and the assistant all run inside the LECOVA API server. There are no per-use AI or OCR fees.
+Updated 2026-12-27 for the Supabase-only backend (stage 11 onwards). The earlier plan, written for the Express API server, Replit PostgreSQL and Firebase, is in git history.
 
-What still costs money is **hosting**. The options below are commonly advertised free tiers. **None of these terms has been verified for this report.** Free tiers change often. Check each provider's current pricing page before choosing, and do not sign up or enter card details without approving a budget first.
+No paid service, API or upgrade is used, and none may be added without an approved budget. The software needs no per-use fees: document reading (OCR) runs on the user's own device, and PDF and spreadsheet exports and the assistant run in free Edge Functions.
 
-| Need | Current (Replit) | Free-tier candidates (verify) | Points to check |
+| Need | What LECOVA uses | Cost | Free-plan limits to watch (check Supabase's pricing page; they change) |
 |---|---|---|---|
-| PostgreSQL | Replit database | Neon, Supabase | Storage limit (often around 0.5 GB), whether idle databases pause, whether backups or point-in-time restore are included on free plans |
-| API server (Node) | Replit deployment | Render, Fly.io, Koyeb, Google Cloud Run | RAM (OCR wants at least 512 MB, ideally 1 GB), sleeping when idle (first request slow), persistent disk (needed if `STORAGE_DRIVER=local`) |
-| Web app (static files) | Replit | Firebase Hosting, Cloudflare Pages, Netlify | Bandwidth limits |
-| Uploaded documents | Local disk | Cloudflare R2, Backblaze B2 (S3-compatible) | Free storage and request allowance; egress fees |
-| Sign-in | Firebase Auth | Firebase Auth (Spark plan) | Email/password sign-in is free on Spark; phone/SMS sign-in is not, so do not enable it |
-| Mobile builds | – | Expo EAS free tier, or local builds | Build queue limits. App store fees are not hosting: Apple about £79/year, Google about £20 once (verify) |
-| Email (invoices, alerts) | Not used | Not needed yet | Firebase sends verification emails at no cost |
+| Sign-in | Supabase Auth (email and password only) | £0 | Monthly active users. Do not enable phone/SMS sign-in, which is paid |
+| Database | Supabase PostgreSQL | £0 | Database size (500 MB at the time of writing). **The free plan includes no downloadable backups:** see `docs/BACKUP_AND_RESTORE.md` |
+| Receipts and statements | Supabase Storage, private bucket `documents` | £0 | 1 GB in total. LECOVA limits each business to 250 MB and each file to 15 MB |
+| Reports, exports, upload checks, clean-up | Supabase Edge Functions | £0 | Monthly calls and 2 seconds of CPU per call; this is why OCR runs on the device |
+| Clean-up schedule (stage 12) | `pg_cron` and `pg_net` extensions | £0 | Included in every plan |
+| Web app and website | Replit (unchanged for now) | Depends on your Replit plan, which was not checked | |
+| Phone app during development | Expo Go | £0 | Store builds and fees are only needed at launch: Apple about £79/year, Google about £20 once (verify) |
+| Email (invites, password resets) | Supabase built-in email for now; free SMTP chosen in stage 12 | £0 | Built-in email sends only about 2 messages an hour. Free SMTP candidates: Brevo (300/day), SMTP2GO (1,000/month), Resend (3,000/month, 100/day) |
 
 ## Risks of staying at £0
 
-- **Backups.** Free database tiers may not include restorable backups. Before any real customer data is stored, either confirm the tier has backups or schedule a `pg_dump` to private storage.
-- **Sleeping servers.** Free hosts often stop idle servers, so the first request after a pause can take 30 seconds or more. This is acceptable for a beta.
-- **Memory.** OCR on a 512 MB server can fail under load. The upload rate limits keep this manageable for a small beta.
-- **Keeping the existing Replit setup** is the lowest-risk choice until you approve a move. Its cost depends on your Replit plan, which this report did not check.
+- **No automatic backups you can restore.** Make the regular backup in `docs/BACKUP_AND_RESTORE.md` before any real data is stored.
+- **Pausing.** Supabase pauses free projects after about a week with no activity. Nothing is lost, and it is restarted from the dashboard, but the apps cannot connect while it is paused.
+- **Storage.** 1 GB fills up after a few thousand receipt photos. The per-business limit and the clean-up job keep it under control for a small beta.
+- **Email limits.** Until free SMTP is set up, invite and password-reset emails are limited to about 2 an hour.
 
 No service has been bought, upgraded or activated.

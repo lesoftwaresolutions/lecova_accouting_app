@@ -22,7 +22,7 @@ function authErrorMessage(error: unknown): string {
   if (code === 'invalid_credentials') return 'That email and password combination was not recognised.';
   if (code === 'email_not_confirmed') return 'Confirm your email address using the link we sent you, then sign in.';
   if (code === 'user_already_exists' || code === 'email_exists') return 'An account already uses this email. Sign in instead.';
-  if (code === 'weak_password') return 'Choose a password with at least six characters.';
+  if (code === 'weak_password') return 'Choose a password with at least eight characters.';
   if (code === 'email_address_invalid') return 'Enter a valid email address.';
   if (code === 'over_request_rate_limit' || code === 'over_email_send_rate_limit') return 'Too many attempts. Please wait a few minutes and try again.';
   if (error instanceof Error && /network request failed|fetch/i.test(error.message)) {
@@ -63,8 +63,14 @@ export default function AuthenticationScreen() {
       setError('Enter a valid email address.');
       return;
     }
-    if (password.length < 6) {
-      setError('Your password must contain at least six characters.');
+    // New passwords need 8 characters (as on the website). Sign-in is not
+    // checked here, so an older, shorter password still works.
+    if (isSignUp && password.length < 8) {
+      setError('Your password must contain at least eight characters.');
+      return;
+    }
+    if (!password) {
+      setError('Enter your password.');
       return;
     }
     if (isSignUp && password !== confirmPassword) {
@@ -136,7 +142,7 @@ export default function AuthenticationScreen() {
           label="Password"
           value={password}
           onChangeText={setPassword}
-          placeholder="At least six characters"
+          placeholder={isSignUp ? 'At least eight characters' : 'Your password'}
           autoCapitalize="none"
           autoComplete={isSignUp ? 'new-password' : 'current-password'}
           textContentType={isSignUp ? 'newPassword' : 'password'}

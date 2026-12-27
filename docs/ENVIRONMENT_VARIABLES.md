@@ -56,3 +56,20 @@ The project's own settings, kept in Supabase and never in this repository:
 | `TEST_PASSWORD` | function tests, `e2e-supabase.cjs`, `native-helpers.test.mts` | **Secret** | The hosted dummy accounts' password. It is random and differs from the local one, because the hosted project is reachable from the internet. |
 | `SUPABASE_HOST` | `e2e-supabase.cjs` | Config | Host name of the hosted project, used to pick out its requests. |
 | `SINCE` | `hosted-test-cleanup.sh` | Config | Test run start time; only entries created since then are removed. |
+
+## Applying changes to the hosted project (operator, with approval)
+
+These steps use no extra settings, but each needs the owner's approval first (see `docs/LECOVA_SAFE_DEVELOPMENT_GUIDELINES.md`). Make a backup before step 1 (`docs/BACKUP_AND_RESTORE.md`).
+
+1. **Database:** `supabase db push` applies the migrations in `supabase/migrations/` that the project does not have yet. To see which those are first, run `supabase migration list`. `20261227130000_review_fixes.sql` (PR #1 review) is not on the hosted project yet; its rollback is `supabase/snippets/rollback-20261227130000_review_fixes.sql`.
+2. **Edge Functions:** the bundles are generated and not committed, so build them before every deploy:
+   ```bash
+   pnpm --filter @workspace/edge-functions run build
+   supabase functions deploy reports exports documents-intake cleanup-uploads
+   ```
+   Keep `verify_jwt` as in `supabase/config.jsonc`: on for all functions except `cleanup-uploads`, which checks the secret key in its own code.
+3. **Sign-in settings** are not in the repository's migrations. Set them in the dashboard (Authentication):
+   - site address and return addresses;
+   - minimum password length 8, matching both apps and `supabase/config.jsonc`;
+   - custom SMTP;
+   - the "before user created" hook pointing at `public.hook_before_user_created`.

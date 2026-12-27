@@ -1,10 +1,17 @@
 # LECOVA migration runbook
 
-Two separate migrations. **Neither has been run against live data.** Each needs your approval first.
-
-> **Retired in stage 11.** Firebase held only dummy test data, so the owner decided that nothing is migrated (stage 9). The migration tools, the API server and `lib/db` were removed from the code in stage 11. This runbook is kept as a record only; the files it names are in git history (before stage 11).
-
-> **Supabase route (stages 9–12).** The backend is moving to Supabase, so beta data will be moved with `scripts/src/firestore-to-supabase.ts` (export → plan → apply → rollback) instead of section 2 below. The count-only check is `scripts/src/firestore-counts.ts`. See `docs/SUPABASE_STAGE_9.md`. Sections 1–2 describe the earlier Replit PostgreSQL route and are kept for reference.
+> **Historical record only. Do not follow these steps.**
+>
+> - Nothing in this runbook was ever run against live data.
+> - The owner decided in stage 9 that no beta data is migrated, because Firebase held only dummy data.
+> - Stage 11 removed everything it uses from the code: the API server, `lib/db`, the Replit PostgreSQL database, and the Firestore migration tools (`scripts/src/firestore-migration.ts`, `firestore-to-supabase.ts`, `firestore-counts.ts`). The files are in git history before stage 11.
+>
+> For the current backend:
+> - database changes are the files in `supabase/migrations/`, tested with `supabase test db`;
+> - backups are in `docs/BACKUP_AND_RESTORE.md`;
+> - settings are in `docs/ENVIRONMENT_VARIABLES.md`.
+>
+> The sections below describe the retired Replit PostgreSQL route and are kept unchanged for reference.
 
 ## 1. Database schema: `lib/db/migrations/0001_shared_backend.sql`
 
